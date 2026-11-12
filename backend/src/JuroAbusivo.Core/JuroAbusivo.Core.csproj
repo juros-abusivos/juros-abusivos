@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domínio: modelo do contrato, análise, sinais (E1/E2), saídas (E4). Determinístico. -->
+  <ItemGroup>
+    <ProjectReference Include="..\JuroAbusivo.Financeiro\JuroAbusivo.Financeiro.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+id,modalidade,instituicao,emissao,valor_liberado,valor_total_financiado,n_parcelas,valor_parcela,taxa_am_declarada,taxa_efetiva_am,media_bc_am,multiplo_media,cet_declarado_aa,cet_real_aa,pago_acima_media_ate_ref,pago_acima_media_total,limpo,sinais
+CTR-001,credito_pessoal_nao_consignado,Banco Aurora S.A.,2026-07-14,8000.0,8616.94,24,680.94,5.79,5.7901,6.42,0.9,117.34,117.34,0.0,0.0,True,
+CTR-002,aquisicao_veiculos,"Vale Verde Crédito, Financiamento e Investimento S.A.",2026-08-12,46900.0,53092.57,48,2480.66,3.89,3.89,1.973,1.97,62.76,73.77,1499.78,35994.72,False,taxa_1_5x_media;cet_declarado_menor_que_real;seguro_sem_opcao;avaliacao_sem_laudo
+CTR-003,consignado_inss,Banco Prevmais S.A.,2026-09-10,9000.0,9310.34,84,231.36,1.95,1.95,1.76,1.11,28.11,28.11,13.87,1165.08,False,acima_teto_inss;margem_consignavel_excedida
+CTR-004,credito_pessoal_nao_consignado,Pinheiral Banco Digital S.A.,2026-09-08,5000.0,5135.8,18,413.79,4.19,4.1901,6.42,0.65,71.25,71.25,0.0,0.0,True,
+CTR-005,credito_pessoal_nao_consignado,Cooperativa de Crédito dos Vales do Sul – CrediVales,2026-07-21,15000.0,16252.08,36,682.74,2.35,2.35,6.42,0.37,40.85,40.85,0.0,0.0,True,
+CTR-006,credito_pessoal_nao_consignado,"Credi Já Sociedade de Crédito, Financiamento e Investimento S.A.",2026-09-15,1500.0,1921.89,12,387.03,16.9,16.9002,6.42,2.63,612.11,1205.13,151.51,1818.12,False,taxa_2x_media;cet_declarado_menor_que_real;seguro_sem_opcao;titulo_capitalizacao_embutido
+CTR-007,credito_pessoal_nao_consignado,"Credi Já Sociedade de Crédito, Financiamento e Investimento S.A.",2026-07-03,2500.0,2574.38,15,545.52,19.5,19.5001,6.42,3.04,838.08,838.08,1086.56,4074.6,False,taxa_3x_media
+CTR-008,credito_pessoal_nao_consignado,Banco Aurora S.A.,2026-09-22,12000.0,13058.25,30,969.39,6.1,6.1,6.42,0.95,125.36,125.36,0.0,0.0,False,cadastro_cliente_existente
+CTR-009,credito_pessoal_nao_consignado,Pinheiral Banco Digital S.A.,2026-07-29,3000.0,3068.71,12,419.12,7.8,8.4499,6.42,1.32,161.73,181.87,128.76,515.04,False,taxa_efetiva_divergente;cet_declarado_menor_que_real
+CTR-010,credito_pessoal_nao_consignado,Banco Aurora S.A.,2026-09-03,20000.0,20655.99,36,1292.37,5.2,5.2,6.42,0.81,90.84,90.84,0.0,0.0,False,capitalizacao_nao_pactuada
+CTR-011,credito_pessoal_nao_consignado,"Credi Já Sociedade de Crédito, Financiamento e Investimento S.A.",2026-09-29,1200.0,1235.39,10,218.94,11.9,11.9005,6.42,1.85,324.07,324.07,47.18,471.8,False,taxa_1_5x_media;iof_acima_do_legal
+CTR-012,aquisicao_veiculos,Banco Kairo S.A.,2026-06-18,67990.0,71382.1,36,2331.66,0.89,0.89,1.972,0.45,15.19,15.19,0.0,0.0,True,
+CTR-013,aquisicao_veiculos,Banco Kairo S.A.,2025-11-10,59090.0,62446.96,24,2800.63,0.59,0.59,1.986,0.3,13.48,13.48,0.0,0.0,False,avaliacao_em_zero_km
+CTR-014,aquisicao_veiculos,Banco Aurora S.A.,2026-08-05,59500.0,64838.14,48,2081.55,1.89,1.89,1.973,0.96,32.03,32.03,0.0,0.0,True,
+CTR-015,aquisicao_veiculos,Banco Aurora S.A.,2025-11-24,51000.0,54117.82,60,1586.45,2.05,2.05,1.986,1.03,31.84,31.84,270.38,1474.8,True,
+CTR-016,aquisicao_veiculos,"Vale Verde Crédito, Financiamento e Investimento S.A.",2026-06-09,36900.0,42358.15,48,1738.36,3.15,3.15,1.972,1.6,59.84,59.84,1784.05,17126.88,False,taxa_1_5x_media;servico_acessorio_embutido
+CTR-017,aquisicao_veiculos,"Vale Verde Crédito, Financiamento e Investimento S.A.",2025-11-06,32850.0,36317.98,60,1731.28,4.35,4.35,1.986,2.19,79.37,79.37,8197.56,40987.8,False,taxa_2x_media
+CTR-018,aquisicao_veiculos,Pinheiral Banco Digital S.A.,2026-08-27,36000.0,37344.69,36,1382.08,1.62,1.62,1.973,0.82,24.86,24.86,0.0,0.0,True,
+CTR-019,aquisicao_veiculos,"Vale Verde Crédito, Financiamento e Investimento S.A.",2026-06-30,39900.0,43154.17,48,1624.03,2.69,2.69,1.972,1.36,45.08,45.08,866.6,10399.2,True,
+CTR-020,consignado_inss,Banco Prevmais S.A.,2026-06-16,6500.0,6722.98,84,158.21,1.79,1.79,1.8,0.99,25.64,25.64,0.0,0.0,True,
+CTR-021,consignado_inss,Banco Aurora S.A.,2026-09-24,18000.0,18617.42,96,402.97,1.72,1.72,1.76,0.98,24.46,24.46,0.0,0.0,True,
+CTR-022,consignado_inss,Banco Prevmais S.A.,2026-09-02,4000.0,4386.73,84,106.13,1.85,1.85,1.76,1.05,26.55,29.35,3.12,262.08,False,cet_declarado_menor_que_real;seguro_sem_opcao
+CTR-023,consignado_inss,Pinheiral Banco Digital S.A.,2026-06-25,12000.0,12408.54,84,278.33,1.66,1.66,1.8,0.92,23.67,23.67,0.0,0.0,True,
+CTR-024,consignado_inss,Banco Prevmais S.A.,2026-06-04,7200.0,7449.92,84,192.09,1.85,2.0499,1.8,1.14,26.56,29.67,59.76,1254.96,False,acima_teto_inss;taxa_efetiva_divergente;cet_declarado_menor_que_real
+CTR-025,consignado_clt,Folha Fácil Sociedade de Crédito Direto S.A.,2026-09-17,6000.0,6186.03,24,451.35,4.79,4.79,3.75,1.28,82.88,82.88,47.26,1134.24,True,
+CTR-026,consignado_clt,Banco Aurora S.A.,2026-06-11,10000.0,10326.31,36,481.4,2.95,2.95,3.4,0.87,45.93,45.93,0.0,0.0,True,
+CTR-027,consignado_clt,Folha Fácil Sociedade de Crédito Direto S.A.,2026-06-23,13000.0,14100.57,36,825.75,4.6,4.6,3.4,1.35,85.52,85.52,519.04,4671.36,False,seguro_sem_opcao;margem_consignavel_excedida
+CTR-028,consignado_clt,Pinheiral Banco Digital S.A.,2026-09-29,4000.0,4107.79,18,312.86,3.49,3.4899,3.75,0.93,57.56,57.56,0.0,0.0,True,
+CTR-029,consignado_servidor_publico,Banco Prevmais S.A.,2026-06-08,25000.0,25868.35,96,619.27,1.98,1.98,2.2,0.9,28.46,28.46,0.0,0.0,True,
+CTR-030,consignado_servidor_publico,Banco Aurora S.A.,2026-06-29,15000.0,15508.03,72,429.89,2.15,2.15,2.2,0.98,31.44,31.44,0.0,0.0,True,

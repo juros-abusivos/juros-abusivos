@@ -1,0 +1,95 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-005",
+    "vitrine": null,
+    "numero_ccb": "CVS-202607-8318163-6",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Cooperativa de Crédito dos Vales do Sul – CrediVales",
+      "cnpj": "79.702.372/0001-20",
+      "tipo": "Cooperativa de crédito",
+      "endereco": "Av. Ipiranga, 6.681 – Porto Alegre/RS",
+      "sac": "0800 000 3030",
+      "ouvidoria": "0800 000 3031"
+    },
+    "emitente": {
+      "nome": "Maria Aparecida Moreira dos Santos",
+      "cpf": "752.830.553-80",
+      "rg": "52.850.176-7",
+      "nascimento": "1991-06-26",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Produtora rural",
+      "renda_mensal": 7900,
+      "endereco": "Rua São Benedito, 1477 – Industrial – Porto Alegre/RS – CEP 91567-355",
+      "cidade": "Porto Alegre/RS",
+      "perfil": "associado admitido em jul/2026 (início do relacionamento)",
+      "cliente_desde": "07/2026"
+    },
+    "emissao": "2026-07-21",
+    "praca": "Porto Alegre/RS",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 15000.0,
+      "tarifas": {
+        "cadastro": 300.0
+      },
+      "seguro_premio": 450.0,
+      "seguradora": "Proteja Seguros S.A.",
+      "iof": 502.08,
+      "valor_total_financiado": 16252.08
+    },
+    "condicoes": {
+      "taxa_am_declarada": 2.35,
+      "taxa_aa_declarada": 32.15,
+      "cet_am_declarado": 2.9,
+      "cet_aa_declarado": 40.85,
+      "n_parcelas": 36,
+      "valor_parcela": 682.74,
+      "primeiro_vencimento": "2026-08-30",
+      "ultimo_vencimento": "2029-07-30",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": {
+      "optou": true,
+      "termo_apartado": true,
+      "seguradora": "Proteja Seguros S.A.",
+      "premio": 450.0
+    },
+    "canal": "Posto de atendimento da cooperativa",
+    "conta_credito": "Agência 0088 · Conta 31792-9 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-005",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 2.35,
+      "taxa_efetiva_aa": 32.15,
+      "cet_real_am": 2.8956,
+      "cet_real_aa": 40.85,
+      "iof_correto": 502.08,
+      "iof_cobrado": 502.08,
+      "total_pago_previsto": 24578.59,
+      "parcelas_vencidas_ate_ref": 3,
+      "comprometimento_renda_pct": 8.64
+    },
+    "referencia_mercado": {
+      "mes": "2026-07",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 0.37,
+      "fonte_media": "https://valorfinal.com.br/guia/taxa-de-juros-emprestimo-pessoal",
+      "nota_media": "média BC jul/2026 (110,95% a.a.)",
+      "parcela_se_fosse_a_media": 1204.5,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

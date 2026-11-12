@@ -134,3 +134,20 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# ---- Juro Abusivo? ----
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+# Node
+node_modules/
+dist/
+# Dados gerados em runtime
+dados/cache/
+dados/sinteticos/gerador/saida/
+# Segredos
+.env
+*.local.json

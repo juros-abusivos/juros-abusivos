@@ -1,0 +1,95 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-007",
+    "vitrine": null,
+    "numero_ccb": "CJA-202607-5322094-5",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Credi Já Sociedade de Crédito, Financiamento e Investimento S.A.",
+      "cnpj": "45.458.283/0001-68",
+      "tipo": "Financeira de crédito pessoal para público de maior risco",
+      "endereco": "Av. Conde da Boa Vista, 700 – Recife/PE",
+      "sac": "0800 000 6060",
+      "ouvidoria": "0800 000 6061"
+    },
+    "emitente": {
+      "nome": "João Paulo Gomes Oliveira",
+      "cpf": "736.035.212-79",
+      "rg": "38.281.264-2",
+      "nascimento": "1981-11-25",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Auxiliar de cozinha",
+      "renda_mensal": 2300,
+      "endereco": "Rua Padre Anchieta, 1311 – Parque das Flores – Fortaleza/CE – CEP 60628-356",
+      "cidade": "Fortaleza/CE",
+      "perfil": "novo cliente",
+      "cliente_desde": "07/2026"
+    },
+    "emissao": "2026-07-03",
+    "praca": "Recife/PE",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 2500.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 74.38,
+      "valor_total_financiado": 2574.38
+    },
+    "condicoes": {
+      "taxa_am_declarada": 19.5,
+      "taxa_aa_declarada": 748.04,
+      "cet_am_declarado": 20.51,
+      "cet_aa_declarado": 838.08,
+      "n_parcelas": 15,
+      "valor_parcela": 545.52,
+      "primeiro_vencimento": "2026-08-02",
+      "ultimo_vencimento": "2027-10-02",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": null,
+    "canal": "Loja física – correspondente Credi Já Promotora de Vendas Ltda.",
+    "conta_credito": "Agência 0099 · Conta 14364-4 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-007",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [
+      {
+        "codigo": "taxa_3x_media",
+        "gravidade": "alta",
+        "explicacao": "Taxa efetiva 19,50% a.m. é 3.04x a média do BC para a modalidade em 2026-07 (6,42% a.m.).",
+        "base": "Comparação com a taxa média do BC (REsp 1.061.530/STJ: referência, não teto; Tema 1.378 pendente)"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 19.5001,
+      "taxa_efetiva_aa": 748.04,
+      "cet_real_am": 20.5091,
+      "cet_real_aa": 838.08,
+      "iof_correto": 74.38,
+      "iof_cobrado": 74.38,
+      "total_pago_previsto": 8182.65,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 23.72
+    },
+    "referencia_mercado": {
+      "mes": "2026-07",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 3.04,
+      "fonte_media": "https://valorfinal.com.br/guia/taxa-de-juros-emprestimo-pessoal",
+      "nota_media": "média BC jul/2026 (110,95% a.a.)",
+      "parcela_se_fosse_a_media": 273.88,
+      "pago_acima_da_media_total_previsto": 4074.6,
+      "pago_acima_da_media_ate_ref": 1086.56,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

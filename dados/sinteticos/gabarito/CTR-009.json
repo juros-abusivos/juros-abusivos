@@ -1,0 +1,103 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-009",
+    "vitrine": null,
+    "numero_ccb": "PBD-202607-8789888-2",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Pinheiral Banco Digital S.A.",
+      "cnpj": "89.020.141/0001-90",
+      "tipo": "Banco digital",
+      "endereco": "Rua Sergipe, 1.120 – Belo Horizonte/MG",
+      "sac": "0800 000 2020",
+      "ouvidoria": "0800 000 2021"
+    },
+    "emitente": {
+      "nome": "Maria Aparecida Soares Dias",
+      "cpf": "071.389.548-01",
+      "rg": "39.706.450-4",
+      "nascimento": "1977-12-15",
+      "estado_civil": "casado(a)",
+      "profissao": "Recepcionista",
+      "renda_mensal": 3100,
+      "endereco": "Rua Padre Anchieta, 692 – Vila Nova – Salvador/BA – CEP 40843-734",
+      "cidade": "Salvador/BA",
+      "perfil": "cliente desde 2024",
+      "cliente_desde": "01/2024"
+    },
+    "emissao": "2026-07-29",
+    "praca": "Belo Horizonte/MG",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 3000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 68.71,
+      "valor_total_financiado": 3068.71
+    },
+    "condicoes": {
+      "taxa_am_declarada": 7.8,
+      "taxa_aa_declarada": 146.28,
+      "cet_am_declarado": 8.35,
+      "cet_aa_declarado": 161.73,
+      "n_parcelas": 12,
+      "valor_parcela": 419.12,
+      "primeiro_vencimento": "2026-08-28",
+      "ultimo_vencimento": "2027-07-28",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": null,
+    "canal": "Aplicativo do CREDOR",
+    "conta_credito": "Agência 0006 · Conta 41848-9 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-009",
+    "irregularidades_plantadas": [
+      "taxa_efetiva_maior"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "taxa_efetiva_divergente",
+        "gravidade": "alta",
+        "explicacao": "Contrato declara 7,80% a.m., mas a parcela de R$ 419,12 só fecha com 8,45% a.m.",
+        "base": "Dever de informação (CDC art. 6º, III; art. 52) e Res. CMN 3.517 (CET)"
+      },
+      {
+        "codigo": "cet_declarado_menor_que_real",
+        "gravidade": "alta",
+        "explicacao": "CET declarado 8,35% a.m. / 161,73% a.a.; CET real 9,02% a.m. / 181,87% a.a.",
+        "base": "Res. CMN 3.517/2007: CET inclui juros, tributos, tarifas, seguros e demais despesas"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 8.4499,
+      "taxa_efetiva_aa": 164.7,
+      "cet_real_am": 9.0196,
+      "cet_real_aa": 181.87,
+      "iof_correto": 68.71,
+      "iof_cobrado": 68.71,
+      "total_pago_previsto": 5029.5,
+      "parcelas_vencidas_ate_ref": 3,
+      "comprometimento_renda_pct": 13.52
+    },
+    "referencia_mercado": {
+      "mes": "2026-07",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 1.32,
+      "fonte_media": "https://valorfinal.com.br/guia/taxa-de-juros-emprestimo-pessoal",
+      "nota_media": "média BC jul/2026 (110,95% a.a.)",
+      "parcela_se_fosse_a_media": 376.2,
+      "pago_acima_da_media_total_previsto": 515.04,
+      "pago_acima_da_media_ate_ref": 128.76,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

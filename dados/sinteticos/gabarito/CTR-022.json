@@ -1,0 +1,115 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-022",
+    "vitrine": null,
+    "numero_ccb": "PRV-202609-2972174-7",
+    "modalidade": "consignado_inss",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL CONSIGNADO EM BENEFÍCIO PREVIDENCIÁRIO (INSS)",
+    "instituicao": {
+      "razao": "Banco Prevmais S.A.",
+      "cnpj": "51.804.899/0001-46",
+      "tipo": "Banco médio especializado em consignado",
+      "endereco": "Av. Presidente Vargas, 955 – Rio de Janeiro/RJ",
+      "sac": "0800 000 7070",
+      "ouvidoria": "0800 000 7071"
+    },
+    "emitente": {
+      "nome": "Simone Dias Almeida",
+      "cpf": "932.657.863-25",
+      "rg": "50.855.204-6",
+      "nascimento": "1955-02-05",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Aposentada",
+      "renda_mensal": 1880.0,
+      "endereco": "Rua Rui Barbosa, 1424 – Liberdade – Fortaleza/CE – CEP 60147-419",
+      "cidade": "Fortaleza/CE",
+      "perfil": "aposentada por idade (espécie 41)",
+      "cliente_desde": "09/2026"
+    },
+    "emissao": "2026-09-02",
+    "praca": "Rio de Janeiro/RJ",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 4000.0,
+      "tarifas": {},
+      "seguro_premio": 240.0,
+      "seguradora": "Prevmais Seguros S.A.",
+      "iof": 146.73,
+      "valor_total_financiado": 4386.73
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.85,
+      "taxa_aa_declarada": 24.6,
+      "cet_am_declarado": 1.98,
+      "cet_aa_declarado": 26.55,
+      "n_parcelas": 84,
+      "valor_parcela": 106.13,
+      "primeiro_vencimento": "2026-11-02",
+      "ultimo_vencimento": "2033-10-02",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto no benefício previdenciário"
+    },
+    "seguro": {
+      "optou": true,
+      "termo_apartado": false,
+      "seguradora": "Prevmais Seguros S.A.",
+      "premio": 240.0
+    },
+    "canal": "Correspondente bancário – Mais Vida Promotora de Crédito Ltda.",
+    "conta_credito": "Agência 0063 · Conta 23144-3 – conta de titularidade do emitente (dados fictícios)",
+    "beneficio": {
+      "nb": "154.859.736-7",
+      "especie": "41",
+      "valor": 1880.0,
+      "consignados_existentes": 210.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-022",
+    "irregularidades_plantadas": [
+      "cet_subdeclarado",
+      "seguro_sem_termo_apartado"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "cet_declarado_menor_que_real",
+        "gravidade": "alta",
+        "explicacao": "CET declarado 1,98% a.m. / 26,55% a.a.; CET real 2,17% a.m. / 29,35% a.a.",
+        "base": "Res. CMN 3.517/2007: CET inclui juros, tributos, tarifas, seguros e demais despesas"
+      },
+      {
+        "codigo": "seguro_sem_opcao",
+        "gravidade": "media",
+        "explicacao": "Seguro prestamista de R$ 240,00 contratado na própria CCB, com seguradora indicada pelo credor (Prevmais Seguros S.A.), sem termo separado nem opção de recusa.",
+        "base": "Tema 972/STJ (venda casada)"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 1.85,
+      "taxa_efetiva_aa": 24.6,
+      "cet_real_am": 2.1678,
+      "cet_real_aa": 29.35,
+      "iof_correto": 146.73,
+      "iof_cobrado": 146.73,
+      "total_pago_previsto": 8914.71,
+      "parcelas_vencidas_ate_ref": 1,
+      "comprometimento_renda_pct": 16.82
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 1.76,
+      "media_bc_aa": 23.29,
+      "multiplo_da_media": 1.05,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 (23,22% a.a.)",
+      "parcela_se_fosse_a_media": 103.01,
+      "pago_acima_da_media_total_previsto": 262.08,
+      "pago_acima_da_media_ate_ref": 3.12,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

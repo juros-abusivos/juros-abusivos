@@ -1,0 +1,112 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-013",
+    "vitrine": null,
+    "numero_ccb": "KAI-202511-4592012-3",
+    "modalidade": "aquisicao_veiculos",
+    "modalidade_texto": "FINANCIAMENTO DE VEÍCULO – CDC COM ALIENAÇÃO FIDUCIÁRIA",
+    "instituicao": {
+      "razao": "Banco Kairo S.A.",
+      "cnpj": "39.772.004/0001-33",
+      "tipo": "Banco ligado a rede de concessionárias (taxas promocionais em 0 km)",
+      "endereco": "Av. Norte-Sul, 2.200 – Campinas/SP",
+      "sac": "0800 000 5050",
+      "ouvidoria": "0800 000 5051"
+    },
+    "emitente": {
+      "nome": "Antônio Ribeiro Nunes",
+      "cpf": "864.525.650-05",
+      "rg": "83.416.154-7",
+      "nascimento": "1995-03-26",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Professor universitário",
+      "renda_mensal": 11200,
+      "endereco": "Rua Dom Pedro II, 1937 – Cidade Nova – Campinas/SP – CEP 13087-140",
+      "cidade": "Campinas/SP",
+      "perfil": "novo cliente",
+      "cliente_desde": "11/2025"
+    },
+    "emissao": "2025-11-10",
+    "praca": "Campinas/SP",
+    "veiculo": {
+      "descricao": "Fiat Argo Trekking 1.3",
+      "ano": "2026/2026",
+      "valor": 98490.0,
+      "entrada": 39400.0,
+      "zero_km": true,
+      "loja": "Kairo Veículos Campinas Ltda.",
+      "laudo": null,
+      "placa": "A emplacar",
+      "chassi": "9MWNTTKY2FZ03E7M9",
+      "renavam": "A emitir"
+    },
+    "valores": {
+      "valor_bem": 98490.0,
+      "entrada": 39400.0,
+      "valor_liberado": 59090.0,
+      "tarifas": {
+        "cadastro": 990.0,
+        "avaliacao": 390.0,
+        "registro": 280.0
+      },
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 1696.96,
+      "valor_total_financiado": 62446.96
+    },
+    "condicoes": {
+      "taxa_am_declarada": 0.59,
+      "taxa_aa_declarada": 7.31,
+      "cet_am_declarado": 1.06,
+      "cet_aa_declarado": 13.48,
+      "n_parcelas": 24,
+      "valor_parcela": 2800.63,
+      "primeiro_vencimento": "2025-12-10",
+      "ultimo_vencimento": "2027-11-10",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Boleto bancário mensal"
+    },
+    "seguro": null,
+    "canal": "Concessionária (ponto de venda)",
+    "conta_credito": "Agência 0009 · Conta 18822-7 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-013",
+    "irregularidades_plantadas": [
+      "avaliacao_zero_km"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "avaliacao_em_zero_km",
+        "gravidade": "media",
+        "explicacao": "Tarifa de avaliação de R$ 390,00 cobrada em veículo 0 km, sem laudo.",
+        "base": "Tema 958/STJ: exige prova do serviço"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 0.59,
+      "taxa_efetiva_aa": 7.31,
+      "cet_real_am": 1.0593,
+      "cet_real_aa": 13.48,
+      "iof_correto": 1696.96,
+      "iof_cobrado": 1696.96,
+      "total_pago_previsto": 67215.08,
+      "parcelas_vencidas_ate_ref": 12,
+      "comprometimento_renda_pct": 25.01
+    },
+    "referencia_mercado": {
+      "mes": "2025-11",
+      "media_bc_am": 1.986,
+      "media_bc_aa": 26.62,
+      "multiplo_da_media": 0.3,
+      "fonte_media": "https://motorshow.com.br/financiamento-carros-recorde-2025",
+      "nota_media": "média BC nov/2025: 26,61% a.a.",
+      "parcela_se_fosse_a_media": 3305.48,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

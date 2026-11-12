@@ -1,0 +1,94 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-029",
+    "vitrine": null,
+    "numero_ccb": "PRV-202606-3502899-6",
+    "modalidade": "consignado_servidor_publico",
+    "modalidade_texto": "EMPRÉSTIMO CONSIGNADO EM FOLHA DE PAGAMENTO – SERVIDOR PÚBLICO",
+    "instituicao": {
+      "razao": "Banco Prevmais S.A.",
+      "cnpj": "51.804.899/0001-46",
+      "tipo": "Banco médio especializado em consignado",
+      "endereco": "Av. Presidente Vargas, 955 – Rio de Janeiro/RJ",
+      "sac": "0800 000 7070",
+      "ouvidoria": "0800 000 7071"
+    },
+    "emitente": {
+      "nome": "Cláudia Pereira Ribeiro",
+      "cpf": "611.668.070-55",
+      "rg": "89.129.480-8",
+      "nascimento": "1973-08-01",
+      "estado_civil": "viúvo(a)",
+      "profissao": "Professora da rede estadual",
+      "renda_mensal": 6800,
+      "endereco": "Rua Tiradentes, 2183 – Boa Vista – Belo Horizonte/MG – CEP 31988-948",
+      "cidade": "Belo Horizonte/MG",
+      "perfil": "servidora estadual efetiva (educação)",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-08",
+    "praca": "Rio de Janeiro/RJ",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 25000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 868.35,
+      "valor_total_financiado": 25868.35
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.98,
+      "taxa_aa_declarada": 26.53,
+      "cet_am_declarado": 2.11,
+      "cet_aa_declarado": 28.46,
+      "n_parcelas": 96,
+      "valor_parcela": 619.27,
+      "primeiro_vencimento": "2026-07-31",
+      "ultimo_vencimento": "2034-06-30",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto em folha de pagamento"
+    },
+    "seguro": null,
+    "canal": "Correspondente bancário – Mais Vida Promotora de Crédito Ltda.",
+    "conta_credito": "Agência 0061 · Conta 92971-7 – conta de titularidade do emitente (dados fictícios)",
+    "vinculo": {
+      "empregador": "Governo do Estado (órgão consignante fictício)",
+      "matricula": "182388",
+      "remuneracao": 6800,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-029",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 1.98,
+      "taxa_efetiva_aa": 26.53,
+      "cet_real_am": 2.1087,
+      "cet_real_aa": 28.46,
+      "iof_correto": 868.35,
+      "iof_cobrado": 868.35,
+      "total_pago_previsto": 59448.91,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 9.11
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 2.2,
+      "media_bc_aa": 29.84,
+      "multiplo_da_media": 0.9,
+      "fonte_media": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
+      "nota_media": "média BC jun/2026 do consignado público citada como 2,2% a.m. (arredondada)",
+      "parcela_se_fosse_a_media": 667.24,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

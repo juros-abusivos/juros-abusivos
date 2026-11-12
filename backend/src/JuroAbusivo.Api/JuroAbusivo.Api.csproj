@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\JuroAbusivo.Core\JuroAbusivo.Core.csproj" />
+    <ProjectReference Include="..\JuroAbusivo.Mercado\JuroAbusivo.Mercado.csproj" />
+    <ProjectReference Include="..\JuroAbusivo.Extracao\JuroAbusivo.Extracao.csproj" />
+  </ItemGroup>
+</Project>

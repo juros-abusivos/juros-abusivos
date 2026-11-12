@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Roda o motor nos 30 contratos sintéticos e compara com o gabarito. Exit code 1 se algo divergir (use no CI). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\JuroAbusivo.Core\JuroAbusivo.Core.csproj" />
+    <ProjectReference Include="..\..\src\JuroAbusivo.Mercado\JuroAbusivo.Mercado.csproj" />
+  </ItemGroup>
+</Project>

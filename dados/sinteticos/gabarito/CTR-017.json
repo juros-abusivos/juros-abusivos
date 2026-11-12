@@ -1,0 +1,110 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-017",
+    "vitrine": null,
+    "numero_ccb": "VVF-202511-3912471-7",
+    "modalidade": "aquisicao_veiculos",
+    "modalidade_texto": "FINANCIAMENTO DE VEÍCULO – CDC COM ALIENAÇÃO FIDUCIÁRIA",
+    "instituicao": {
+      "razao": "Vale Verde Crédito, Financiamento e Investimento S.A.",
+      "cnpj": "79.067.041/0001-65",
+      "tipo": "Financeira (CFI) focada em veículos usados",
+      "endereco": "Av. T-63, 1.296 – Goiânia/GO",
+      "sac": "0800 000 4040",
+      "ouvidoria": "0800 000 4041"
+    },
+    "emitente": {
+      "nome": "Edson da Silva Almeida",
+      "cpf": "762.831.667-19",
+      "rg": "26.515.134-2",
+      "nascimento": "1975-01-12",
+      "estado_civil": "união estável",
+      "profissao": "Entregador",
+      "renda_mensal": 2800,
+      "endereco": "Rua Sete de Setembro, 380 – Cidade Nova – Goiânia/GO – CEP 74093-419",
+      "cidade": "Goiânia/GO",
+      "perfil": "novo cliente, score baixo",
+      "cliente_desde": "11/2025"
+    },
+    "emissao": "2025-11-06",
+    "praca": "Goiânia/GO",
+    "veiculo": {
+      "descricao": "Renault Sandero Expression 1.0",
+      "ano": "2016/2016",
+      "valor": 36500.0,
+      "entrada": 3650.0,
+      "zero_km": false,
+      "loja": "Garagem Central Veículos Ltda.",
+      "laudo": "VV-LAU-1106-091",
+      "placa": "ZKB5K86",
+      "chassi": "95FF95FX77TTCUNA2",
+      "renavam": "88549374247"
+    },
+    "valores": {
+      "valor_bem": 36500.0,
+      "entrada": 3650.0,
+      "valor_liberado": 32850.0,
+      "tarifas": {
+        "cadastro": 999.0,
+        "avaliacao": 890.0,
+        "registro": 380.0
+      },
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 1198.98,
+      "valor_total_financiado": 36317.98
+    },
+    "condicoes": {
+      "taxa_am_declarada": 4.35,
+      "taxa_aa_declarada": 66.69,
+      "cet_am_declarado": 4.99,
+      "cet_aa_declarado": 79.37,
+      "n_parcelas": 60,
+      "valor_parcela": 1731.28,
+      "primeiro_vencimento": "2025-12-06",
+      "ultimo_vencimento": "2030-11-06",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Boleto bancário mensal"
+    },
+    "seguro": null,
+    "canal": "Loja revendedora (correspondente no País)",
+    "conta_credito": "Agência 0042 · Conta 65964-0 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-017",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [
+      {
+        "codigo": "taxa_2x_media",
+        "gravidade": "alta",
+        "explicacao": "Taxa efetiva 4,35% a.m. é 2.19x a média (1,99% a.m.).",
+        "base": "Comparação com a taxa média do BC (referência, não teto)"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 4.35,
+      "taxa_efetiva_aa": 66.69,
+      "cet_real_am": 4.9895,
+      "cet_real_aa": 79.37,
+      "iof_correto": 1198.98,
+      "iof_cobrado": 1198.98,
+      "total_pago_previsto": 103876.19,
+      "parcelas_vencidas_ate_ref": 12,
+      "comprometimento_renda_pct": 61.83
+    },
+    "referencia_mercado": {
+      "mes": "2025-11",
+      "media_bc_am": 1.986,
+      "media_bc_aa": 26.62,
+      "multiplo_da_media": 2.19,
+      "fonte_media": "https://motorshow.com.br/financiamento-carros-recorde-2025",
+      "nota_media": "média BC nov/2025: 26,61% a.a.",
+      "parcela_se_fosse_a_media": 1048.15,
+      "pago_acima_da_media_total_previsto": 40987.8,
+      "pago_acima_da_media_ate_ref": 8197.56,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-006",
+    "vitrine": null,
+    "numero_ccb": "CJA-202609-9487269-7",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Credi Já Sociedade de Crédito, Financiamento e Investimento S.A.",
+      "cnpj": "45.458.283/0001-68",
+      "tipo": "Financeira de crédito pessoal para público de maior risco",
+      "endereco": "Av. Conde da Boa Vista, 700 – Recife/PE",
+      "sac": "0800 000 6060",
+      "ouvidoria": "0800 000 6061"
+    },
+    "emitente": {
+      "nome": "Simone Souza Andrade",
+      "cpf": "538.738.679-92",
+      "rg": "87.151.122-7",
+      "nascimento": "1987-02-17",
+      "estado_civil": "casado(a)",
+      "profissao": "Diarista",
+      "renda_mensal": 1900,
+      "endereco": "Rua Rui Barbosa, 914 – Parque das Flores – Recife/PE – CEP 50417-775",
+      "cidade": "Recife/PE",
+      "perfil": "novo cliente, negativado",
+      "cliente_desde": "09/2026"
+    },
+    "emissao": "2026-09-15",
+    "praca": "Recife/PE",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 1500.0,
+      "tarifas": {
+        "cadastro": 150.0,
+        "titulo_capitalizacao": 120.0
+      },
+      "seguro_premio": 105.0,
+      "seguradora": "Credi Já Vida e Previdência S.A.",
+      "iof": 46.89,
+      "valor_total_financiado": 1921.89
+    },
+    "condicoes": {
+      "taxa_am_declarada": 16.9,
+      "taxa_aa_declarada": 551.29,
+      "cet_am_declarado": 17.77,
+      "cet_aa_declarado": 612.11,
+      "n_parcelas": 12,
+      "valor_parcela": 387.03,
+      "primeiro_vencimento": "2026-10-15",
+      "ultimo_vencimento": "2027-09-15",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": {
+      "optou": true,
+      "termo_apartado": false,
+      "seguradora": "Credi Já Vida e Previdência S.A.",
+      "premio": 105.0
+    },
+    "canal": "Loja física – correspondente Credi Já Promotora de Vendas Ltda.",
+    "conta_credito": "Agência 0042 · Conta 83948-1 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-006",
+    "irregularidades_plantadas": [
+      "cet_subdeclarado",
+      "seguro_sem_termo_apartado",
+      "titulo_capitalizacao"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "taxa_2x_media",
+        "gravidade": "alta",
+        "explicacao": "Taxa efetiva 16,90% a.m. é 2.63x a média (6,42% a.m.).",
+        "base": "Comparação com a taxa média do BC (referência, não teto)"
+      },
+      {
+        "codigo": "cet_declarado_menor_que_real",
+        "gravidade": "alta",
+        "explicacao": "CET declarado 17,77% a.m. / 612,11% a.a.; CET real 23,87% a.m. / 1205,13% a.a.",
+        "base": "Res. CMN 3.517/2007: CET inclui juros, tributos, tarifas, seguros e demais despesas"
+      },
+      {
+        "codigo": "seguro_sem_opcao",
+        "gravidade": "media",
+        "explicacao": "Seguro prestamista de R$ 105,00 contratado na própria CCB, com seguradora indicada pelo credor (Credi Já Vida e Previdência S.A.), sem termo separado nem opção de recusa.",
+        "base": "Tema 972/STJ (venda casada)"
+      },
+      {
+        "codigo": "titulo_capitalizacao_embutido",
+        "gravidade": "media",
+        "explicacao": "Título de capitalização de R$ 120,00 financiado junto com o empréstimo.",
+        "base": "CDC art. 39, I (venda casada)"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 16.9002,
+      "taxa_efetiva_aa": 551.3,
+      "cet_real_am": 23.8714,
+      "cet_real_aa": 1205.13,
+      "iof_correto": 46.89,
+      "iof_cobrado": 46.89,
+      "total_pago_previsto": 4644.28,
+      "parcelas_vencidas_ate_ref": 1,
+      "comprometimento_renda_pct": 20.37
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 2.63,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 (110,94% a.a.)",
+      "parcela_se_fosse_a_media": 235.52,
+      "pago_acima_da_media_total_previsto": 1818.12,
+      "pago_acima_da_media_ate_ref": 151.51,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

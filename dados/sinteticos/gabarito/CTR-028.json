@@ -1,0 +1,94 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-028",
+    "vitrine": null,
+    "numero_ccb": "PBD-202609-3996319-8",
+    "modalidade": "consignado_clt",
+    "modalidade_texto": "EMPRÉSTIMO CONSIGNADO – PROGRAMA CRÉDITO DO TRABALHADOR",
+    "instituicao": {
+      "razao": "Pinheiral Banco Digital S.A.",
+      "cnpj": "89.020.141/0001-90",
+      "tipo": "Banco digital",
+      "endereco": "Rua Sergipe, 1.120 – Belo Horizonte/MG",
+      "sac": "0800 000 2020",
+      "ouvidoria": "0800 000 2021"
+    },
+    "emitente": {
+      "nome": "Edson Mendes Rodrigues",
+      "cpf": "611.970.816-33",
+      "rg": "16.358.258-3",
+      "nascimento": "1996-02-08",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Mecânico",
+      "renda_mensal": 3100,
+      "endereco": "Rua Padre Anchieta, 540 – Liberdade – Belo Horizonte/MG – CEP 31007-847",
+      "cidade": "Belo Horizonte/MG",
+      "perfil": "empregado CLT há 2 anos",
+      "cliente_desde": "09/2026"
+    },
+    "emissao": "2026-09-29",
+    "praca": "Belo Horizonte/MG",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 4000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 107.79,
+      "valor_total_financiado": 4107.79
+    },
+    "condicoes": {
+      "taxa_am_declarada": 3.49,
+      "taxa_aa_declarada": 50.93,
+      "cet_am_declarado": 3.86,
+      "cet_aa_declarado": 57.56,
+      "n_parcelas": 18,
+      "valor_parcela": 312.86,
+      "primeiro_vencimento": "2026-10-31",
+      "ultimo_vencimento": "2028-03-31",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto em folha de pagamento via eSocial"
+    },
+    "seguro": null,
+    "canal": "Aplicativo do CREDOR",
+    "conta_credito": "Agência 0097 · Conta 69782-7 – conta de titularidade do emitente (dados fictícios)",
+    "vinculo": {
+      "empregador": "Oficina Mineira de Motores Ltda.",
+      "matricula": "835076",
+      "remuneracao": 3100,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-028",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 3.4899,
+      "taxa_efetiva_aa": 50.93,
+      "cet_real_am": 3.8612,
+      "cet_real_aa": 57.56,
+      "iof_correto": 107.79,
+      "iof_cobrado": 107.79,
+      "total_pago_previsto": 5631.52,
+      "parcelas_vencidas_ate_ref": 1,
+      "comprometimento_renda_pct": 10.09
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 3.75,
+      "media_bc_aa": 55.55,
+      "multiplo_da_media": 0.93,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 do consignado do trabalhador privado (55,46% a.a.)",
+      "parcela_se_fosse_a_media": 319.76,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

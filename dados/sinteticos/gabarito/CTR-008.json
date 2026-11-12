@@ -1,0 +1,99 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-008",
+    "vitrine": null,
+    "numero_ccb": "AUR-202609-4081124-8",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Banco Aurora S.A.",
+      "cnpj": "43.860.227/0001-20",
+      "tipo": "Banco múltiplo de varejo (perfil grande banco)",
+      "endereco": "Av. das Nações Unidas, 18.400 – São Paulo/SP",
+      "sac": "0800 000 1010",
+      "ouvidoria": "0800 000 1011"
+    },
+    "emitente": {
+      "nome": "Diego Lopes Carvalho",
+      "cpf": "280.204.384-77",
+      "rg": "24.785.815-6",
+      "nascimento": "1982-08-06",
+      "estado_civil": "solteiro(a)",
+      "profissao": "Vendedor",
+      "renda_mensal": 5400,
+      "endereco": "Rua São Benedito, 1576 – São José – Campinas/SP – CEP 13201-920",
+      "cidade": "Campinas/SP",
+      "perfil": "correntista desde 2014",
+      "cliente_desde": "08/2014"
+    },
+    "emissao": "2026-09-22",
+    "praca": "São Paulo/SP",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 12000.0,
+      "tarifas": {
+        "cadastro": 650.0
+      },
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 408.25,
+      "valor_total_financiado": 13058.25
+    },
+    "condicoes": {
+      "taxa_am_declarada": 6.1,
+      "taxa_aa_declarada": 103.51,
+      "cet_am_declarado": 7.01,
+      "cet_aa_declarado": 125.36,
+      "n_parcelas": 30,
+      "valor_parcela": 969.39,
+      "primeiro_vencimento": "2026-10-23",
+      "ultimo_vencimento": "2029-03-23",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": null,
+    "canal": "Agência / aplicativo do CREDOR",
+    "conta_credito": "Agência 0085 · Conta 61512-0 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-008",
+    "irregularidades_plantadas": [
+      "cadastro_cliente_antigo"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "cadastro_cliente_existente",
+        "gravidade": "media",
+        "explicacao": "Tarifa de cadastro de R$ 650,00 cobrada de cliente desde 08/2014.",
+        "base": "Súmula 566/STJ: só no início do relacionamento"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 6.1,
+      "taxa_efetiva_aa": 103.51,
+      "cet_real_am": 7.0057,
+      "cet_real_aa": 125.36,
+      "iof_correto": 408.25,
+      "iof_cobrado": 408.25,
+      "total_pago_previsto": 29081.48,
+      "parcelas_vencidas_ate_ref": 1,
+      "comprometimento_renda_pct": 17.95
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 0.95,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 (110,94% a.a.)",
+      "parcela_se_fosse_a_media": 1002.97,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

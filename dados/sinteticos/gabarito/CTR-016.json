@@ -1,0 +1,124 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-016",
+    "vitrine": null,
+    "numero_ccb": "VVF-202606-7922439-2",
+    "modalidade": "aquisicao_veiculos",
+    "modalidade_texto": "FINANCIAMENTO DE VEÍCULO – CDC COM ALIENAÇÃO FIDUCIÁRIA",
+    "instituicao": {
+      "razao": "Vale Verde Crédito, Financiamento e Investimento S.A.",
+      "cnpj": "79.067.041/0001-65",
+      "tipo": "Financeira (CFI) focada em veículos usados",
+      "endereco": "Av. T-63, 1.296 – Goiânia/GO",
+      "sac": "0800 000 4040",
+      "ouvidoria": "0800 000 4041"
+    },
+    "emitente": {
+      "nome": "Raimundo Rodrigues Alves",
+      "cpf": "767.940.355-55",
+      "rg": "91.389.915-6",
+      "nascimento": "1987-11-10",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Eletricista autônomo",
+      "renda_mensal": 3900,
+      "endereco": "Rua Dom Pedro II, 779 – Jardim América – Goiânia/GO – CEP 74113-092",
+      "cidade": "Goiânia/GO",
+      "perfil": "novo cliente",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-09",
+    "praca": "Goiânia/GO",
+    "veiculo": {
+      "descricao": "Ford Ka SE 1.0",
+      "ano": "2017/2018",
+      "valor": 42900.0,
+      "entrada": 6000.0,
+      "zero_km": false,
+      "loja": "Garagem Central Veículos Ltda.",
+      "laudo": "VV-LAU-0609-338",
+      "placa": "CZS8A89",
+      "chassi": "9TX3BXLH19MVTPVUG",
+      "renavam": "33032025385"
+    },
+    "valores": {
+      "valor_bem": 42900.0,
+      "entrada": 6000.0,
+      "valor_liberado": 36900.0,
+      "tarifas": {
+        "cadastro": 999.0,
+        "avaliacao": 650.0,
+        "registro": 310.0,
+        "assistencia": 480.0
+      },
+      "seguro_premio": 1660.5,
+      "seguradora": "Proteja Seguros S.A.",
+      "iof": 1358.65,
+      "valor_total_financiado": 42358.15
+    },
+    "condicoes": {
+      "taxa_am_declarada": 3.15,
+      "taxa_aa_declarada": 45.09,
+      "cet_am_declarado": 3.99,
+      "cet_aa_declarado": 59.84,
+      "n_parcelas": 48,
+      "valor_parcela": 1738.36,
+      "primeiro_vencimento": "2026-07-09",
+      "ultimo_vencimento": "2030-06-09",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Boleto bancário mensal"
+    },
+    "seguro": {
+      "optou": true,
+      "termo_apartado": true,
+      "seguradora": "Proteja Seguros S.A.",
+      "premio": 1660.5
+    },
+    "canal": "Loja revendedora (correspondente no País)",
+    "conta_credito": "Agência 0012 · Conta 51617-0 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-016",
+    "irregularidades_plantadas": [
+      "assistencia_embutida"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "taxa_1_5x_media",
+        "gravidade": "media",
+        "explicacao": "Taxa efetiva 3,15% a.m. é 1.60x a média (1,97% a.m.).",
+        "base": "Comparação com a taxa média do BC (referência, não teto)"
+      },
+      {
+        "codigo": "servico_acessorio_embutido",
+        "gravidade": "baixa",
+        "explicacao": "Assistência 24h de R$ 480,00 incluída no valor financiado sem campo de aceite.",
+        "base": "CDC art. 39, I e III"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 3.15,
+      "taxa_efetiva_aa": 45.09,
+      "cet_real_am": 3.9859,
+      "cet_real_aa": 59.84,
+      "iof_correto": 1358.65,
+      "iof_cobrado": 1358.65,
+      "total_pago_previsto": 83441.66,
+      "parcelas_vencidas_ate_ref": 5,
+      "comprometimento_renda_pct": 44.57
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 1.972,
+      "media_bc_aa": 26.41,
+      "multiplo_da_media": 1.6,
+      "fonte_media": "https://oespecialista.safra.com.br/analise/credito-veiculos-junho-2026-localiza-movida/",
+      "nota_media": "média BC jun/2026: 26,4% a.a.",
+      "parcela_se_fosse_a_media": 1381.55,
+      "pago_acima_da_media_total_previsto": 17126.88,
+      "pago_acima_da_media_ate_ref": 1784.05,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

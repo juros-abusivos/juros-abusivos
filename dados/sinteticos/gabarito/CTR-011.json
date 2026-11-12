@@ -1,0 +1,103 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-011",
+    "vitrine": null,
+    "numero_ccb": "CJA-202609-2139680-5",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Credi Já Sociedade de Crédito, Financiamento e Investimento S.A.",
+      "cnpj": "45.458.283/0001-68",
+      "tipo": "Financeira de crédito pessoal para público de maior risco",
+      "endereco": "Av. Conde da Boa Vista, 700 – Recife/PE",
+      "sac": "0800 000 6060",
+      "ouvidoria": "0800 000 6061"
+    },
+    "emitente": {
+      "nome": "Edson Souza Barbosa",
+      "cpf": "695.406.560-05",
+      "rg": "68.699.508-8",
+      "nascimento": "1976-11-11",
+      "estado_civil": "união estável",
+      "profissao": "Ajudante de obras",
+      "renda_mensal": 2100,
+      "endereco": "Rua Tiradentes, 1967 – Parque das Flores – Belém/PA – CEP 66388-223",
+      "cidade": "Belém/PA",
+      "perfil": "novo cliente",
+      "cliente_desde": "09/2026"
+    },
+    "emissao": "2026-09-29",
+    "praca": "Recife/PE",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 1200.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 35.39,
+      "valor_total_financiado": 1235.39
+    },
+    "condicoes": {
+      "taxa_am_declarada": 11.9,
+      "taxa_aa_declarada": 285.44,
+      "cet_am_declarado": 12.79,
+      "cet_aa_declarado": 324.07,
+      "n_parcelas": 10,
+      "valor_parcela": 218.94,
+      "primeiro_vencimento": "2026-10-29",
+      "ultimo_vencimento": "2027-07-29",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": null,
+    "canal": "Loja física – correspondente Credi Já Promotora de Vendas Ltda.",
+    "conta_credito": "Agência 0041 · Conta 49492-2 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-011",
+    "irregularidades_plantadas": [
+      "iof_sem_teto_ou_base_errada"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "taxa_1_5x_media",
+        "gravidade": "media",
+        "explicacao": "Taxa efetiva 11,90% a.m. é 1.85x a média (6,42% a.m.).",
+        "base": "Comparação com a taxa média do BC (referência, não teto)"
+      },
+      {
+        "codigo": "iof_acima_do_legal",
+        "gravidade": "media",
+        "explicacao": "IOF cobrado R$ 35,39; o cálculo aplicou a alíquota diária sobre o valor total até o último vencimento; pela regra (0,38% + 0,0082% ao dia sobre cada amortização, até 365 dias) seria R$ 24,18.",
+        "base": "Decreto 6.306/2007 (alíquotas PF)"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 11.9005,
+      "taxa_efetiva_aa": 285.46,
+      "cet_real_am": 12.7941,
+      "cet_real_aa": 324.07,
+      "iof_correto": 24.18,
+      "iof_cobrado": 35.39,
+      "total_pago_previsto": 2189.32,
+      "parcelas_vencidas_ate_ref": 1,
+      "comprometimento_renda_pct": 10.43
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 1.85,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 (110,94% a.a.)",
+      "parcela_se_fosse_a_media": 171.76,
+      "pago_acima_da_media_total_previsto": 471.8,
+      "pago_acima_da_media_ate_ref": 47.18,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-027",
+    "vitrine": null,
+    "numero_ccb": "FFS-202606-2601462-5",
+    "modalidade": "consignado_clt",
+    "modalidade_texto": "EMPRÉSTIMO CONSIGNADO – PROGRAMA CRÉDITO DO TRABALHADOR",
+    "instituicao": {
+      "razao": "Folha Fácil Sociedade de Crédito Direto S.A.",
+      "cnpj": "94.777.254/0001-74",
+      "tipo": "Fintech (SCD) de consignado privado – Crédito do Trabalhador",
+      "endereco": "Rod. SC-401, 4.150 – Florianópolis/SC",
+      "sac": "0800 000 8080",
+      "ouvidoria": "0800 000 8081"
+    },
+    "emitente": {
+      "nome": "Raimunda Mendes Oliveira",
+      "cpf": "683.099.705-54",
+      "rg": "90.172.378-9",
+      "nascimento": "1975-06-19",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Auxiliar administrativa",
+      "renda_mensal": 2150,
+      "endereco": "Rua São Benedito, 1180 – Santa Mônica – Recife/PE – CEP 50258-060",
+      "cidade": "Recife/PE",
+      "perfil": "empregada CLT há 1 ano",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-23",
+    "praca": "Florianópolis/SC",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 13000.0,
+      "tarifas": {},
+      "seguro_premio": 650.0,
+      "seguradora": "Amparo Seguros S.A.",
+      "iof": 450.57,
+      "valor_total_financiado": 14100.57
+    },
+    "condicoes": {
+      "taxa_am_declarada": 4.6,
+      "taxa_aa_declarada": 71.55,
+      "cet_am_declarado": 5.28,
+      "cet_aa_declarado": 85.52,
+      "n_parcelas": 36,
+      "valor_parcela": 825.75,
+      "primeiro_vencimento": "2026-07-31",
+      "ultimo_vencimento": "2029-06-30",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto em folha de pagamento via eSocial"
+    },
+    "seguro": {
+      "optou": true,
+      "termo_apartado": false,
+      "seguradora": "Amparo Seguros S.A.",
+      "premio": 650.0
+    },
+    "canal": "Aplicativo do CREDOR via CTPS Digital",
+    "conta_credito": "Agência 0053 · Conta 29453-9 – conta de titularidade do emitente (dados fictícios)",
+    "vinculo": {
+      "empregador": "Clínica Boa Saúde Ltda.",
+      "matricula": "894408",
+      "remuneracao": 2150,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-027",
+    "irregularidades_plantadas": [
+      "margem_excedida",
+      "seguro_sem_termo_apartado"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "seguro_sem_opcao",
+        "gravidade": "media",
+        "explicacao": "Seguro prestamista de R$ 650,00 contratado na própria CCB, com seguradora indicada pelo credor (Amparo Seguros S.A.), sem termo separado nem opção de recusa.",
+        "base": "Tema 972/STJ (venda casada)"
+      },
+      {
+        "codigo": "margem_consignavel_excedida",
+        "gravidade": "alta",
+        "explicacao": "Parcela R$ 825,75 + consignados existentes R$ 0,00 = 38,4% da renda de R$ 2.150,00 (limite 35%).",
+        "base": "Lei 10.820/2003 e regras do convênio (margem de 35% para empréstimo)"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 4.6,
+      "taxa_efetiva_aa": 71.55,
+      "cet_real_am": 5.2849,
+      "cet_real_aa": 85.52,
+      "iof_correto": 450.57,
+      "iof_cobrado": 450.57,
+      "total_pago_previsto": 29727.31,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 38.41
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 3.4,
+      "media_bc_aa": 49.36,
+      "multiplo_da_media": 1.35,
+      "fonte_media": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
+      "nota_media": "média BC jun/2026 do consignado privado citada como 3,4% a.m.",
+      "parcela_se_fosse_a_media": 695.99,
+      "pago_acima_da_media_total_previsto": 4671.36,
+      "pago_acima_da_media_ate_ref": 519.04,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

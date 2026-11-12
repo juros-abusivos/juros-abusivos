@@ -1,0 +1,94 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-026",
+    "vitrine": null,
+    "numero_ccb": "AUR-202606-3052694-7",
+    "modalidade": "consignado_clt",
+    "modalidade_texto": "EMPRÉSTIMO CONSIGNADO – PROGRAMA CRÉDITO DO TRABALHADOR",
+    "instituicao": {
+      "razao": "Banco Aurora S.A.",
+      "cnpj": "43.860.227/0001-20",
+      "tipo": "Banco múltiplo de varejo (perfil grande banco)",
+      "endereco": "Av. das Nações Unidas, 18.400 – São Paulo/SP",
+      "sac": "0800 000 1010",
+      "ouvidoria": "0800 000 1011"
+    },
+    "emitente": {
+      "nome": "Simone Alves Lima",
+      "cpf": "523.739.411-73",
+      "rg": "96.235.830-5",
+      "nascimento": "1988-02-12",
+      "estado_civil": "união estável",
+      "profissao": "Supervisora de logística",
+      "renda_mensal": 5200,
+      "endereco": "Rua Rui Barbosa, 1924 – Santa Mônica – São Paulo/SP – CEP 04547-804",
+      "cidade": "São Paulo/SP",
+      "perfil": "empregada CLT há 6 anos",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-11",
+    "praca": "São Paulo/SP",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 10000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 326.31,
+      "valor_total_financiado": 10326.31
+    },
+    "condicoes": {
+      "taxa_am_declarada": 2.95,
+      "taxa_aa_declarada": 41.75,
+      "cet_am_declarado": 3.2,
+      "cet_aa_declarado": 45.93,
+      "n_parcelas": 36,
+      "valor_parcela": 481.4,
+      "primeiro_vencimento": "2026-07-30",
+      "ultimo_vencimento": "2029-06-30",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto em folha de pagamento via eSocial"
+    },
+    "seguro": null,
+    "canal": "Agência / aplicativo do CREDOR",
+    "conta_credito": "Agência 0061 · Conta 47161-5 – conta de titularidade do emitente (dados fictícios)",
+    "vinculo": {
+      "empregador": "TransVale Logística S.A.",
+      "matricula": "296789",
+      "remuneracao": 5200,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-026",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 2.95,
+      "taxa_efetiva_aa": 41.75,
+      "cet_real_am": 3.1996,
+      "cet_real_aa": 45.93,
+      "iof_correto": 326.31,
+      "iof_cobrado": 326.31,
+      "total_pago_previsto": 17330.2,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 9.26
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 3.4,
+      "media_bc_aa": 49.36,
+      "multiplo_da_media": 0.87,
+      "fonte_media": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
+      "nota_media": "média BC jun/2026 do consignado privado citada como 3,4% a.m.",
+      "parcela_se_fosse_a_media": 516.21,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

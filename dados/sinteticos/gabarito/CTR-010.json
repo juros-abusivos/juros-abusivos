@@ -1,0 +1,97 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-010",
+    "vitrine": null,
+    "numero_ccb": "AUR-202609-6823247-7",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Banco Aurora S.A.",
+      "cnpj": "43.860.227/0001-20",
+      "tipo": "Banco múltiplo de varejo (perfil grande banco)",
+      "endereco": "Av. das Nações Unidas, 18.400 – São Paulo/SP",
+      "sac": "0800 000 1010",
+      "ouvidoria": "0800 000 1011"
+    },
+    "emitente": {
+      "nome": "Antônio Andrade Freitas",
+      "cpf": "562.440.409-47",
+      "rg": "34.765.558-2",
+      "nascimento": "1980-11-20",
+      "estado_civil": "casado(a)",
+      "profissao": "Engenheiro civil",
+      "renda_mensal": 9800,
+      "endereco": "Rua Rui Barbosa, 505 – Cidade Nova – São Paulo/SP – CEP 04276-818",
+      "cidade": "São Paulo/SP",
+      "perfil": "correntista desde 2019",
+      "cliente_desde": "10/2019"
+    },
+    "emissao": "2026-09-03",
+    "praca": "São Paulo/SP",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 20000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 655.99,
+      "valor_total_financiado": 20655.99
+    },
+    "condicoes": {
+      "taxa_am_declarada": 5.2,
+      "taxa_aa_declarada": 62.4,
+      "cet_am_declarado": 5.53,
+      "cet_aa_declarado": 90.84,
+      "n_parcelas": 36,
+      "valor_parcela": 1292.37,
+      "primeiro_vencimento": "2026-10-03",
+      "ultimo_vencimento": "2029-09-03",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": null,
+    "canal": "Agência / aplicativo do CREDOR",
+    "conta_credito": "Agência 0012 · Conta 50961-2 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-010",
+    "irregularidades_plantadas": [
+      "capitalizacao_nao_pactuada"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "capitalizacao_nao_pactuada",
+        "gravidade": "media",
+        "explicacao": "Taxa anual impressa (62,40%) é exatamente 12x a mensal e não há cláusula de capitalização, mas as parcelas usam juros compostos (equivalente 83,73% a.a.).",
+        "base": "Súmulas 539 e 541/STJ: capitalização mensal exige pactuação expressa"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 5.2,
+      "taxa_efetiva_aa": 83.73,
+      "cet_real_am": 5.5333,
+      "cet_real_aa": 90.84,
+      "iof_correto": 655.99,
+      "iof_cobrado": 655.99,
+      "total_pago_previsto": 46525.46,
+      "parcelas_vencidas_ate_ref": 2,
+      "comprometimento_renda_pct": 13.19
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 0.81,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 (110,94% a.a.)",
+      "parcela_se_fosse_a_media": 1499.47,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

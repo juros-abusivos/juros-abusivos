@@ -1,0 +1,108 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-019",
+    "vitrine": null,
+    "numero_ccb": "VVF-202606-1699252-7",
+    "modalidade": "aquisicao_veiculos",
+    "modalidade_texto": "FINANCIAMENTO DE VEÍCULO – CDC COM ALIENAÇÃO FIDUCIÁRIA",
+    "instituicao": {
+      "razao": "Vale Verde Crédito, Financiamento e Investimento S.A.",
+      "cnpj": "79.067.041/0001-65",
+      "tipo": "Financeira (CFI) focada em veículos usados",
+      "endereco": "Av. T-63, 1.296 – Goiânia/GO",
+      "sac": "0800 000 4040",
+      "ouvidoria": "0800 000 4041"
+    },
+    "emitente": {
+      "nome": "Sandra Vieira Pereira",
+      "cpf": "340.605.971-73",
+      "rg": "26.899.727-4",
+      "nascimento": "1982-02-09",
+      "estado_civil": "união estável",
+      "profissao": "Cabeleireira",
+      "renda_mensal": 4600,
+      "endereco": "Av. Brasil, 1191 – Industrial – Goiânia/GO – CEP 74600-746",
+      "cidade": "Goiânia/GO",
+      "perfil": "novo cliente",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-30",
+    "praca": "Goiânia/GO",
+    "veiculo": {
+      "descricao": "Hyundai HB20 Comfort 1.0",
+      "ano": "2018/2018",
+      "valor": 49900.0,
+      "entrada": 10000.0,
+      "zero_km": false,
+      "loja": "Auto Center Ipê Veículos Ltda.",
+      "laudo": "VV-LAU-0630-512",
+      "placa": "GRN7A75",
+      "chassi": "905VUKVB8XDAY93RB",
+      "renavam": "35702492950"
+    },
+    "valores": {
+      "valor_bem": 49900.0,
+      "entrada": 10000.0,
+      "valor_liberado": 39900.0,
+      "tarifas": {
+        "cadastro": 999.0,
+        "avaliacao": 590.0,
+        "registro": 290.0
+      },
+      "seguro_premio": 0.0,
+      "seguradora": "Vale Verde Seguradora S.A.",
+      "iof": 1375.17,
+      "valor_total_financiado": 43154.17
+    },
+    "condicoes": {
+      "taxa_am_declarada": 2.69,
+      "taxa_aa_declarada": 37.51,
+      "cet_am_declarado": 3.15,
+      "cet_aa_declarado": 45.08,
+      "n_parcelas": 48,
+      "valor_parcela": 1624.03,
+      "primeiro_vencimento": "2026-07-30",
+      "ultimo_vencimento": "2030-06-30",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Boleto bancário mensal"
+    },
+    "seguro": {
+      "optou": false,
+      "termo_apartado": true,
+      "seguradora": "Vale Verde Seguradora S.A.",
+      "premio": 0.0
+    },
+    "canal": "Loja revendedora (correspondente no País)",
+    "conta_credito": "Agência 0087 · Conta 25586-4 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-019",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 2.69,
+      "taxa_efetiva_aa": 37.51,
+      "cet_real_am": 3.1498,
+      "cet_real_aa": 45.08,
+      "iof_correto": 1375.17,
+      "iof_cobrado": 1375.17,
+      "total_pago_previsto": 77953.73,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 35.3
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 1.972,
+      "media_bc_aa": 26.41,
+      "multiplo_da_media": 1.36,
+      "fonte_media": "https://oespecialista.safra.com.br/analise/credito-veiculos-junho-2026-localiza-movida/",
+      "nota_media": "média BC jun/2026: 26,4% a.a.",
+      "parcela_se_fosse_a_media": 1407.38,
+      "pago_acima_da_media_total_previsto": 10399.2,
+      "pago_acima_da_media_ate_ref": 866.6,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

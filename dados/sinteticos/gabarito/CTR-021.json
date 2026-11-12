@@ -1,0 +1,94 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-021",
+    "vitrine": null,
+    "numero_ccb": "AUR-202609-5313424-3",
+    "modalidade": "consignado_inss",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL CONSIGNADO EM BENEFÍCIO PREVIDENCIÁRIO (INSS)",
+    "instituicao": {
+      "razao": "Banco Aurora S.A.",
+      "cnpj": "43.860.227/0001-20",
+      "tipo": "Banco múltiplo de varejo (perfil grande banco)",
+      "endereco": "Av. das Nações Unidas, 18.400 – São Paulo/SP",
+      "sac": "0800 000 1010",
+      "ouvidoria": "0800 000 1011"
+    },
+    "emitente": {
+      "nome": "Edson Fernandes Rodrigues",
+      "cpf": "893.889.327-91",
+      "rg": "99.139.763-1",
+      "nascimento": "1958-12-09",
+      "estado_civil": "união estável",
+      "profissao": "Aposentado",
+      "renda_mensal": 4350.0,
+      "endereco": "Travessa Santa Luzia, 1251 – Liberdade – São Paulo/SP – CEP 03161-162",
+      "cidade": "São Paulo/SP",
+      "perfil": "aposentado por tempo de contribuição (espécie 42)",
+      "cliente_desde": "09/2026"
+    },
+    "emissao": "2026-09-24",
+    "praca": "São Paulo/SP",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 18000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 617.42,
+      "valor_total_financiado": 18617.42
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.72,
+      "taxa_aa_declarada": 22.71,
+      "cet_am_declarado": 1.84,
+      "cet_aa_declarado": 24.46,
+      "n_parcelas": 96,
+      "valor_parcela": 402.97,
+      "primeiro_vencimento": "2026-11-02",
+      "ultimo_vencimento": "2034-10-02",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto no benefício previdenciário"
+    },
+    "seguro": null,
+    "canal": "Agência / aplicativo do CREDOR",
+    "conta_credito": "Agência 0097 · Conta 76895-0 – conta de titularidade do emitente (dados fictícios)",
+    "beneficio": {
+      "nb": "104.573.254-3",
+      "especie": "42",
+      "valor": 4350.0,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-021",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 1.72,
+      "taxa_efetiva_aa": 22.71,
+      "cet_real_am": 1.8401,
+      "cet_real_aa": 24.46,
+      "iof_correto": 617.42,
+      "iof_cobrado": 617.42,
+      "total_pago_previsto": 38685.41,
+      "parcelas_vencidas_ate_ref": 1,
+      "comprometimento_renda_pct": 9.26
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 1.76,
+      "media_bc_aa": 23.29,
+      "multiplo_da_media": 0.98,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 (23,22% a.a.)",
+      "parcela_se_fosse_a_media": 408.79,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

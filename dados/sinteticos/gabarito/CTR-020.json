@@ -1,0 +1,94 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-020",
+    "vitrine": null,
+    "numero_ccb": "PRV-202606-2594109-0",
+    "modalidade": "consignado_inss",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL CONSIGNADO EM BENEFÍCIO PREVIDENCIÁRIO (INSS)",
+    "instituicao": {
+      "razao": "Banco Prevmais S.A.",
+      "cnpj": "51.804.899/0001-46",
+      "tipo": "Banco médio especializado em consignado",
+      "endereco": "Av. Presidente Vargas, 955 – Rio de Janeiro/RJ",
+      "sac": "0800 000 7070",
+      "ouvidoria": "0800 000 7071"
+    },
+    "emitente": {
+      "nome": "Maria Aparecida Moreira Ribeiro",
+      "cpf": "191.169.611-55",
+      "rg": "71.584.297-4",
+      "nascimento": "1958-11-01",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Pensionista",
+      "renda_mensal": 1621.0,
+      "endereco": "Rua Tiradentes, 1589 – Centro – Salvador/BA – CEP 40544-643",
+      "cidade": "Salvador/BA",
+      "perfil": "pensionista (espécie 21)",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-16",
+    "praca": "Rio de Janeiro/RJ",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 6500.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 222.98,
+      "valor_total_financiado": 6722.98
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.79,
+      "taxa_aa_declarada": 23.73,
+      "cet_am_declarado": 1.92,
+      "cet_aa_declarado": 25.64,
+      "n_parcelas": 84,
+      "valor_parcela": 158.21,
+      "primeiro_vencimento": "2026-08-02",
+      "ultimo_vencimento": "2033-07-02",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto no benefício previdenciário"
+    },
+    "seguro": null,
+    "canal": "Correspondente bancário – Mais Vida Promotora de Crédito Ltda.",
+    "conta_credito": "Agência 0005 · Conta 48393-6 – conta de titularidade do emitente (dados fictícios)",
+    "beneficio": {
+      "nb": "102.190.904-9",
+      "especie": "21",
+      "valor": 1621.0,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-020",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 1.79,
+      "taxa_efetiva_aa": 23.73,
+      "cet_real_am": 1.9205,
+      "cet_real_aa": 25.64,
+      "iof_correto": 222.98,
+      "iof_cobrado": 222.98,
+      "total_pago_previsto": 13289.52,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 9.76
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 1.8,
+      "media_bc_aa": 23.87,
+      "multiplo_da_media": 0.99,
+      "fonte_media": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
+      "nota_media": "média BC jun/2026 citada como 1,8% a.m. (arredondada)",
+      "parcela_se_fosse_a_media": 158.73,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

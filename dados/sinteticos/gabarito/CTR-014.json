@@ -1,0 +1,108 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-014",
+    "vitrine": null,
+    "numero_ccb": "AUR-202608-2679484-7",
+    "modalidade": "aquisicao_veiculos",
+    "modalidade_texto": "FINANCIAMENTO DE VEÍCULO – CDC COM ALIENAÇÃO FIDUCIÁRIA",
+    "instituicao": {
+      "razao": "Banco Aurora S.A.",
+      "cnpj": "43.860.227/0001-20",
+      "tipo": "Banco múltiplo de varejo (perfil grande banco)",
+      "endereco": "Av. das Nações Unidas, 18.400 – São Paulo/SP",
+      "sac": "0800 000 1010",
+      "ouvidoria": "0800 000 1011"
+    },
+    "emitente": {
+      "nome": "Luciana Soares Andrade",
+      "cpf": "282.753.768-17",
+      "rg": "34.156.742-2",
+      "nascimento": "1990-05-10",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Analista financeira",
+      "renda_mensal": 8700,
+      "endereco": "Rua Tiradentes, 1782 – Industrial – São Paulo/SP – CEP 05479-260",
+      "cidade": "São Paulo/SP",
+      "perfil": "novo cliente",
+      "cliente_desde": "08/2026"
+    },
+    "emissao": "2026-08-05",
+    "praca": "São Paulo/SP",
+    "veiculo": {
+      "descricao": "Hyundai HB20 Platinum 1.0 Turbo",
+      "ano": "2023/2023",
+      "valor": 84500.0,
+      "entrada": 25000.0,
+      "zero_km": false,
+      "loja": "Mais Carros Seminovos Ltda.",
+      "laudo": "LV-2026-081147",
+      "placa": "UPG0B19",
+      "chassi": "9RHHK2BE90K9FH7VL",
+      "renavam": "52063778344"
+    },
+    "valores": {
+      "valor_bem": 84500.0,
+      "entrada": 25000.0,
+      "valor_liberado": 59500.0,
+      "tarifas": {
+        "cadastro": 790.0,
+        "avaliacao": 340.0,
+        "registro": 260.0
+      },
+      "seguro_premio": 1904.0,
+      "seguradora": "Proteja Seguros S.A.",
+      "iof": 2044.14,
+      "valor_total_financiado": 64838.14
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.89,
+      "taxa_aa_declarada": 25.19,
+      "cet_am_declarado": 2.34,
+      "cet_aa_declarado": 32.03,
+      "n_parcelas": 48,
+      "valor_parcela": 2081.55,
+      "primeiro_vencimento": "2026-09-07",
+      "ultimo_vencimento": "2030-08-07",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Boleto bancário mensal"
+    },
+    "seguro": {
+      "optou": true,
+      "termo_apartado": true,
+      "seguradora": "Proteja Seguros S.A.",
+      "premio": 1904.0
+    },
+    "canal": "Agência / aplicativo do CREDOR",
+    "conta_credito": "Agência 0041 · Conta 60627-8 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-014",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 1.89,
+      "taxa_efetiva_aa": 25.19,
+      "cet_real_am": 2.3423,
+      "cet_real_aa": 32.03,
+      "iof_correto": 2044.14,
+      "iof_cobrado": 2044.14,
+      "total_pago_previsto": 99914.13,
+      "parcelas_vencidas_ate_ref": 3,
+      "comprometimento_renda_pct": 23.93
+    },
+    "referencia_mercado": {
+      "mes": "2026-08",
+      "media_bc_am": 1.973,
+      "media_bc_aa": 26.42,
+      "multiplo_da_media": 0.96,
+      "fonte_media": "https://garagem360.com.br/?p=321743",
+      "nota_media": "média BC ago/2026: 26,42% a.a. (série SGS 20749)",
+      "parcela_se_fosse_a_media": 2117.8,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-025",
+    "vitrine": null,
+    "numero_ccb": "FFS-202609-7845452-1",
+    "modalidade": "consignado_clt",
+    "modalidade_texto": "EMPRÉSTIMO CONSIGNADO – PROGRAMA CRÉDITO DO TRABALHADOR",
+    "instituicao": {
+      "razao": "Folha Fácil Sociedade de Crédito Direto S.A.",
+      "cnpj": "94.777.254/0001-74",
+      "tipo": "Fintech (SCD) de consignado privado – Crédito do Trabalhador",
+      "endereco": "Rod. SC-401, 4.150 – Florianópolis/SC",
+      "sac": "0800 000 8080",
+      "ouvidoria": "0800 000 8081"
+    },
+    "emitente": {
+      "nome": "Rodrigo Andrade Barbosa",
+      "cpf": "074.522.952-36",
+      "rg": "80.133.815-6",
+      "nascimento": "1986-03-21",
+      "estado_civil": "divorciado(a)",
+      "profissao": "Operador de caixa",
+      "renda_mensal": 2900,
+      "endereco": "Rua Tiradentes, 1001 – Liberdade – Florianópolis/SC – CEP 88901-256",
+      "cidade": "Florianópolis/SC",
+      "perfil": "empregado CLT há 3 anos",
+      "cliente_desde": "09/2026"
+    },
+    "emissao": "2026-09-17",
+    "praca": "Florianópolis/SC",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 6000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 186.03,
+      "valor_total_financiado": 6186.03
+    },
+    "condicoes": {
+      "taxa_am_declarada": 4.79,
+      "taxa_aa_declarada": 75.32,
+      "cet_am_declarado": 5.16,
+      "cet_aa_declarado": 82.88,
+      "n_parcelas": 24,
+      "valor_parcela": 451.35,
+      "primeiro_vencimento": "2026-10-31",
+      "ultimo_vencimento": "2028-09-30",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto em folha de pagamento via eSocial"
+    },
+    "seguro": null,
+    "canal": "Aplicativo do CREDOR via CTPS Digital",
+    "conta_credito": "Agência 0068 · Conta 83173-8 – conta de titularidade do emitente (dados fictícios)",
+    "vinculo": {
+      "empregador": "Supermercados Litoral Ltda.",
+      "matricula": "653220",
+      "remuneracao": 2900,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-025",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 4.79,
+      "taxa_efetiva_aa": 75.32,
+      "cet_real_am": 5.1594,
+      "cet_real_aa": 82.88,
+      "iof_correto": 186.03,
+      "iof_cobrado": 186.03,
+      "total_pago_previsto": 10832.34,
+      "parcelas_vencidas_ate_ref": 1,
+      "comprometimento_renda_pct": 15.56
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 3.75,
+      "media_bc_aa": 55.55,
+      "multiplo_da_media": 1.28,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 do consignado do trabalhador privado (55,46% a.a.)",
+      "parcela_se_fosse_a_media": 404.09,
+      "pago_acima_da_media_total_previsto": 1134.24,
+      "pago_acima_da_media_ate_ref": 47.26,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

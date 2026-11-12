@@ -1,0 +1,101 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-018",
+    "vitrine": null,
+    "numero_ccb": "PBD-202608-9351432-6",
+    "modalidade": "aquisicao_veiculos",
+    "modalidade_texto": "FINANCIAMENTO DE VEÍCULO – CDC COM ALIENAÇÃO FIDUCIÁRIA",
+    "instituicao": {
+      "razao": "Pinheiral Banco Digital S.A.",
+      "cnpj": "89.020.141/0001-90",
+      "tipo": "Banco digital",
+      "endereco": "Rua Sergipe, 1.120 – Belo Horizonte/MG",
+      "sac": "0800 000 2020",
+      "ouvidoria": "0800 000 2021"
+    },
+    "emitente": {
+      "nome": "Rosângela Ribeiro Rocha",
+      "cpf": "538.709.779-75",
+      "rg": "57.788.714-1",
+      "nascimento": "1985-07-09",
+      "estado_civil": "união estável",
+      "profissao": "Desenvolvedora de software",
+      "renda_mensal": 9100,
+      "endereco": "Rua Rui Barbosa, 1867 – Industrial – Belo Horizonte/MG – CEP 31678-544",
+      "cidade": "Belo Horizonte/MG",
+      "perfil": "cliente desde 2021",
+      "cliente_desde": "05/2021"
+    },
+    "emissao": "2026-08-27",
+    "praca": "Belo Horizonte/MG",
+    "veiculo": {
+      "descricao": "Chevrolet Onix 1.0 LT",
+      "ano": "2022/2022",
+      "valor": 66000.0,
+      "entrada": 30000.0,
+      "zero_km": false,
+      "loja": "Mais Carros Seminovos Ltda.",
+      "laudo": "PBD-AV-27082026-44",
+      "placa": "LLH6H32",
+      "chassi": "96HFTL17UYLJM4RD0",
+      "renavam": "92730635356"
+    },
+    "valores": {
+      "valor_bem": 66000.0,
+      "entrada": 30000.0,
+      "valor_liberado": 36000.0,
+      "tarifas": {
+        "registro": 220.0
+      },
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 1124.69,
+      "valor_total_financiado": 37344.69
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.62,
+      "taxa_aa_declarada": 21.27,
+      "cet_am_declarado": 1.87,
+      "cet_aa_declarado": 24.86,
+      "n_parcelas": 36,
+      "valor_parcela": 1382.08,
+      "primeiro_vencimento": "2026-09-26",
+      "ultimo_vencimento": "2029-08-26",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Boleto bancário mensal"
+    },
+    "seguro": null,
+    "canal": "Aplicativo do CREDOR",
+    "conta_credito": "Agência 0007 · Conta 82835-4 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-018",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 1.62,
+      "taxa_efetiva_aa": 21.27,
+      "cet_real_am": 1.8672,
+      "cet_real_aa": 24.86,
+      "iof_correto": 1124.69,
+      "iof_cobrado": 1124.69,
+      "total_pago_previsto": 49754.7,
+      "parcelas_vencidas_ate_ref": 2,
+      "comprometimento_renda_pct": 15.19
+    },
+    "referencia_mercado": {
+      "mes": "2026-08",
+      "media_bc_am": 1.973,
+      "media_bc_aa": 26.42,
+      "multiplo_da_media": 0.82,
+      "fonte_media": "https://garagem360.com.br/?p=321743",
+      "nota_media": "média BC ago/2026: 26,42% a.a. (série SGS 20749)",
+      "parcela_se_fosse_a_media": 1464.88,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

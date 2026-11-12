@@ -1,0 +1,102 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-012",
+    "vitrine": null,
+    "numero_ccb": "KAI-202606-5280400-8",
+    "modalidade": "aquisicao_veiculos",
+    "modalidade_texto": "FINANCIAMENTO DE VEÍCULO – CDC COM ALIENAÇÃO FIDUCIÁRIA",
+    "instituicao": {
+      "razao": "Banco Kairo S.A.",
+      "cnpj": "39.772.004/0001-33",
+      "tipo": "Banco ligado a rede de concessionárias (taxas promocionais em 0 km)",
+      "endereco": "Av. Norte-Sul, 2.200 – Campinas/SP",
+      "sac": "0800 000 5050",
+      "ouvidoria": "0800 000 5051"
+    },
+    "emitente": {
+      "nome": "Maria Aparecida Oliveira Carvalho",
+      "cpf": "097.336.140-02",
+      "rg": "88.850.347-1",
+      "nascimento": "1988-06-17",
+      "estado_civil": "solteiro(a)",
+      "profissao": "Médica veterinária",
+      "renda_mensal": 14500,
+      "endereco": "Rua Tiradentes, 464 – Industrial – Campinas/SP – CEP 13698-748",
+      "cidade": "Campinas/SP",
+      "perfil": "novo cliente",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-18",
+    "praca": "Campinas/SP",
+    "veiculo": {
+      "descricao": "Fiat Pulse Drive 1.3",
+      "ano": "2026/2026",
+      "valor": 112990.0,
+      "entrada": 45000.0,
+      "zero_km": true,
+      "loja": "Kairo Veículos Campinas Ltda.",
+      "laudo": null,
+      "placa": "A emplacar",
+      "chassi": "9JAG5KRS4SY28F0N7",
+      "renavam": "A emitir"
+    },
+    "valores": {
+      "valor_bem": 112990.0,
+      "entrada": 45000.0,
+      "valor_liberado": 67990.0,
+      "tarifas": {
+        "cadastro": 990.0,
+        "registro": 280.0
+      },
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 2122.1,
+      "valor_total_financiado": 71382.1
+    },
+    "condicoes": {
+      "taxa_am_declarada": 0.89,
+      "taxa_aa_declarada": 11.22,
+      "cet_am_declarado": 1.19,
+      "cet_aa_declarado": 15.19,
+      "n_parcelas": 36,
+      "valor_parcela": 2331.66,
+      "primeiro_vencimento": "2026-07-18",
+      "ultimo_vencimento": "2029-06-18",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Boleto bancário mensal"
+    },
+    "seguro": null,
+    "canal": "Concessionária (ponto de venda)",
+    "conta_credito": "Agência 0016 · Conta 47766-8 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-012",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 0.89,
+      "taxa_efetiva_aa": 11.22,
+      "cet_real_am": 1.1851,
+      "cet_real_aa": 15.19,
+      "iof_correto": 2122.1,
+      "iof_cobrado": 2122.1,
+      "total_pago_previsto": 83939.95,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 16.08
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 1.972,
+      "media_bc_aa": 26.41,
+      "multiplo_da_media": 0.45,
+      "fonte_media": "https://oespecialista.safra.com.br/analise/credito-veiculos-junho-2026-localiza-movida/",
+      "nota_media": "média BC jun/2026: 26,4% a.a.",
+      "parcela_se_fosse_a_media": 2801.57,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

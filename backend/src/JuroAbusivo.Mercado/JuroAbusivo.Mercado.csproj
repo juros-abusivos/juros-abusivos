@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dados do Banco Central: Olinda (taxas por instituição), SGS (média por modalidade), semente local e cache. -->
+  <ItemGroup>
+    <ProjectReference Include="..\JuroAbusivo.Core\JuroAbusivo.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

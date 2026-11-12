@@ -1,0 +1,88 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-004",
+    "vitrine": null,
+    "numero_ccb": "PBD-202609-6348480-0",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Pinheiral Banco Digital S.A.",
+      "cnpj": "89.020.141/0001-90",
+      "tipo": "Banco digital",
+      "endereco": "Rua Sergipe, 1.120 – Belo Horizonte/MG",
+      "sac": "0800 000 2020",
+      "ouvidoria": "0800 000 2021"
+    },
+    "emitente": {
+      "nome": "José Carlos dos Santos Ferreira",
+      "cpf": "665.725.154-96",
+      "rg": "46.717.186-2",
+      "nascimento": "1988-09-28",
+      "estado_civil": "casado(a)",
+      "profissao": "Analista de suporte",
+      "renda_mensal": 6200,
+      "endereco": "Rua das Palmeiras, 678 – Jardim América – Curitiba/PR – CEP 81556-878",
+      "cidade": "Curitiba/PR",
+      "perfil": "cliente desde 2022",
+      "cliente_desde": "12/2022"
+    },
+    "emissao": "2026-09-08",
+    "praca": "Belo Horizonte/MG",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 5000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 135.8,
+      "valor_total_financiado": 5135.8
+    },
+    "condicoes": {
+      "taxa_am_declarada": 4.19,
+      "taxa_aa_declarada": 63.65,
+      "cet_am_declarado": 4.59,
+      "cet_aa_declarado": 71.25,
+      "n_parcelas": 18,
+      "valor_parcela": 413.79,
+      "primeiro_vencimento": "2026-10-08",
+      "ultimo_vencimento": "2028-03-08",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": null,
+    "canal": "Aplicativo do CREDOR",
+    "conta_credito": "Agência 0011 · Conta 93955-5 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-004",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 4.1901,
+      "taxa_efetiva_aa": 63.65,
+      "cet_real_am": 4.585,
+      "cet_real_aa": 71.25,
+      "iof_correto": 135.8,
+      "iof_cobrado": 135.8,
+      "total_pago_previsto": 7448.15,
+      "parcelas_vencidas_ate_ref": 2,
+      "comprometimento_renda_pct": 6.67
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 0.65,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 (110,94% a.a.)",
+      "parcela_se_fosse_a_media": 492.41,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

@@ -1,0 +1,3443 @@
+{
+ "_aviso": "DADOS FICTÍCIOS para demo offline. Instituições inventadas; taxas geradas em torno da média e da dispersão de referencias_mercado.json. Substituir pela Olinda real.",
+ "credito_pessoal_nao_consignado": {
+  "2025-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.23,
+    "taxa_aa": 15.8,
+    "posicao": 1,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.98,
+    "taxa_aa": 26.53,
+    "posicao": 2,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.74,
+    "taxa_aa": 38.32,
+    "posicao": 3,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 3.49,
+    "taxa_aa": 50.93,
+    "posicao": 4,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 4.25,
+    "taxa_aa": 64.78,
+    "posicao": 5,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 5.0,
+    "taxa_aa": 79.59,
+    "posicao": 6,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 5.76,
+    "taxa_aa": 95.82,
+    "posicao": 7,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 6.48,
+    "taxa_aa": 112.43,
+    "posicao": 8,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 7.61,
+    "taxa_aa": 141.12,
+    "posicao": 9,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 9.59,
+    "taxa_aa": 200.09,
+    "posicao": 10,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 12.22,
+    "taxa_aa": 298.88,
+    "posicao": 11,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 15.41,
+    "taxa_aa": 458.37,
+    "posicao": 12,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   }
+  ],
+  "2026-06": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.23,
+    "taxa_aa": 15.8,
+    "posicao": 1,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.98,
+    "taxa_aa": 26.53,
+    "posicao": 2,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.74,
+    "taxa_aa": 38.32,
+    "posicao": 3,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 3.49,
+    "taxa_aa": 50.93,
+    "posicao": 4,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 4.25,
+    "taxa_aa": 64.78,
+    "posicao": 5,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 5.0,
+    "taxa_aa": 79.59,
+    "posicao": 6,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 5.76,
+    "taxa_aa": 95.82,
+    "posicao": 7,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 6.48,
+    "taxa_aa": 112.43,
+    "posicao": 8,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 7.61,
+    "taxa_aa": 141.12,
+    "posicao": 9,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 9.59,
+    "taxa_aa": 200.09,
+    "posicao": 10,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 12.22,
+    "taxa_aa": 298.88,
+    "posicao": 11,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 15.41,
+    "taxa_aa": 458.37,
+    "posicao": 12,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   }
+  ],
+  "2026-07": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.23,
+    "taxa_aa": 15.8,
+    "posicao": 1,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.98,
+    "taxa_aa": 26.53,
+    "posicao": 2,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.74,
+    "taxa_aa": 38.32,
+    "posicao": 3,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 3.49,
+    "taxa_aa": 50.93,
+    "posicao": 4,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 4.25,
+    "taxa_aa": 64.78,
+    "posicao": 5,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 5.0,
+    "taxa_aa": 79.59,
+    "posicao": 6,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 5.76,
+    "taxa_aa": 95.82,
+    "posicao": 7,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 6.48,
+    "taxa_aa": 112.43,
+    "posicao": 8,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 7.61,
+    "taxa_aa": 141.12,
+    "posicao": 9,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 9.59,
+    "taxa_aa": 200.09,
+    "posicao": 10,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 12.22,
+    "taxa_aa": 298.88,
+    "posicao": 11,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 15.41,
+    "taxa_aa": 458.37,
+    "posicao": 12,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   }
+  ],
+  "2026-08": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.23,
+    "taxa_aa": 15.8,
+    "posicao": 1,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.98,
+    "taxa_aa": 26.53,
+    "posicao": 2,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.74,
+    "taxa_aa": 38.32,
+    "posicao": 3,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 3.49,
+    "taxa_aa": 50.93,
+    "posicao": 4,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 4.25,
+    "taxa_aa": 64.78,
+    "posicao": 5,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 5.0,
+    "taxa_aa": 79.59,
+    "posicao": 6,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 5.76,
+    "taxa_aa": 95.82,
+    "posicao": 7,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 6.48,
+    "taxa_aa": 112.43,
+    "posicao": 8,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 7.61,
+    "taxa_aa": 141.12,
+    "posicao": 9,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 9.59,
+    "taxa_aa": 200.09,
+    "posicao": 10,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 12.22,
+    "taxa_aa": 298.88,
+    "posicao": 11,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 15.41,
+    "taxa_aa": 458.37,
+    "posicao": 12,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   }
+  ],
+  "2026-09": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.23,
+    "taxa_aa": 15.8,
+    "posicao": 1,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.98,
+    "taxa_aa": 26.53,
+    "posicao": 2,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.74,
+    "taxa_aa": 38.32,
+    "posicao": 3,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 3.49,
+    "taxa_aa": 50.93,
+    "posicao": 4,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 4.25,
+    "taxa_aa": 64.78,
+    "posicao": 5,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 5.0,
+    "taxa_aa": 79.59,
+    "posicao": 6,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 5.76,
+    "taxa_aa": 95.82,
+    "posicao": 7,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 6.48,
+    "taxa_aa": 112.43,
+    "posicao": 8,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 7.61,
+    "taxa_aa": 141.12,
+    "posicao": 9,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 9.59,
+    "taxa_aa": 200.09,
+    "posicao": 10,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 12.22,
+    "taxa_aa": 298.88,
+    "posicao": 11,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 15.41,
+    "taxa_aa": 458.37,
+    "posicao": 12,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   }
+  ],
+  "2026-10": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.23,
+    "taxa_aa": 15.8,
+    "posicao": 1,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.98,
+    "taxa_aa": 26.53,
+    "posicao": 2,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.74,
+    "taxa_aa": 38.32,
+    "posicao": 3,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 3.49,
+    "taxa_aa": 50.93,
+    "posicao": 4,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 4.25,
+    "taxa_aa": 64.78,
+    "posicao": 5,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 5.0,
+    "taxa_aa": 79.59,
+    "posicao": 6,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 5.76,
+    "taxa_aa": 95.82,
+    "posicao": 7,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 6.48,
+    "taxa_aa": 112.43,
+    "posicao": 8,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 7.61,
+    "taxa_aa": 141.12,
+    "posicao": 9,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 9.59,
+    "taxa_aa": 200.09,
+    "posicao": 10,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 12.22,
+    "taxa_aa": 298.88,
+    "posicao": 11,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 15.41,
+    "taxa_aa": 458.37,
+    "posicao": 12,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   }
+  ],
+  "2026-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.23,
+    "taxa_aa": 15.8,
+    "posicao": 1,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.98,
+    "taxa_aa": 26.53,
+    "posicao": 2,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.74,
+    "taxa_aa": 38.32,
+    "posicao": 3,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 3.49,
+    "taxa_aa": 50.93,
+    "posicao": 4,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 4.25,
+    "taxa_aa": 64.78,
+    "posicao": 5,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 5.0,
+    "taxa_aa": 79.59,
+    "posicao": 6,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 5.76,
+    "taxa_aa": 95.82,
+    "posicao": 7,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 6.48,
+    "taxa_aa": 112.43,
+    "posicao": 8,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 7.61,
+    "taxa_aa": 141.12,
+    "posicao": 9,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 9.59,
+    "taxa_aa": 200.09,
+    "posicao": 10,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 12.22,
+    "taxa_aa": 298.88,
+    "posicao": 11,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 15.41,
+    "taxa_aa": 458.37,
+    "posicao": 12,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   }
+  ]
+ },
+ "aquisicao_veiculos": {
+  "2025-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 0.42,
+    "taxa_aa": 5.16,
+    "posicao": 1,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 0.65,
+    "taxa_aa": 8.08,
+    "posicao": 2,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 0.88,
+    "taxa_aa": 11.09,
+    "posicao": 3,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.1,
+    "taxa_aa": 14.03,
+    "posicao": 4,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.33,
+    "taxa_aa": 17.18,
+    "posicao": 5,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.56,
+    "taxa_aa": 20.41,
+    "posicao": 6,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.79,
+    "taxa_aa": 23.73,
+    "posicao": 7,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 2.0,
+    "taxa_aa": 26.82,
+    "posicao": 8,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.35,
+    "taxa_aa": 32.15,
+    "posicao": 9,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.97,
+    "taxa_aa": 42.08,
+    "posicao": 10,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.78,
+    "taxa_aa": 56.09,
+    "posicao": 11,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.77,
+    "taxa_aa": 74.92,
+    "posicao": 12,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   }
+  ],
+  "2026-06": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 0.42,
+    "taxa_aa": 5.16,
+    "posicao": 1,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 0.65,
+    "taxa_aa": 8.08,
+    "posicao": 2,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 0.87,
+    "taxa_aa": 10.95,
+    "posicao": 3,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.1,
+    "taxa_aa": 14.03,
+    "posicao": 4,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 5,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.55,
+    "taxa_aa": 20.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.77,
+    "taxa_aa": 23.43,
+    "posicao": 7,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.99,
+    "taxa_aa": 26.68,
+    "posicao": 8,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.34,
+    "taxa_aa": 31.99,
+    "posicao": 9,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.95,
+    "taxa_aa": 41.75,
+    "posicao": 10,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.75,
+    "taxa_aa": 55.55,
+    "posicao": 11,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.73,
+    "taxa_aa": 74.12,
+    "posicao": 12,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   }
+  ],
+  "2026-07": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 0.42,
+    "taxa_aa": 5.16,
+    "posicao": 1,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 0.65,
+    "taxa_aa": 8.08,
+    "posicao": 2,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 0.87,
+    "taxa_aa": 10.95,
+    "posicao": 3,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.1,
+    "taxa_aa": 14.03,
+    "posicao": 4,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 5,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.55,
+    "taxa_aa": 20.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.77,
+    "taxa_aa": 23.43,
+    "posicao": 7,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.99,
+    "taxa_aa": 26.68,
+    "posicao": 8,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.34,
+    "taxa_aa": 31.99,
+    "posicao": 9,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.95,
+    "taxa_aa": 41.75,
+    "posicao": 10,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.75,
+    "taxa_aa": 55.55,
+    "posicao": 11,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.73,
+    "taxa_aa": 74.12,
+    "posicao": 12,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   }
+  ],
+  "2026-08": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 0.42,
+    "taxa_aa": 5.16,
+    "posicao": 1,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 0.65,
+    "taxa_aa": 8.08,
+    "posicao": 2,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 0.87,
+    "taxa_aa": 10.95,
+    "posicao": 3,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.1,
+    "taxa_aa": 14.03,
+    "posicao": 4,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 5,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.55,
+    "taxa_aa": 20.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.78,
+    "taxa_aa": 23.58,
+    "posicao": 7,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.99,
+    "taxa_aa": 26.68,
+    "posicao": 8,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.34,
+    "taxa_aa": 31.99,
+    "posicao": 9,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.95,
+    "taxa_aa": 41.75,
+    "posicao": 10,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.76,
+    "taxa_aa": 55.73,
+    "posicao": 11,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.74,
+    "taxa_aa": 74.32,
+    "posicao": 12,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   }
+  ],
+  "2026-09": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 0.42,
+    "taxa_aa": 5.16,
+    "posicao": 1,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 0.65,
+    "taxa_aa": 8.08,
+    "posicao": 2,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 0.87,
+    "taxa_aa": 10.95,
+    "posicao": 3,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.1,
+    "taxa_aa": 14.03,
+    "posicao": 4,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 5,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.55,
+    "taxa_aa": 20.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.78,
+    "taxa_aa": 23.58,
+    "posicao": 7,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.99,
+    "taxa_aa": 26.68,
+    "posicao": 8,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.34,
+    "taxa_aa": 31.99,
+    "posicao": 9,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.95,
+    "taxa_aa": 41.75,
+    "posicao": 10,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.76,
+    "taxa_aa": 55.73,
+    "posicao": 11,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.74,
+    "taxa_aa": 74.32,
+    "posicao": 12,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   }
+  ],
+  "2026-10": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 0.42,
+    "taxa_aa": 5.16,
+    "posicao": 1,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 0.65,
+    "taxa_aa": 8.08,
+    "posicao": 2,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 0.87,
+    "taxa_aa": 10.95,
+    "posicao": 3,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.1,
+    "taxa_aa": 14.03,
+    "posicao": 4,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 5,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.55,
+    "taxa_aa": 20.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.78,
+    "taxa_aa": 23.58,
+    "posicao": 7,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.99,
+    "taxa_aa": 26.68,
+    "posicao": 8,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.34,
+    "taxa_aa": 31.99,
+    "posicao": 9,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.95,
+    "taxa_aa": 41.75,
+    "posicao": 10,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.76,
+    "taxa_aa": 55.73,
+    "posicao": 11,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.74,
+    "taxa_aa": 74.32,
+    "posicao": 12,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   }
+  ],
+  "2026-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 0.42,
+    "taxa_aa": 5.16,
+    "posicao": 1,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 0.65,
+    "taxa_aa": 8.08,
+    "posicao": 2,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 0.87,
+    "taxa_aa": 10.95,
+    "posicao": 3,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.1,
+    "taxa_aa": 14.03,
+    "posicao": 4,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 5,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.55,
+    "taxa_aa": 20.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.78,
+    "taxa_aa": 23.58,
+    "posicao": 7,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.99,
+    "taxa_aa": 26.68,
+    "posicao": 8,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.34,
+    "taxa_aa": 31.99,
+    "posicao": 9,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.95,
+    "taxa_aa": 41.75,
+    "posicao": 10,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.76,
+    "taxa_aa": 55.73,
+    "posicao": 11,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.74,
+    "taxa_aa": 74.32,
+    "posicao": 12,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   }
+  ]
+ },
+ "consignado_inss": {
+  "2025-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.49,
+    "taxa_aa": 19.42,
+    "posicao": 1,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.53,
+    "taxa_aa": 19.99,
+    "posicao": 2,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.57,
+    "taxa_aa": 20.56,
+    "posicao": 3,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.61,
+    "taxa_aa": 21.13,
+    "posicao": 4,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.65,
+    "taxa_aa": 21.7,
+    "posicao": 5,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.69,
+    "taxa_aa": 22.28,
+    "posicao": 6,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.73,
+    "taxa_aa": 22.85,
+    "posicao": 7,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.78,
+    "taxa_aa": 23.58,
+    "posicao": 8,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 9,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.63,
+    "taxa_aa": 36.55,
+    "posicao": 10,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.35,
+    "taxa_aa": 48.5,
+    "posicao": 11,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.22,
+    "taxa_aa": 64.22,
+    "posicao": 12,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   }
+  ],
+  "2026-06": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.49,
+    "taxa_aa": 19.42,
+    "posicao": 1,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.54,
+    "taxa_aa": 20.13,
+    "posicao": 2,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.63,
+    "taxa_aa": 21.41,
+    "posicao": 4,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.67,
+    "taxa_aa": 21.99,
+    "posicao": 5,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.72,
+    "taxa_aa": 22.71,
+    "posicao": 6,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.76,
+    "taxa_aa": 23.29,
+    "posicao": 7,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.82,
+    "taxa_aa": 24.16,
+    "posicao": 8,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.13,
+    "taxa_aa": 28.78,
+    "posicao": 9,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.69,
+    "taxa_aa": 37.51,
+    "posicao": 10,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.43,
+    "taxa_aa": 49.89,
+    "posicao": 11,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.32,
+    "taxa_aa": 66.12,
+    "posicao": 12,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   }
+  ],
+  "2026-07": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.49,
+    "taxa_aa": 19.42,
+    "posicao": 1,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.54,
+    "taxa_aa": 20.13,
+    "posicao": 2,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.63,
+    "taxa_aa": 21.41,
+    "posicao": 4,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.67,
+    "taxa_aa": 21.99,
+    "posicao": 5,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.72,
+    "taxa_aa": 22.71,
+    "posicao": 6,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.76,
+    "taxa_aa": 23.29,
+    "posicao": 7,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.82,
+    "taxa_aa": 24.16,
+    "posicao": 8,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.13,
+    "taxa_aa": 28.78,
+    "posicao": 9,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.69,
+    "taxa_aa": 37.51,
+    "posicao": 10,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.43,
+    "taxa_aa": 49.89,
+    "posicao": 11,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.32,
+    "taxa_aa": 66.12,
+    "posicao": 12,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   }
+  ],
+  "2026-08": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.49,
+    "taxa_aa": 19.42,
+    "posicao": 1,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.54,
+    "taxa_aa": 20.13,
+    "posicao": 2,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.63,
+    "taxa_aa": 21.41,
+    "posicao": 4,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.67,
+    "taxa_aa": 21.99,
+    "posicao": 5,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.72,
+    "taxa_aa": 22.71,
+    "posicao": 6,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.76,
+    "taxa_aa": 23.29,
+    "posicao": 7,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.82,
+    "taxa_aa": 24.16,
+    "posicao": 8,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.13,
+    "taxa_aa": 28.78,
+    "posicao": 9,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.69,
+    "taxa_aa": 37.51,
+    "posicao": 10,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.43,
+    "taxa_aa": 49.89,
+    "posicao": 11,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.32,
+    "taxa_aa": 66.12,
+    "posicao": 12,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   }
+  ],
+  "2026-09": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.49,
+    "taxa_aa": 19.42,
+    "posicao": 1,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.53,
+    "taxa_aa": 19.99,
+    "posicao": 2,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.57,
+    "taxa_aa": 20.56,
+    "posicao": 3,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.61,
+    "taxa_aa": 21.13,
+    "posicao": 4,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.65,
+    "taxa_aa": 21.7,
+    "posicao": 5,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.69,
+    "taxa_aa": 22.28,
+    "posicao": 6,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.73,
+    "taxa_aa": 22.85,
+    "posicao": 7,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.78,
+    "taxa_aa": 23.58,
+    "posicao": 8,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 9,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.63,
+    "taxa_aa": 36.55,
+    "posicao": 10,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.35,
+    "taxa_aa": 48.5,
+    "posicao": 11,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.22,
+    "taxa_aa": 64.22,
+    "posicao": 12,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   }
+  ],
+  "2026-10": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.49,
+    "taxa_aa": 19.42,
+    "posicao": 1,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.53,
+    "taxa_aa": 19.99,
+    "posicao": 2,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.57,
+    "taxa_aa": 20.56,
+    "posicao": 3,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.61,
+    "taxa_aa": 21.13,
+    "posicao": 4,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.65,
+    "taxa_aa": 21.7,
+    "posicao": 5,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.69,
+    "taxa_aa": 22.28,
+    "posicao": 6,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.73,
+    "taxa_aa": 22.85,
+    "posicao": 7,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.78,
+    "taxa_aa": 23.58,
+    "posicao": 8,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 9,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.63,
+    "taxa_aa": 36.55,
+    "posicao": 10,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.35,
+    "taxa_aa": 48.5,
+    "posicao": 11,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.22,
+    "taxa_aa": 64.22,
+    "posicao": 12,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   }
+  ],
+  "2026-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.49,
+    "taxa_aa": 19.42,
+    "posicao": 1,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.53,
+    "taxa_aa": 19.99,
+    "posicao": 2,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.57,
+    "taxa_aa": 20.56,
+    "posicao": 3,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.61,
+    "taxa_aa": 21.13,
+    "posicao": 4,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.65,
+    "taxa_aa": 21.7,
+    "posicao": 5,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.69,
+    "taxa_aa": 22.28,
+    "posicao": 6,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 1.73,
+    "taxa_aa": 22.85,
+    "posicao": 7,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 1.78,
+    "taxa_aa": 23.58,
+    "posicao": 8,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 9,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 2.63,
+    "taxa_aa": 36.55,
+    "posicao": 10,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 3.35,
+    "taxa_aa": 48.5,
+    "posicao": 11,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 4.22,
+    "taxa_aa": 64.22,
+    "posicao": 12,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   }
+  ]
+ },
+ "consignado_clt": {
+  "2025-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.79,
+    "taxa_aa": 23.73,
+    "posicao": 1,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 2.08,
+    "taxa_aa": 28.02,
+    "posicao": 2,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.36,
+    "taxa_aa": 32.3,
+    "posicao": 3,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 2.65,
+    "taxa_aa": 36.87,
+    "posicao": 4,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 2.93,
+    "taxa_aa": 41.42,
+    "posicao": 5,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 3.22,
+    "taxa_aa": 46.27,
+    "posicao": 6,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 3.5,
+    "taxa_aa": 51.11,
+    "posicao": 7,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 3.78,
+    "taxa_aa": 56.09,
+    "posicao": 8,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 4.44,
+    "taxa_aa": 68.42,
+    "posicao": 9,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 5.6,
+    "taxa_aa": 92.29,
+    "posicao": 10,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 7.14,
+    "taxa_aa": 128.78,
+    "posicao": 11,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 9.0,
+    "taxa_aa": 181.27,
+    "posicao": 12,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   }
+  ],
+  "2026-06": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.79,
+    "taxa_aa": 23.73,
+    "posicao": 1,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 2.02,
+    "taxa_aa": 27.12,
+    "posicao": 2,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.26,
+    "taxa_aa": 30.76,
+    "posicao": 3,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 2.49,
+    "taxa_aa": 34.33,
+    "posicao": 4,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 2.73,
+    "taxa_aa": 38.16,
+    "posicao": 5,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 2.96,
+    "taxa_aa": 41.91,
+    "posicao": 6,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 3.2,
+    "taxa_aa": 45.93,
+    "posicao": 7,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 3.43,
+    "taxa_aa": 49.89,
+    "posicao": 8,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 4.03,
+    "taxa_aa": 60.66,
+    "posicao": 9,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 5.08,
+    "taxa_aa": 81.23,
+    "posicao": 10,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 6.47,
+    "taxa_aa": 112.19,
+    "posicao": 11,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 8.16,
+    "taxa_aa": 156.33,
+    "posicao": 12,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   }
+  ],
+  "2026-07": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.79,
+    "taxa_aa": 23.73,
+    "posicao": 1,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 2.02,
+    "taxa_aa": 27.12,
+    "posicao": 2,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.26,
+    "taxa_aa": 30.76,
+    "posicao": 3,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 2.49,
+    "taxa_aa": 34.33,
+    "posicao": 4,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 2.73,
+    "taxa_aa": 38.16,
+    "posicao": 5,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 2.96,
+    "taxa_aa": 41.91,
+    "posicao": 6,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 3.2,
+    "taxa_aa": 45.93,
+    "posicao": 7,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 3.43,
+    "taxa_aa": 49.89,
+    "posicao": 8,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 4.03,
+    "taxa_aa": 60.66,
+    "posicao": 9,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 5.08,
+    "taxa_aa": 81.23,
+    "posicao": 10,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 6.47,
+    "taxa_aa": 112.19,
+    "posicao": 11,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 8.16,
+    "taxa_aa": 156.33,
+    "posicao": 12,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   }
+  ],
+  "2026-08": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.79,
+    "taxa_aa": 23.73,
+    "posicao": 1,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 2.02,
+    "taxa_aa": 27.12,
+    "posicao": 2,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.26,
+    "taxa_aa": 30.76,
+    "posicao": 3,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 2.49,
+    "taxa_aa": 34.33,
+    "posicao": 4,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 2.73,
+    "taxa_aa": 38.16,
+    "posicao": 5,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 2.96,
+    "taxa_aa": 41.91,
+    "posicao": 6,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 3.2,
+    "taxa_aa": 45.93,
+    "posicao": 7,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 3.43,
+    "taxa_aa": 49.89,
+    "posicao": 8,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 4.03,
+    "taxa_aa": 60.66,
+    "posicao": 9,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 5.08,
+    "taxa_aa": 81.23,
+    "posicao": 10,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 6.47,
+    "taxa_aa": 112.19,
+    "posicao": 11,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 8.16,
+    "taxa_aa": 156.33,
+    "posicao": 12,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   }
+  ],
+  "2026-09": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.79,
+    "taxa_aa": 23.73,
+    "posicao": 1,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 2.08,
+    "taxa_aa": 28.02,
+    "posicao": 2,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.36,
+    "taxa_aa": 32.3,
+    "posicao": 3,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 2.65,
+    "taxa_aa": 36.87,
+    "posicao": 4,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 2.93,
+    "taxa_aa": 41.42,
+    "posicao": 5,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 3.22,
+    "taxa_aa": 46.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 3.5,
+    "taxa_aa": 51.11,
+    "posicao": 7,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 3.78,
+    "taxa_aa": 56.09,
+    "posicao": 8,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 4.44,
+    "taxa_aa": 68.42,
+    "posicao": 9,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 5.6,
+    "taxa_aa": 92.29,
+    "posicao": 10,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 7.14,
+    "taxa_aa": 128.78,
+    "posicao": 11,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 9.0,
+    "taxa_aa": 181.27,
+    "posicao": 12,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   }
+  ],
+  "2026-10": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.79,
+    "taxa_aa": 23.73,
+    "posicao": 1,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 2.08,
+    "taxa_aa": 28.02,
+    "posicao": 2,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.36,
+    "taxa_aa": 32.3,
+    "posicao": 3,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 2.65,
+    "taxa_aa": 36.87,
+    "posicao": 4,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 2.93,
+    "taxa_aa": 41.42,
+    "posicao": 5,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 3.22,
+    "taxa_aa": 46.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 3.5,
+    "taxa_aa": 51.11,
+    "posicao": 7,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 3.78,
+    "taxa_aa": 56.09,
+    "posicao": 8,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 4.44,
+    "taxa_aa": 68.42,
+    "posicao": 9,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 5.6,
+    "taxa_aa": 92.29,
+    "posicao": 10,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 7.14,
+    "taxa_aa": 128.78,
+    "posicao": 11,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 9.0,
+    "taxa_aa": 181.27,
+    "posicao": 12,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   }
+  ],
+  "2026-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.79,
+    "taxa_aa": 23.73,
+    "posicao": 1,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 2.08,
+    "taxa_aa": 28.02,
+    "posicao": 2,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 2.36,
+    "taxa_aa": 32.3,
+    "posicao": 3,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 2.65,
+    "taxa_aa": 36.87,
+    "posicao": 4,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 2.93,
+    "taxa_aa": 41.42,
+    "posicao": 5,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 3.22,
+    "taxa_aa": 46.27,
+    "posicao": 6,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 3.5,
+    "taxa_aa": 51.11,
+    "posicao": 7,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 3.78,
+    "taxa_aa": 56.09,
+    "posicao": 8,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 4.44,
+    "taxa_aa": 68.42,
+    "posicao": 9,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 5.6,
+    "taxa_aa": 92.29,
+    "posicao": 10,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 7.14,
+    "taxa_aa": 128.78,
+    "posicao": 11,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 9.0,
+    "taxa_aa": 181.27,
+    "posicao": 12,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   }
+  ]
+ },
+ "consignado_servidor_publico": {
+  "2025-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 1,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.45,
+    "taxa_aa": 18.86,
+    "posicao": 2,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.7,
+    "taxa_aa": 22.42,
+    "posicao": 4,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.83,
+    "taxa_aa": 24.31,
+    "posicao": 5,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.96,
+    "taxa_aa": 26.23,
+    "posicao": 6,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 7,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 2.22,
+    "taxa_aa": 30.15,
+    "posicao": 8,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.61,
+    "taxa_aa": 36.23,
+    "posicao": 9,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 3.29,
+    "taxa_aa": 47.47,
+    "posicao": 10,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 4.19,
+    "taxa_aa": 63.65,
+    "posicao": 11,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 5.28,
+    "taxa_aa": 85.42,
+    "posicao": 12,
+    "periodo": "MOCK 2025-11 (dados fictícios)"
+   }
+  ],
+  "2026-06": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 1,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.45,
+    "taxa_aa": 18.86,
+    "posicao": 2,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.7,
+    "taxa_aa": 22.42,
+    "posicao": 4,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.83,
+    "taxa_aa": 24.31,
+    "posicao": 5,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.96,
+    "taxa_aa": 26.23,
+    "posicao": 6,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 7,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 2.22,
+    "taxa_aa": 30.15,
+    "posicao": 8,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.61,
+    "taxa_aa": 36.23,
+    "posicao": 9,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 3.29,
+    "taxa_aa": 47.47,
+    "posicao": 10,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 4.19,
+    "taxa_aa": 63.65,
+    "posicao": 11,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 5.28,
+    "taxa_aa": 85.42,
+    "posicao": 12,
+    "periodo": "MOCK 2026-06 (dados fictícios)"
+   }
+  ],
+  "2026-07": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 1,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.45,
+    "taxa_aa": 18.86,
+    "posicao": 2,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.7,
+    "taxa_aa": 22.42,
+    "posicao": 4,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.83,
+    "taxa_aa": 24.31,
+    "posicao": 5,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.96,
+    "taxa_aa": 26.23,
+    "posicao": 6,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 7,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 2.22,
+    "taxa_aa": 30.15,
+    "posicao": 8,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.61,
+    "taxa_aa": 36.23,
+    "posicao": 9,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 3.29,
+    "taxa_aa": 47.47,
+    "posicao": 10,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 4.19,
+    "taxa_aa": 63.65,
+    "posicao": 11,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 5.28,
+    "taxa_aa": 85.42,
+    "posicao": 12,
+    "periodo": "MOCK 2026-07 (dados fictícios)"
+   }
+  ],
+  "2026-08": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 1,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.45,
+    "taxa_aa": 18.86,
+    "posicao": 2,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.7,
+    "taxa_aa": 22.42,
+    "posicao": 4,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.83,
+    "taxa_aa": 24.31,
+    "posicao": 5,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.96,
+    "taxa_aa": 26.23,
+    "posicao": 6,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 7,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 2.22,
+    "taxa_aa": 30.15,
+    "posicao": 8,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.61,
+    "taxa_aa": 36.23,
+    "posicao": 9,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 3.29,
+    "taxa_aa": 47.47,
+    "posicao": 10,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 4.19,
+    "taxa_aa": 63.65,
+    "posicao": 11,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 5.28,
+    "taxa_aa": 85.42,
+    "posicao": 12,
+    "periodo": "MOCK 2026-08 (dados fictícios)"
+   }
+  ],
+  "2026-09": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 1,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.45,
+    "taxa_aa": 18.86,
+    "posicao": 2,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.7,
+    "taxa_aa": 22.42,
+    "posicao": 4,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.83,
+    "taxa_aa": 24.31,
+    "posicao": 5,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.96,
+    "taxa_aa": 26.23,
+    "posicao": 6,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 7,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 2.22,
+    "taxa_aa": 30.15,
+    "posicao": 8,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.61,
+    "taxa_aa": 36.23,
+    "posicao": 9,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 3.29,
+    "taxa_aa": 47.47,
+    "posicao": 10,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 4.19,
+    "taxa_aa": 63.65,
+    "posicao": 11,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 5.28,
+    "taxa_aa": 85.42,
+    "posicao": 12,
+    "periodo": "MOCK 2026-09 (dados fictícios)"
+   }
+  ],
+  "2026-10": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 1,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.45,
+    "taxa_aa": 18.86,
+    "posicao": 2,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.7,
+    "taxa_aa": 22.42,
+    "posicao": 4,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.83,
+    "taxa_aa": 24.31,
+    "posicao": 5,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.96,
+    "taxa_aa": 26.23,
+    "posicao": 6,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 7,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 2.22,
+    "taxa_aa": 30.15,
+    "posicao": 8,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.61,
+    "taxa_aa": 36.23,
+    "posicao": 9,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 3.29,
+    "taxa_aa": 47.47,
+    "posicao": 10,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 4.19,
+    "taxa_aa": 63.65,
+    "posicao": 11,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 5.28,
+    "taxa_aa": 85.42,
+    "posicao": 12,
+    "periodo": "MOCK 2026-10 (dados fictícios)"
+   }
+  ],
+  "2026-11": [
+   {
+    "instituicao": "Banco Fictício Alfa",
+    "cnpj8": null,
+    "taxa_am": 1.32,
+    "taxa_aa": 17.04,
+    "posicao": 1,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Beta",
+    "cnpj8": null,
+    "taxa_am": 1.45,
+    "taxa_aa": 18.86,
+    "posicao": 2,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Cooperativa Fictícia Gama",
+    "cnpj8": null,
+    "taxa_am": 1.58,
+    "taxa_aa": 20.7,
+    "posicao": 3,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Delta",
+    "cnpj8": null,
+    "taxa_am": 1.7,
+    "taxa_aa": 22.42,
+    "posicao": 4,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Épsilon",
+    "cnpj8": null,
+    "taxa_am": 1.83,
+    "taxa_aa": 24.31,
+    "posicao": 5,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Digital Fictício Zeta",
+    "cnpj8": null,
+    "taxa_am": 1.96,
+    "taxa_aa": 26.23,
+    "posicao": 6,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Eta",
+    "cnpj8": null,
+    "taxa_am": 2.09,
+    "taxa_aa": 28.17,
+    "posicao": 7,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Teta",
+    "cnpj8": null,
+    "taxa_am": 2.22,
+    "taxa_aa": 30.15,
+    "posicao": 8,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "SCD Fictícia Iota",
+    "cnpj8": null,
+    "taxa_am": 2.61,
+    "taxa_aa": 36.23,
+    "posicao": 9,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Kapa",
+    "cnpj8": null,
+    "taxa_am": 3.29,
+    "taxa_aa": 47.47,
+    "posicao": 10,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Financeira Fictícia Lambda",
+    "cnpj8": null,
+    "taxa_am": 4.19,
+    "taxa_aa": 63.65,
+    "posicao": 11,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   },
+   {
+    "instituicao": "Banco Fictício Mi",
+    "cnpj8": null,
+    "taxa_am": 5.28,
+    "taxa_aa": 85.42,
+    "posicao": 12,
+    "periodo": "MOCK 2026-11 (dados fictícios)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-024",
+    "vitrine": null,
+    "numero_ccb": "PRV-202606-7181706-6",
+    "modalidade": "consignado_inss",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL CONSIGNADO EM BENEFÍCIO PREVIDENCIÁRIO (INSS)",
+    "instituicao": {
+      "razao": "Banco Prevmais S.A.",
+      "cnpj": "51.804.899/0001-46",
+      "tipo": "Banco médio especializado em consignado",
+      "endereco": "Av. Presidente Vargas, 955 – Rio de Janeiro/RJ",
+      "sac": "0800 000 7070",
+      "ouvidoria": "0800 000 7071"
+    },
+    "emitente": {
+      "nome": "Leandro Ribeiro Dias",
+      "cpf": "683.960.734-91",
+      "rg": "61.436.545-6",
+      "nascimento": "1956-11-16",
+      "estado_civil": "solteiro(a)",
+      "profissao": "Aposentado",
+      "renda_mensal": 2450.0,
+      "endereco": "Rua Tiradentes, 1035 – Vila Nova – Belém/PA – CEP 66841-709",
+      "cidade": "Belém/PA",
+      "perfil": "aposentado por invalidez (espécie 32)",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-04",
+    "praca": "Rio de Janeiro/RJ",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 7200.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 249.92,
+      "valor_total_financiado": 7449.92
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.85,
+      "taxa_aa_declarada": 24.6,
+      "cet_am_declarado": 1.98,
+      "cet_aa_declarado": 26.56,
+      "n_parcelas": 84,
+      "valor_parcela": 192.09,
+      "primeiro_vencimento": "2026-08-02",
+      "ultimo_vencimento": "2033-07-02",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto no benefício previdenciário"
+    },
+    "seguro": null,
+    "canal": "Correspondente bancário – Mais Vida Promotora de Crédito Ltda.",
+    "conta_credito": "Agência 0021 · Conta 31373-7 – conta de titularidade do emitente (dados fictícios)",
+    "beneficio": {
+      "nb": "104.231.710-1",
+      "especie": "32",
+      "valor": 2450.0,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-024",
+    "irregularidades_plantadas": [
+      "taxa_efetiva_maior"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "acima_teto_inss",
+        "gravidade": "alta",
+        "explicacao": "Taxa efetiva 2,05% a.m. acima do teto de 1,85% a.m. do consignado INSS.",
+        "base": "Teto definido pelo INSS após o CNPS (IN PRES/INSS 138/2022)"
+      },
+      {
+        "codigo": "taxa_efetiva_divergente",
+        "gravidade": "alta",
+        "explicacao": "Contrato declara 1,85% a.m., mas a parcela de R$ 192,09 só fecha com 2,05% a.m.",
+        "base": "Dever de informação (CDC art. 6º, III; art. 52) e Res. CMN 3.517 (CET)"
+      },
+      {
+        "codigo": "cet_declarado_menor_que_real",
+        "gravidade": "alta",
+        "explicacao": "CET declarado 1,98% a.m. / 26,56% a.a.; CET real 2,19% a.m. / 29,67% a.a.",
+        "base": "Res. CMN 3.517/2007: CET inclui juros, tributos, tarifas, seguros e demais despesas"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 2.0499,
+      "taxa_efetiva_aa": 27.57,
+      "cet_real_am": 2.1889,
+      "cet_real_aa": 29.67,
+      "iof_correto": 249.92,
+      "iof_cobrado": 249.92,
+      "total_pago_previsto": 16136.62,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 7.84
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 1.8,
+      "media_bc_aa": 23.87,
+      "multiplo_da_media": 1.14,
+      "fonte_media": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
+      "nota_media": "média BC jun/2026 citada como 1,8% a.m. (arredondada)",
+      "parcela_se_fosse_a_media": 177.15,
+      "pago_acima_da_media_total_previsto": 1254.96,
+      "pago_acima_da_media_ate_ref": 59.76,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

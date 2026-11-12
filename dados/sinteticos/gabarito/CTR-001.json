@@ -1,0 +1,93 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-001",
+    "vitrine": "Contrato limpo de grande banco, com seguro prestamista contratado corretamente (termo separado).",
+    "numero_ccb": "AUR-202607-3332826-4",
+    "modalidade": "credito_pessoal_nao_consignado",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL (CRÉDITO PESSOAL NÃO CONSIGNADO)",
+    "instituicao": {
+      "razao": "Banco Aurora S.A.",
+      "cnpj": "43.860.227/0001-20",
+      "tipo": "Banco múltiplo de varejo (perfil grande banco)",
+      "endereco": "Av. das Nações Unidas, 18.400 – São Paulo/SP",
+      "sac": "0800 000 1010",
+      "ouvidoria": "0800 000 1011"
+    },
+    "emitente": {
+      "nome": "Camila Pereira Ferreira",
+      "cpf": "869.985.299-20",
+      "rg": "51.334.727-7",
+      "nascimento": "1985-09-24",
+      "estado_civil": "solteiro(a)",
+      "profissao": "Técnica de enfermagem",
+      "renda_mensal": 4800,
+      "endereco": "Rua Coronel Pacheco, 469 – Boa Vista – Belo Horizonte/MG – CEP 31867-251",
+      "cidade": "Belo Horizonte/MG",
+      "perfil": "correntista desde 2015",
+      "cliente_desde": "11/2015"
+    },
+    "emissao": "2026-07-14",
+    "praca": "São Paulo/SP",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 8000.0,
+      "tarifas": {},
+      "seguro_premio": 360.0,
+      "seguradora": "Aurora Seguros S.A.",
+      "iof": 256.94,
+      "valor_total_financiado": 8616.94
+    },
+    "condicoes": {
+      "taxa_am_declarada": 5.79,
+      "taxa_aa_declarada": 96.49,
+      "cet_am_declarado": 6.68,
+      "cet_aa_declarado": 117.34,
+      "n_parcelas": 24,
+      "valor_parcela": 680.94,
+      "primeiro_vencimento": "2026-08-15",
+      "ultimo_vencimento": "2028-07-15",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Débito em conta corrente / boleto"
+    },
+    "seguro": {
+      "optou": true,
+      "termo_apartado": true,
+      "seguradora": "Aurora Seguros S.A.",
+      "premio": 360.0
+    },
+    "canal": "Agência / aplicativo do CREDOR",
+    "conta_credito": "Agência 0078 · Conta 10081-2 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-001",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 5.7901,
+      "taxa_efetiva_aa": 96.49,
+      "cet_real_am": 6.6831,
+      "cet_real_aa": 117.34,
+      "iof_correto": 256.94,
+      "iof_cobrado": 256.94,
+      "total_pago_previsto": 16342.39,
+      "parcelas_vencidas_ate_ref": 3,
+      "comprometimento_renda_pct": 14.19
+    },
+    "referencia_mercado": {
+      "mes": "2026-07",
+      "media_bc_am": 6.42,
+      "media_bc_aa": 111.0,
+      "multiplo_da_media": 0.9,
+      "fonte_media": "https://valorfinal.com.br/guia/taxa-de-juros-emprestimo-pessoal",
+      "nota_media": "média BC jul/2026 (110,95% a.a.)",
+      "parcela_se_fosse_a_media": 722.22,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

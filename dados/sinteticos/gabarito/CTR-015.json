@@ -1,0 +1,103 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-015",
+    "vitrine": null,
+    "numero_ccb": "AUR-202511-4477096-3",
+    "modalidade": "aquisicao_veiculos",
+    "modalidade_texto": "FINANCIAMENTO DE VEÍCULO – CDC COM ALIENAÇÃO FIDUCIÁRIA",
+    "instituicao": {
+      "razao": "Banco Aurora S.A.",
+      "cnpj": "43.860.227/0001-20",
+      "tipo": "Banco múltiplo de varejo (perfil grande banco)",
+      "endereco": "Av. das Nações Unidas, 18.400 – São Paulo/SP",
+      "sac": "0800 000 1010",
+      "ouvidoria": "0800 000 1011"
+    },
+    "emitente": {
+      "nome": "Raimundo Marques Lopes",
+      "cpf": "620.970.800-67",
+      "rg": "31.709.626-5",
+      "nascimento": "1983-01-21",
+      "estado_civil": "viúvo(a)",
+      "profissao": "Técnico em eletrotécnica",
+      "renda_mensal": 7300,
+      "endereco": "Rua Dom Pedro II, 885 – Liberdade – Curitiba/PR – CEP 81266-762",
+      "cidade": "Curitiba/PR",
+      "perfil": "novo cliente",
+      "cliente_desde": "11/2025"
+    },
+    "emissao": "2025-11-24",
+    "praca": "São Paulo/SP",
+    "veiculo": {
+      "descricao": "Volkswagen Polo Comfortline 200 TSI",
+      "ano": "2021/2022",
+      "valor": 71000.0,
+      "entrada": 20000.0,
+      "zero_km": false,
+      "loja": "Rota Sul Multimarcas Ltda.",
+      "laudo": "LV-2025-112038",
+      "placa": "CZB6H56",
+      "chassi": "9GP9620BR7NUGUN3U",
+      "renavam": "25461015285"
+    },
+    "valores": {
+      "valor_bem": 71000.0,
+      "entrada": 20000.0,
+      "valor_liberado": 51000.0,
+      "tarifas": {
+        "cadastro": 790.0,
+        "avaliacao": 340.0,
+        "registro": 245.0
+      },
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 1742.82,
+      "valor_total_financiado": 54117.82
+    },
+    "condicoes": {
+      "taxa_am_declarada": 2.05,
+      "taxa_aa_declarada": 27.57,
+      "cet_am_declarado": 2.33,
+      "cet_aa_declarado": 31.84,
+      "n_parcelas": 60,
+      "valor_parcela": 1586.45,
+      "primeiro_vencimento": "2025-12-24",
+      "ultimo_vencimento": "2030-11-24",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Boleto bancário mensal"
+    },
+    "seguro": null,
+    "canal": "Agência / aplicativo do CREDOR",
+    "conta_credito": "Agência 0073 · Conta 43076-4 – conta de titularidade do emitente (dados fictícios)"
+  },
+  "gabarito": {
+    "id": "CTR-015",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 2.05,
+      "taxa_efetiva_aa": 27.57,
+      "cet_real_am": 2.3301,
+      "cet_real_aa": 31.84,
+      "iof_correto": 1742.82,
+      "iof_cobrado": 1742.82,
+      "total_pago_previsto": 95187.37,
+      "parcelas_vencidas_ate_ref": 11,
+      "comprometimento_renda_pct": 21.73
+    },
+    "referencia_mercado": {
+      "mes": "2025-11",
+      "media_bc_am": 1.986,
+      "media_bc_aa": 26.62,
+      "multiplo_da_media": 1.03,
+      "fonte_media": "https://motorshow.com.br/financiamento-carros-recorde-2025",
+      "nota_media": "média BC nov/2025: 26,61% a.a.",
+      "parcela_se_fosse_a_media": 1561.87,
+      "pago_acima_da_media_total_previsto": 1474.8,
+      "pago_acima_da_media_ate_ref": 270.38,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

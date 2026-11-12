@@ -1,0 +1,94 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-030",
+    "vitrine": null,
+    "numero_ccb": "AUR-202606-2461861-8",
+    "modalidade": "consignado_servidor_publico",
+    "modalidade_texto": "EMPRÉSTIMO CONSIGNADO EM FOLHA DE PAGAMENTO – SERVIDOR PÚBLICO",
+    "instituicao": {
+      "razao": "Banco Aurora S.A.",
+      "cnpj": "43.860.227/0001-20",
+      "tipo": "Banco múltiplo de varejo (perfil grande banco)",
+      "endereco": "Av. das Nações Unidas, 18.400 – São Paulo/SP",
+      "sac": "0800 000 1010",
+      "ouvidoria": "0800 000 1011"
+    },
+    "emitente": {
+      "nome": "Leandro Almeida Pereira",
+      "cpf": "368.038.832-31",
+      "rg": "37.239.236-0",
+      "nascimento": "1977-06-07",
+      "estado_civil": "solteiro(a)",
+      "profissao": "Agente administrativo",
+      "renda_mensal": 4700,
+      "endereco": "Rua Tiradentes, 2169 – Industrial – Salvador/BA – CEP 41591-064",
+      "cidade": "Salvador/BA",
+      "perfil": "servidor municipal efetivo",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-29",
+    "praca": "São Paulo/SP",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 15000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 508.03,
+      "valor_total_financiado": 15508.03
+    },
+    "condicoes": {
+      "taxa_am_declarada": 2.15,
+      "taxa_aa_declarada": 29.08,
+      "cet_am_declarado": 2.3,
+      "cet_aa_declarado": 31.44,
+      "n_parcelas": 72,
+      "valor_parcela": 429.89,
+      "primeiro_vencimento": "2026-08-01",
+      "ultimo_vencimento": "2032-07-01",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto em folha de pagamento"
+    },
+    "seguro": null,
+    "canal": "Agência / aplicativo do CREDOR",
+    "conta_credito": "Agência 0008 · Conta 58415-0 – conta de titularidade do emitente (dados fictícios)",
+    "vinculo": {
+      "empregador": "Prefeitura (órgão consignante fictício)",
+      "matricula": "461429",
+      "remuneracao": 4700,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-030",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 2.15,
+      "taxa_efetiva_aa": 29.08,
+      "cet_real_am": 2.3044,
+      "cet_real_aa": 31.44,
+      "iof_correto": 508.03,
+      "iof_cobrado": 508.03,
+      "total_pago_previsto": 30951.37,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 9.15
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 2.2,
+      "media_bc_aa": 29.84,
+      "multiplo_da_media": 0.98,
+      "fonte_media": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
+      "nota_media": "média BC jun/2026 do consignado público citada como 2,2% a.m. (arredondada)",
+      "parcela_se_fosse_a_media": 435.8,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

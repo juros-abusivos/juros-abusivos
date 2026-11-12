@@ -1,0 +1,94 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-023",
+    "vitrine": null,
+    "numero_ccb": "PBD-202606-6391581-7",
+    "modalidade": "consignado_inss",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL CONSIGNADO EM BENEFÍCIO PREVIDENCIÁRIO (INSS)",
+    "instituicao": {
+      "razao": "Pinheiral Banco Digital S.A.",
+      "cnpj": "89.020.141/0001-90",
+      "tipo": "Banco digital",
+      "endereco": "Rua Sergipe, 1.120 – Belo Horizonte/MG",
+      "sac": "0800 000 2020",
+      "ouvidoria": "0800 000 2021"
+    },
+    "emitente": {
+      "nome": "Cláudia Nascimento Moreira",
+      "cpf": "914.138.986-80",
+      "rg": "39.900.155-3",
+      "nascimento": "1959-04-27",
+      "estado_civil": "solteiro(a)",
+      "profissao": "Aposentada",
+      "renda_mensal": 3280.0,
+      "endereco": "Rua São Benedito, 950 – Industrial – Curitiba/PR – CEP 81637-228",
+      "cidade": "Curitiba/PR",
+      "perfil": "aposentada por idade (espécie 41)",
+      "cliente_desde": "06/2026"
+    },
+    "emissao": "2026-06-25",
+    "praca": "Belo Horizonte/MG",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 12000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 408.54,
+      "valor_total_financiado": 12408.54
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.66,
+      "taxa_aa_declarada": 21.84,
+      "cet_am_declarado": 1.79,
+      "cet_aa_declarado": 23.67,
+      "n_parcelas": 84,
+      "valor_parcela": 278.33,
+      "primeiro_vencimento": "2026-08-02",
+      "ultimo_vencimento": "2033-07-02",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto no benefício previdenciário"
+    },
+    "seguro": null,
+    "canal": "Aplicativo do CREDOR",
+    "conta_credito": "Agência 0062 · Conta 34069-8 – conta de titularidade do emitente (dados fictícios)",
+    "beneficio": {
+      "nb": "129.845.705-2",
+      "especie": "41",
+      "valor": 3280.0,
+      "consignados_existentes": 0.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-023",
+    "irregularidades_plantadas": [],
+    "sinais_esperados": [],
+    "limpo": true,
+    "calculo_real": {
+      "taxa_efetiva_am": 1.66,
+      "taxa_efetiva_aa": 21.84,
+      "cet_real_am": 1.7865,
+      "cet_real_aa": 23.67,
+      "iof_correto": 408.54,
+      "iof_cobrado": 408.54,
+      "total_pago_previsto": 23379.08,
+      "parcelas_vencidas_ate_ref": 4,
+      "comprometimento_renda_pct": 8.49
+    },
+    "referencia_mercado": {
+      "mes": "2026-06",
+      "media_bc_am": 1.8,
+      "media_bc_aa": 23.87,
+      "multiplo_da_media": 0.92,
+      "fonte_media": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
+      "nota_media": "média BC jun/2026 citada como 1,8% a.m. (arredondada)",
+      "parcela_se_fosse_a_media": 291.4,
+      "pago_acima_da_media_total_previsto": 0.0,
+      "pago_acima_da_media_ate_ref": 0.0,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}

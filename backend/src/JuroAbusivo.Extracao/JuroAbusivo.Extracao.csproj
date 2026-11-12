@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- E1 ingestão: PDF → texto → LLM → ContratoExtraido (JSON validado). O LLM só extrai; nunca calcula. -->
+  <ItemGroup>
+    <ProjectReference Include="..\JuroAbusivo.Core\JuroAbusivo.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    PdfPig lê a camada de texto do PDF. Para compilar sem acesso ao NuGet: dotnet build -p:SemPdfPig=true
+    (o extrator de texto passa a lançar NotSupportedException e só o modo "gabarito" funciona).
+  -->
+  <ItemGroup Condition="'$(SemPdfPig)' != 'true'">
+    <PackageReference Include="PdfPig" Version="0.1.9" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(SemPdfPig)' == 'true'">
+    <DefineConstants>$(DefineConstants);SEM_PDFPIG</DefineConstants>
+  </PropertyGroup>
+</Project>

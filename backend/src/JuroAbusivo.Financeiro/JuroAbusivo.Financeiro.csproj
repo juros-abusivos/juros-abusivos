@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Matemática financeira pura. Sem dependências: nada de LLM, nada de rede. -->
+</Project>

@@ -1,0 +1,110 @@
+{
+  "contrato_impresso": {
+    "id": "CTR-003",
+    "vitrine": "Consignado INSS com taxa acima do teto de 1,85% a.m. e parcela que estoura a margem de 35%, somada a outro consignado.",
+    "numero_ccb": "PRV-202609-4267230-3",
+    "modalidade": "consignado_inss",
+    "modalidade_texto": "EMPRÉSTIMO PESSOAL CONSIGNADO EM BENEFÍCIO PREVIDENCIÁRIO (INSS)",
+    "instituicao": {
+      "razao": "Banco Prevmais S.A.",
+      "cnpj": "51.804.899/0001-46",
+      "tipo": "Banco médio especializado em consignado",
+      "endereco": "Av. Presidente Vargas, 955 – Rio de Janeiro/RJ",
+      "sac": "0800 000 7070",
+      "ouvidoria": "0800 000 7071"
+    },
+    "emitente": {
+      "nome": "Marcos Moreira Alves",
+      "cpf": "898.003.822-50",
+      "rg": "95.837.130-2",
+      "nascimento": "1952-05-27",
+      "estado_civil": "viúvo(a)",
+      "profissao": "Aposentado",
+      "renda_mensal": 1621.0,
+      "endereco": "Rua Padre Anchieta, 574 – Santa Mônica – Recife/PE – CEP 50774-561",
+      "cidade": "Recife/PE",
+      "perfil": "aposentado por idade (espécie 41)",
+      "cliente_desde": "09/2026"
+    },
+    "emissao": "2026-09-10",
+    "praca": "Rio de Janeiro/RJ",
+    "veiculo": null,
+    "valores": {
+      "valor_bem": null,
+      "entrada": null,
+      "valor_liberado": 9000.0,
+      "tarifas": {},
+      "seguro_premio": 0.0,
+      "seguradora": null,
+      "iof": 310.34,
+      "valor_total_financiado": 9310.34
+    },
+    "condicoes": {
+      "taxa_am_declarada": 1.95,
+      "taxa_aa_declarada": 26.08,
+      "cet_am_declarado": 2.09,
+      "cet_aa_declarado": 28.11,
+      "n_parcelas": 84,
+      "valor_parcela": 231.36,
+      "primeiro_vencimento": "2026-11-01",
+      "ultimo_vencimento": "2033-10-01",
+      "sistema": "Price (parcelas fixas), juros compostos por dias corridos",
+      "forma_pagamento": "Desconto no benefício previdenciário"
+    },
+    "seguro": null,
+    "canal": "Correspondente bancário – Mais Vida Promotora de Crédito Ltda.",
+    "conta_credito": "Agência 0006 · Conta 58443-3 – conta de titularidade do emitente (dados fictícios)",
+    "beneficio": {
+      "nb": "118.186.916-6",
+      "especie": "41",
+      "valor": 1621.0,
+      "consignados_existentes": 498.0
+    }
+  },
+  "gabarito": {
+    "id": "CTR-003",
+    "irregularidades_plantadas": [
+      "acima_teto_inss",
+      "margem_excedida"
+    ],
+    "sinais_esperados": [
+      {
+        "codigo": "acima_teto_inss",
+        "gravidade": "alta",
+        "explicacao": "Taxa efetiva 1,95% a.m. acima do teto de 1,85% a.m. do consignado INSS.",
+        "base": "Teto definido pelo INSS após o CNPS (IN PRES/INSS 138/2022)"
+      },
+      {
+        "codigo": "margem_consignavel_excedida",
+        "gravidade": "alta",
+        "explicacao": "Parcela R$ 231,36 + consignados existentes R$ 498,00 = 45,0% da renda de R$ 1.621,00 (limite 35%).",
+        "base": "Lei 10.820/2003 e regras do convênio (margem de 35% para empréstimo)"
+      }
+    ],
+    "limpo": false,
+    "calculo_real": {
+      "taxa_efetiva_am": 1.95,
+      "taxa_efetiva_aa": 26.08,
+      "cet_real_am": 2.0857,
+      "cet_real_aa": 28.11,
+      "iof_correto": 310.34,
+      "iof_cobrado": 310.34,
+      "total_pago_previsto": 19434.31,
+      "parcelas_vencidas_ate_ref": 1,
+      "comprometimento_renda_pct": 44.99
+    },
+    "referencia_mercado": {
+      "mes": "2026-09",
+      "media_bc_am": 1.76,
+      "media_bc_aa": 23.29,
+      "multiplo_da_media": 1.11,
+      "fonte_media": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+      "nota_media": "média BC set/2026 (23,22% a.a.)",
+      "parcela_se_fosse_a_media": 217.49,
+      "pago_acima_da_media_total_previsto": 1165.08,
+      "pago_acima_da_media_ate_ref": 13.87,
+      "data_referencia": "2026-11-10",
+      "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
+    }
+  }
+}
