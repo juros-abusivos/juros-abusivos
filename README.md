@@ -22,7 +22,15 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:5173 e clique em **CTR-002**. É o fluxo da demo: carro usado, seguro embutido e CET escondido.
+Abra http://localhost:5173. Em **Meu contrato**, escolha "Carro usado em financeira" (CTR-002): é o fluxo da demo, com seguro embutido, CET escondido e o documento de cancelamento pronto.
+
+### Frontend e mocks
+
+O front cobre todas as telas: Início, Meu contrato, Cartão, Saídas, Plano de superendividamento, É golpe?, Mapa do Juro e Documento pronto. As APIs que o backend ainda não tem (cartão, documentos, superendividamento, golpe e reclamações do Mapa) rodam como mock no navegador, e a tela avisa "Resultado simulado". O contrato de cada uma, para o backend implementar, está em `docs/API-FRONT.md`. Quando um grupo ficar pronto no backend:
+
+```bash
+VITE_APIS_REAIS=cartao,documentos npm run dev    # ou VITE_APIS_REAIS=todas
+```
 
 ### Testes e avaliação
 
@@ -59,10 +67,11 @@ backend/
   src/JuroAbusivo.Api          Minimal API
   tools/JuroAbusivo.Avaliacao  Roda o motor nos 30 contratos e compara com o gabarito
   tests/JuroAbusivo.Testes     xUnit
-frontend/                      React + Vite + TS: Envie → Confira → Entenda
+frontend/src/api               Cliente da API: real.ts (endpoints existentes) + mocks/ (os que faltam)
+frontend/src/paginas           Uma tela por rota; componentes/graficos.tsx tem os gráficos em SVG
 dados/sinteticos/              30 CCBs fictícias (PDF, 5 escaneadas, gabarito JSON/CSV, gerador Python)
 dados/mercado/                 Ranking por instituição FICTÍCIO para demo offline
-docs/                          Arquitetura e backlog por pessoa
+docs/                          Arquitetura, backlog por pessoa e API-FRONT.md (contrato dos mocks)
 ```
 
 ## Endpoints

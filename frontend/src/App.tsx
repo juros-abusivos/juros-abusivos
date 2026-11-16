@@ -1,87 +1,89 @@
-import { useState } from 'react'
-import { api, type Contrato, type ResultadoAnalise, type SimulacaoPortabilidade } from './api'
-import { Envio } from './telas/Envio'
-import { Confirmacao } from './telas/Confirmacao'
-import { Resultado } from './telas/Resultado'
+import { useEffect } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { Inicio } from './paginas/Inicio'
+import { EnvioContrato } from './paginas/contrato/Envio'
+import { ConfirmacaoContrato } from './paginas/contrato/Confirmacao'
+import { ResultadoContrato } from './paginas/contrato/Resultado'
+import { Cartao } from './paginas/Cartao'
+import { ResultadoCartao } from './paginas/ResultadoCartao'
+import { Saidas } from './paginas/Saidas'
+import { Superendividamento } from './paginas/Superendividamento'
+import { Golpe } from './paginas/Golpe'
+import { Mapa } from './paginas/Mapa'
+import { PaginaDocumento } from './paginas/Documento'
 
-type Etapa = 'envio' | 'confirmacao' | 'resultado'
+const MENU = [
+  { para: '/contrato', nome: 'Meu contrato' },
+  { para: '/cartao', nome: 'Cartão' },
+  { para: '/saidas', nome: 'Saídas' },
+  { para: '/golpe', nome: 'É golpe?' },
+  { para: '/mapa', nome: 'Mapa do Juro' },
+]
+
+const TITULOS: Record<string, string> = {
+  '/': 'Juro Abusivo?',
+  '/contrato': 'Meu contrato · Juro Abusivo?',
+  '/cartao': 'Cartão · Juro Abusivo?',
+  '/saidas': 'Saídas · Juro Abusivo?',
+  '/golpe': 'É golpe? · Juro Abusivo?',
+  '/mapa': 'Mapa do Juro · Juro Abusivo?',
+  '/documento': 'Documento · Juro Abusivo?',
+}
 
 export default function App() {
-  const [etapa, setEtapa] = useState<Etapa>('envio')
-  const [contrato, setContrato] = useState<Contrato | null>(null)
-  const [avisos, setAvisos] = useState<string[]>([])
-  const [dataRef, setDataRef] = useState<string | undefined>()
-  const [analise, setAnalise] = useState<ResultadoAnalise | null>(null)
-  const [portab, setPortab] = useState<SimulacaoPortabilidade | null>(null)
-  const [erro, setErro] = useState<string | null>(null)
-  const [carregando, setCarregando] = useState(false)
-
-  async function rodar<T>(f: () => Promise<T>): Promise<T | undefined> {
-    setErro(null)
-    setCarregando(true)
-    try {
-      return await f()
-    } catch (e) {
-      setErro(e instanceof Error ? e.message : String(e))
-    } finally {
-      setCarregando(false)
-    }
-  }
-
-  const aoExtrair = (c: Contrato, av: string[], ref?: string) => {
-    setContrato(c)
-    setAvisos(av)
-    setDataRef(ref)
-    setEtapa('confirmacao')
-  }
-
-  const aoConfirmar = async (c: Contrato) => {
-    const r = await rodar(async () => {
-      const [a, p] = await Promise.all([api.analisar(c, dataRef), api.portabilidade(c, dataRef)])
-      return { a, p }
-    })
-    if (!r) return
-    setContrato(c)
-    setAnalise(r.a)
-    setPortab(r.p)
-    setEtapa('resultado')
-  }
-
-  const recomecar = () => {
-    setEtapa('envio')
-    setContrato(null)
-    setAnalise(null)
-    setPortab(null)
-    setAvisos([])
-  }
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const raiz = '/' + (pathname.split('/')[1] ?? '')
+    document.title = TITULOS[raiz] ?? 'Juro Abusivo?'
+  }, [pathname])
 
   return (
-    <div className="pagina">
+    <>
       <header className="topo">
-        <h1 onClick={recomecar}>Juro Abusivo<span>?</span></h1>
-        <p>Seu contrato comparado com o mercado, em linguagem simples. Sem advogado, sem cadastro.</p>
-        <ol className="passos">
-          {(['envio', 'confirmacao', 'resultado'] as Etapa[]).map((e, i) => (
-            <li key={e} className={e === etapa ? 'ativo' : ''}>{i + 1}. {{ envio: 'Envie', confirmacao: 'Confira', resultado: 'Entenda' }[e]}</li>
-          ))}
-        </ol>
+        <div className="topo__dentro">
+          <Link to="/" className="marca">Juro Abusivo<span>?</span></Link>
+          <nav aria-label="Principal">
+            <ul className="menu">
+              {MENU.map(m => <li key={m.para}><NavLink to={m.para}>{m.nome}</NavLink></li>)}
+            </ul>
+          </nav>
+        </div>
       </header>
 
-      {erro && <div className="erro">{erro}</div>}
-      {carregando && <div className="carregando">Calculando…</div>}
-
-      {etapa === 'envio' && <Envio aoExtrair={aoExtrair} rodar={rodar} />}
-      {etapa === 'confirmacao' && contrato && (
-        <Confirmacao contrato={contrato} avisos={avisos} aoConfirmar={aoConfirmar} aoVoltar={recomecar} />
-      )}
-      {etapa === 'resultado' && contrato && analise && (
-        <Resultado contrato={contrato} analise={analise} portabilidade={portab} aoRecomecar={recomecar} />
-      )}
+      <main className="conteudo" id="conteudo">
+        <Routes>
+          <Route path="/" element={<Inicio />} />
+          <Route path="/contrato" element={<EnvioContrato />} />
+          <Route path="/contrato/conferir" element={<ConfirmacaoContrato />} />
+          <Route path="/contrato/resultado" element={<ResultadoContrato />} />
+          <Route path="/cartao" element={<Cartao />} />
+          <Route path="/cartao/resultado" element={<ResultadoCartao />} />
+          <Route path="/saidas" element={<Saidas />} />
+          <Route path="/saidas/superendividamento" element={<Superendividamento />} />
+          <Route path="/golpe" element={<Golpe />} />
+          <Route path="/mapa" element={<Mapa />} />
+          <Route path="/documento" element={<PaginaDocumento />} />
+          <Route path="*" element={<NaoEncontrada />} />
+        </Routes>
+      </main>
 
       <footer className="rodape">
-        Informação e cálculo, não orientação jurídica. Nunca pare de pagar uma dívida por conta própria.
-        O arquivo enviado não é armazenado.
+        <p>
+          Informação e cálculo, não orientação jurídica. A taxa média do Banco Central é uma referência, não um teto.
+          Nunca pare de pagar uma dívida por conta própria. Os arquivos enviados não são guardados.
+        </p>
       </footer>
+    </>
+  )
+}
+
+function NaoEncontrada() {
+  return (
+    <div className="coluna">
+      <h1>Página não encontrada</h1>
+      <p>O endereço não existe. Comece pela análise do seu contrato.</p>
+      <Link className="botao" to="/contrato">Analisar meu contrato</Link>
     </div>
   )
 }

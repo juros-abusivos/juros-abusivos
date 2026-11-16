@@ -99,12 +99,15 @@ api.MapPost("/saidas/portabilidade", async (PedidoAnalise p, AnalisadorContrato 
 api.MapPost("/saidas/desenrola", (PedidoDesenrola p) =>
     Results.Ok(Desenrola.Verificar(p.Divida, p.RendaMensal, p.Hoje ?? DateOnly.FromDateTime(DateTime.Today), regrasDesenrola)));
 
-// Mercado
-api.MapGet("/mercado/media", async (Modalidade modalidade, int ano, int mes, IFonteTaxasMercado m, CancellationToken ct) =>
-    await m.MediaDaModalidadeAsync(modalidade, ano, mes, ct) is { } r ? Results.Ok(r) : Results.NotFound());
+// Mercado. A modalidade chega na query em snake_case ("aquisicao_veiculos"); o binder de query string
+// não usa o conversor JSON, por isso o parse é manual.
+api.MapGet("/mercado/media", async (string modalidade, int ano, int mes, IFonteTaxasMercado m, CancellationToken ct) =>
+    LerModalidade(modalidade) is not { } mod ? ModalidadeInvalida(modalidade)
+    : await m.MediaDaModalidadeAsync(mod, ano, mes, ct) is { } r ? Results.Ok(r) : Results.NotFound());
 
-api.MapGet("/mercado/ranking", async (Modalidade modalidade, int ano, int mes, IFonteTaxasMercado m, CancellationToken ct) =>
-    Results.Ok(await m.TaxasPorInstituicaoAsync(modalidade, ano, mes, ct)));
+api.MapGet("/mercado/ranking", async (string modalidade, int ano, int mes, IFonteTaxasMercado m, CancellationToken ct) =>
+    LerModalidade(modalidade) is not { } mod ? ModalidadeInvalida(modalidade)
+    : Results.Ok(await m.TaxasPorInstituicaoAsync(mod, ano, mes, ct)));
 
 // Demo — contratos sintéticos prontos para a tela de "experimente"
 api.MapGet("/exemplos", () => Directory.GetFiles(Path.Combine(pastaSinteticos, "gabarito"), "CTR-*.json")
@@ -117,6 +120,15 @@ api.MapGet("/exemplos/{id}", (string id) =>
 });
 
 app.Run();
+
+static Modalidade? LerModalidade(string valor)
+{
+    var pascal = string.Concat(valor.Split('_', StringSplitOptions.RemoveEmptyEntries).Select(p => char.ToUpperInvariant(p[0]) + p[1..]));
+    return Enum.TryParse<Modalidade>(pascal, ignoreCase: true, out var m) && Enum.IsDefined(m) ? m : null;
+}
+
+static IResult ModalidadeInvalida(string valor) =>
+    Results.BadRequest(new { erro = $"Modalidade desconhecida: {valor}. Use, por exemplo, aquisicao_veiculos." });
 
 public sealed record PedidoAnalise(ContratoExtraido Contrato, DateOnly? DataReferencia);
 public sealed record PedidoDesenrola(DividaParaDesenrola Divida, double RendaMensal, DateOnly? Hoje);

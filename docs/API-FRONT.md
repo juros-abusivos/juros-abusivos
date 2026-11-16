@@ -1,0 +1,94 @@
+# API usada pelo frontend
+
+O frontend chama tudo por `frontend/src/api/index.ts`. Os endpoints que já existem no backend vão direto para ele. Os que ainda não existem rodam como **mock no navegador** (`frontend/src/api/mocks/`), com lógica próxima da real, e a tela mostra "Resultado simulado".
+
+Quando o backend implementar um grupo, ligue-o assim:
+
+```bash
+VITE_APIS_REAIS=cartao,documentos npm run dev     # só esses grupos vão para o backend
+VITE_APIS_REAIS=todas npm run dev                 # nenhum mock
+```
+
+Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidades como `aquisicao_veiculos`.
+
+## Já existem no backend
+
+| Método | Rota | Tela |
+|---|---|---|
+| GET | `/api/exemplos`, `/api/exemplos/{id}` | Meu contrato (exemplos) |
+| POST | `/api/extrair` | Meu contrato (upload) |
+| POST | `/api/analisar` | Meu contrato (resultado) |
+| POST | `/api/saidas/portabilidade` | Meu contrato, Saídas |
+| POST | `/api/saidas/desenrola` | Saídas |
+| GET | `/api/mercado/media?modalidade=&ano=&mes=` | Início, Mapa do Juro |
+| GET | `/api/mercado/ranking?modalidade=&ano=&mes=` | Meu contrato (faixa entre bancos), Mapa do Juro |
+
+> Correção feita em 14/11: `media` e `ranking` não aceitavam a modalidade em snake_case na query (o binder de query string ignora o conversor JSON e respondia 500). Agora o parse é manual e uma modalidade desconhecida responde 400.
+
+## A implementar (hoje mockados)
+
+### Grupo `cartao` — espaço E3
+
+**GET `/api/cartao/exemplos`** → `ConjuntoFaturas[]`
+Conjuntos de faturas sintéticas para a demo. O mock gera 3 casos: o teto ultrapassado, o rotativo em 4 de 6 faturas e um parcelamento único. **Pessoa 2:** gerar no gerador Python, com gabarito.
+
+**POST `/api/cartao/extrair`** (multipart, campo `arquivos`, vários PDFs) → `ResultadoExtracaoFaturas`
+```json
+{ "emissor": "Banco X", "faturas": [FaturaExtraida], "avisos": ["..."] }
+```
+
+**POST `/api/cartao/analisar`** `{ emissor, faturas: FaturaExtraida[] }` → `AnaliseCartao`
+
+Regras que o mock aplica (reimplementar em C# com `JuroAbusivo.Financeiro.Cartao`):
+
+| Campo | Regra |
+|---|---|
+| `teto.valor_original` | `saldo_rotativo` da primeira fatura que entrou no rotativo |
+| `teto.encargos_cobrados` | soma de `juros_rotativo + iof + multa_mora + juros_mora` das faturas seguintes |
+| `teto.excedente` | `max(0, encargos − valor_original)` (Lei 14.690/2023, Res. CMN 5.112) |
+| `vulnerabilidade` | faturas, entre as últimas 6, com `saldo_rotativo > 0` ou parcelamento contratado nela (`numero == 1`); padrão se ≥ 3 (Res. BCB 602) |
+| `saldo_atual` | rotativo da última fatura + valor presente das parcelas restantes do parcelamento |
+| `referencia` | "continuar como está": rotativo por 12 meses com juros limitados pela folga do teto, ou as parcelas restantes do parcelamento |
+| `saidas` | Price no mesmo prazo, com as taxas médias de set/2026 (parcelamento 9,37%, pessoal 6,42%, pessoal barato 4,20%, consignado CLT 3,75%); `recomendada` = mais barata, sem contar o consignado CLT (exige carteira assinada) |
+| `sinais` | `teto_rotativo_ultrapassado` (alta), `padrao_vulnerabilidade` (média) |
+
+### Grupo `documentos` — espaço E4
+
+**POST `/api/documentos`** `PedidoDocumento` → `Documento`
+
+```json
+{ "tipo": "cancelamento_seguro", "contrato": {...}, "analise": {...}, "cartao": null, "plano": null }
+```
+
+| `tipo` | Precisa de | Quando a tela oferece |
+|---|---|---|
+| `cancelamento_seguro` | contrato com seguro | sinal `seguro_sem_opcao` |
+| `estorno_tarifa` | contrato + análise | sinais de tarifa (`avaliacao_*`, `cadastro_cliente_existente`, `titulo_capitalizacao_embutido`, `servico_acessorio_embutido`) |
+| `reclamacao_sac` | contrato + análise | sinais de cálculo (`cet_*`, `taxa_efetiva_divergente`, `iof_*`, `capitalizacao_*`, `acima_teto_inss`, `margem_*`) |
+| `reclamacao_consumidor_gov` | contrato | qualquer contrato com sinal |
+| `contestacao_cartao` | análise de cartão | `teto_rotativo_ultrapassado` |
+| `plano_superendividamento` | plano | depois de montar o plano |
+
+Regras de redação: o documento é do próprio consumidor, não é petição. Nunca diz "abusivo" nem "ilegal". Cita a norma. Pede resposta em 10 dias. Lembra de continuar pagando. Deixa entre colchetes os campos pessoais (`[seu nome completo]`, `[seu CPF]`): a tela os grifa e o usuário preenche antes de baixar o PDF. O PDF é gerado pelo navegador (`window.print` com CSS de impressão), então o backend só precisa devolver o texto.
+
+### Grupo `superendividamento` — espaço E4
+
+**POST `/api/superendividamento/plano`** `{ renda_mensal, despesas_essenciais, dividas: DividaPlano[], prazo_max_meses? }` → `PlanoSuperendividamento`
+
+| Campo | Regra do mock |
+|---|---|
+| `minimo_existencial` | R$ 600 (Decreto 11.567/2023, valor contestado; deixar configurável) |
+| `disponivel_mensal` | `renda − max(despesas_essenciais, minimo_existencial)` |
+| `prazo_meses` | `ceil(saldo_total / disponivel)`, até 60 |
+| `viavel` | `false` se nem em 60 meses cobre o saldo (a observação diz o percentual coberto) |
+| `propostas[].parcela_proposta` | `disponivel × saldo_da_dívida / saldo_total`, sem novos juros |
+
+### Grupo `golpe` — espaço E5
+
+**POST `/api/golpe/analisar`** `{ mensagem }` → `AnaliseGolpe`
+O mock usa regras de expressão regular: pagamento antecipado, "pare de pagar", promessa de resultado, contato a partir de processo, urgência, canal informal e advogado sem número da OAB. `risco = alto` com 2 ou mais alertas de gravidade alta (ou 1 alta e 3 no total). Cada alerta devolve o `trecho` encontrado, e a tela grifa esse trecho na mensagem.
+
+### Grupo `mapa` — espaço E6
+
+**GET `/api/mapa?modalidade=&ano=&mes=`** → `MapaJuro`
+O mock já usa as taxas reais de `/api/mercado/ranking` e `/api/mercado/media`. Só o `indice_reclamacoes` é inventado, calculado a partir de um hash do nome. **Pessoa 3:** cruzar com o Ranking de Reclamações do BC (dados abertos, por trimestre), casando por CNPJ8.
