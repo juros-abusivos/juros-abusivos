@@ -16,6 +16,20 @@ public static class Price
     public static int[] DiasDesde(DateOnly emissao, IReadOnlyList<DateOnly> vencimentos) =>
         vencimentos.Select(v => v.DayNumber - emissao.DayNumber).ToArray();
 
+    /// <summary>Parcela fixa com meses iguais (sem dias corridos): PMT = PV·i / (1 − (1+i)^(−n)). Usada nas saídas do cartão.</summary>
+    public static double Parcela(double pv, double taxaAmPct, int n)
+    {
+        var i = taxaAmPct / 100;
+        return i == 0 ? pv / n : pv * i / (1 - Math.Pow(1 + i, -n));
+    }
+
+    /// <summary>Valor presente de n parcelas mensais iguais: o que quita a dívida hoje, não a soma das parcelas.</summary>
+    public static double ValorPresente(double parcela, double taxaAmPct, int n)
+    {
+        var i = taxaAmPct / 100;
+        return n <= 0 ? 0 : i == 0 ? parcela * n : parcela * (1 - Math.Pow(1 + i, -n)) / i;
+    }
+
     /// <summary>Parcela fixa tal que PV = Σ PMT·(1+i)^(-d/30).</summary>
     public static double ParcelaPorDias(double pv, double taxaAmPct, IReadOnlyList<int> dias)
     {
