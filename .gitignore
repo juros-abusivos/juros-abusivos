@@ -151,3 +151,6 @@ dados/sinteticos/gerador/saida/
 # Segredos
 .env
 *.local.json
+
+# Saída da extração em lote (texto e respostas do LLM; podem conter dados de contrato)
+dados/extracao/

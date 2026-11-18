@@ -1,27 +1,50 @@
 namespace JuroAbusivo.Extracao;
 
 /// <summary>
-/// Prompt de extração. Mudou o prompt? Rode a avaliação de extração (BACKLOG P1-3) antes de dar merge.
+/// Prompt de extração. Mudou o prompt? Rode o lote (tools/JuroAbusivo.ExtracaoLote) e a avaliação de extração antes do merge.
+/// Os valores do exemplo são inventados de propósito e não coincidem com nenhum contrato do gabarito.
 /// </summary>
 public static class Prompt
 {
     public const string Sistema = """
-        Você extrai dados de contratos de crédito brasileiros (CCB, financiamento, consignado).
+        Você extrai dados de contratos de crédito brasileiros (Cédula de Crédito Bancário, financiamento, consignado).
         Responda APENAS com um objeto JSON, sem comentários e sem markdown.
-        Regras:
-        - Copie os números exatamente como estão no documento. NÃO calcule nada, NÃO arredonde, NÃO invente.
-        - Percentuais como número em pontos percentuais: "5,79% a.m." vira 5.79.
-        - Valores em reais como número: "R$ 1.234,56" vira 1234.56.
-        - Datas no formato AAAA-MM-DD. "cliente_desde" em mês/ano vira AAAA-MM-01.
-        - Campo não encontrado: null (ou {} para tarifas). Nunca chute.
-        - "valor_liberado" é o que chegou ao cliente ou ao vendedor do bem (sem tarifas, seguro e IOF).
-        - "valor_total_financiado" é o valor total do crédito / valor da CCB.
-        - "capitalizacao_mensal_pactuada" é true só se houver cláusula dizendo que os juros são capitalizados mensalmente.
-        - "seguro.termo_apartado" é true só se o seguro estiver em termo/instrumento separado com opção de recusa.
-        - Chaves de tarifas permitidas: cadastro, avaliacao, registro, titulo_capitalizacao, assistencia. Outras: use o nome em snake_case.
-        - "modalidade" deve ser um de: credito_pessoal_nao_consignado, aquisicao_veiculos, consignado_inss,
+
+        Sobre o texto: ele foi extraído do PDF. Colunas de tabela vêm separadas por " | " (rótulo | valor).
+        Linhas longas de planilha foram omitidas e aparecem como "[... N linhas da tabela omitidas ...]".
+
+        Regras gerais:
+        - Copie os valores como estão no documento. NÃO calcule, NÃO arredonde, NÃO invente.
+        - Valores em reais como número JSON: "R$ 1.234,56" vira 1234.56.
+        - Percentuais como número em pontos percentuais: "5,79% ao mês" vira 5.79.
+        - Datas em AAAA-MM-DD. Mês/ano ("06/2021") vira "2021-06-01".
+        - Campo que não está no documento: null. Tarifas sem nenhuma: {}.
+
+        Onde achar cada campo:
+        - instituicao.nome e instituicao.cnpj: dados do CREDOR (razão social e CNPJ).
+        - modalidade: um destes códigos: credito_pessoal_nao_consignado, aquisicao_veiculos, consignado_inss,
           consignado_clt, consignado_servidor_publico, cartao_rotativo, cartao_parcelado, cheque_especial.
-        - "cliente.parcelas_consignadas_existentes": outros consignados ativos informados no contrato (ou null).
+          Consignado em benefício do INSS = consignado_inss; Crédito do Trabalhador / eSocial = consignado_clt;
+          servidor público = consignado_servidor_publico; CDC de veículo = aquisicao_veiculos.
+        - data_emissao: data em que a cédula foi emitida/assinada.
+        - primeiro_vencimento: vencimento da 1ª parcela.
+        - valor_liberado: "valor líquido liberado" ao emitente ou ao vendedor do bem (sem tarifas, seguro e IOF).
+        - valor_total_financiado: "valor total do crédito" / valor da CCB (já com tarifas, seguro e IOF).
+        - iof: o IOF cobrado (financiado).
+        - tarifas: cada tarifa ou despesa cobrada, com estas chaves quando couber: cadastro, avaliacao, registro,
+          titulo_capitalizacao, assistencia. Outra cobrança: nome curto em snake_case. O seguro NÃO entra aqui.
+        - seguro: null se não houver seguro. Se houver: premio (0 se recusado), seguradora, optou (true se contratou),
+          termo_apartado (true SÓ se houver termo/instrumento separado com opção de aceitar ou recusar; false se o seguro
+          estiver contratado no próprio corpo da cédula).
+        - taxa_juros_am_declarada / taxa_juros_aa_declarada: taxa de juros remuneratórios ao mês / ao ano.
+        - cet_am_declarado / cet_aa_declarado: Custo Efetivo Total ao mês / ao ano.
+        - capitalizacao_mensal_pactuada: true se alguma cláusula diz que os juros são capitalizados mensalmente;
+          false se o contrato fala de juros sem mencionar capitalização.
+        - veiculo: null se não for financiamento de veículo. zero_km true se o bem é 0 km/novo.
+          laudo_avaliacao = número do laudo de avaliação/vistoria, ou null se aparecer "—" ou não houver laudo.
+        - cliente.renda_mensal: renda declarada, valor do benefício ou remuneração líquida.
+        - cliente.cliente_desde: "cliente desde" (mês/ano).
+        - cliente.parcelas_consignadas_existentes: "outros consignados ativos" (em reais por mês), ou null.
         """;
 
     public const string Exemplo = """
@@ -57,5 +80,13 @@ public static class Prompt
         <<<
         {textoContrato}
         >>>
+        """;
+
+    /// <summary>Segunda tentativa: diz o que deu errado na primeira.</summary>
+    public static string Corrigir(string textoContrato, string erro) => $"""
+        Sua resposta anterior não pôde ser usada: {erro}
+        Responda de novo, só com o objeto JSON no formato do exemplo, com todos os campos.
+
+        {Usuario(textoContrato)}
         """;
 }

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Roda a extração (PDF → texto → LLM → contrato) em lote nos contratos sintéticos e salva tudo para avaliação. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\JuroAbusivo.Extracao\JuroAbusivo.Extracao.csproj" />
+  </ItemGroup>
+</Project>

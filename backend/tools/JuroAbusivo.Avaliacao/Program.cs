@@ -1,14 +1,19 @@
 // Avaliação do motor contra o gabarito dos contratos sintéticos.
-// Uso: dotnet run --project tools/JuroAbusivo.Avaliacao -- [pasta-dados-sinteticos] [--md relatorio.md]
+// Uso: dotnet run --project tools/JuroAbusivo.Avaliacao -- [pasta-dados-sinteticos] [--md relatorio.md] [--contratos <pasta>]
+// --contratos: em vez do contrato impresso do gabarito, analisa os contratos extraídos pelo LLM
+// (a pasta contrato/ de uma rodada do JuroAbusivo.ExtracaoLote). Casos sem arquivo contam como "não extraído".
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
 using JuroAbusivo.Core.Sinteticos;
 using JuroAbusivo.Core.Analise;
 using JuroAbusivo.Mercado;
 
 var iMd = Array.IndexOf(args, "--md");
 var md = iMd >= 0 && iMd + 1 < args.Length ? args[iMd + 1] : null;
-var posicionais = args.Where((a, i) => !a.StartsWith("--") && !(iMd >= 0 && i == iMd + 1)).ToArray();
+var iCt = Array.IndexOf(args, "--contratos");
+var pastaContratos = iCt >= 0 && iCt + 1 < args.Length ? args[iCt + 1] : null;
+var posicionais = args.Where((a, i) => !a.StartsWith("--") && !(iMd >= 0 && i == iMd + 1) && !(iCt >= 0 && i == iCt + 1)).ToArray();
 var pasta = posicionais.FirstOrDefault() ?? AcharPastaDados();
 
 var casos = Gabarito.CarregarPasta(Path.Combine(pasta, "gabarito"));
@@ -21,8 +26,24 @@ var falhas = 0;
 var (vp, fp, fn) = (0, 0, 0);
 var porCodigo = new Dictionary<string, (int Vp, int Fp, int Fn)>();
 
-foreach (var caso in casos)
+var naoExtraidos = 0;
+foreach (var casoGabarito in casos)
 {
+    var caso = casoGabarito;
+    if (pastaContratos is not null)
+    {
+        var arq = Path.Combine(pastaContratos, caso.Id + ".json");
+        if (!File.Exists(arq))
+        {
+            naoExtraidos++; falhas++; fn += caso.SinaisEsperados.Count;
+            foreach (var cod in caso.SinaisEsperados) { var a = porCodigo.GetValueOrDefault(cod); a.Fn++; porCodigo[cod] = a; }
+            linhas.Add($"| {caso.Id} | - | - | - | - | - | não extraído |");
+            continue;
+        }
+        var no = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(arq))!;
+        var extraido = (no["contrato"] ?? no).Deserialize<JuroAbusivo.Core.Modelos.ContratoExtraido>(JuroAbusivo.Core.Json.Opcoes)!;
+        caso = caso with { Contrato = extraido };
+    }
     var r = await analisador.AnalisarAsync(caso.Contrato, caso.DataReferencia);
     var problemas = new List<string>();
 
@@ -66,6 +87,7 @@ var recall = vp + fn == 0 ? 1 : (double)vp / (vp + fn);
 var sb = new StringBuilder();
 sb.AppendLine($"# Avaliação do motor — {casos.Count} contratos sintéticos");
 sb.AppendLine();
+if (pastaContratos is not null) sb.AppendLine($"- Entrada: contratos extraídos em `{pastaContratos}` ({casos.Count - naoExtraidos} extraídos, {naoExtraidos} não extraídos)");
 sb.AppendLine($"- Contratos 100% corretos: **{casos.Count - falhas}/{casos.Count}**");
 sb.AppendLine($"- Sinais: precisão **{precisao:P1}**, recall **{recall:P1}** (VP {vp}, FP {fp}, FN {fn})");
 sb.AppendLine();

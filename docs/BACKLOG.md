@@ -22,9 +22,9 @@ Prioridade: **P0** a demo não existe sem isso · **P1** o que diferencia no jú
 
 | # | P | Tarefa | Pronto quando |
 |---|---|---|---|
-| 1-1 | P0 | Rodar `Extracao:Modo=llm` com Ollama ou Gemini nos 30 PDFs de `dados/sinteticos/pdf` | Os 30 PDFs extraem sem exceção |
-| 1-2 | P0 | Conferir se o `ExtratorTextoPdfPig` (remonta linhas por coordenada) gera texto legível para o LLM; ajustar a tolerância de linha | O texto da página 1 da CTR-002 mostra o quadro-resumo em ordem |
-| 1-3 | P0 | **Avaliação de extração:** modo `--extracao` na ferramenta de avaliação, comparando campo a campo com `contrato_impresso` | Tabela de acurácia por campo, que é a métrica do palco |
+| 1-1 | P0 | Rodar `Extracao:Modo=llm` com Ollama ou Gemini nos 30 PDFs de `dados/sinteticos/pdf` | Os 30 PDFs extraem sem exceção. **Feito em 18/11** com `claude-haiku-5-5` (`--llm anthropic`): 30/30 em 18 s, ~150 mil tokens de entrada. Ponta a ponta (PDF → LLM → motor): 30/30 contratos corretos, precisão e recall de 100% nos 28 sinais. Ollama `qwen2.5:7b` na CPU deu 21/30 (contexto de 4k cortava o prompt) |
+| 1-2 | P0 | Conferir se o `ExtratorTextoPdfPig` (remonta linhas por coordenada) gera texto legível para o LLM; ajustar a tolerância de linha | O texto da página 1 da CTR-002 mostra o quadro-resumo em ordem. **Feito** (`MontadorTexto`), validado com o PdfPig real nos 30 PDFs. Leitura serializada: em paralelo o PdfPig falhava nos primeiros PDFs |
+| 1-3 | P0 | **Avaliação de extração:** modo `--extracao` na ferramenta de avaliação, comparando campo a campo com `contrato_impresso` | Tabela de acurácia por campo, que é a métrica do palco. **Parcial:** `Avaliacao --contratos <pasta>` mede os sinais a partir do que o LLM extraiu; falta a tabela campo a campo na ferramenta (medida avulsa: 98,7%, só a descrição do veículo difere) |
 | 1-4 | P1 | OCR para as 5 versões escaneadas: Tesseract (`por`) via CLI ou páginas como imagem para um LLM multimodal | CTR-002 escaneada passa pela mesma avaliação |
 | 1-5 | P1 | Detectar no texto a cláusula de capitalização. Hoje o gabarito deriva esse campo do que foi plantado. | CTR-010 sai com `capitalizacao_mensal_pactuada=false` vindo do LLM |
 | 1-6 | P2 | Ler o Registrato (PDF do SCR) para listar todas as dívidas do CPF | Lista de dívidas para o plano de superendividamento |
