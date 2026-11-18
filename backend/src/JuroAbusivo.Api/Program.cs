@@ -18,6 +18,7 @@ var opLlm = cfg.GetSection("Llm").Get<OpcoesLlm>() ?? new OpcoesLlm();
 var regras = cfg.GetSection("Regras").Get<ParametrosRegras>() ?? new ParametrosRegras();
 var regrasDesenrola = cfg.GetSection("Desenrola").Get<RegrasDesenrola>() ?? new RegrasDesenrola();
 var parametrosCartao = cfg.GetSection("Cartao").Get<ParametrosCartao>() ?? new ParametrosCartao();
+var regrasSuperendividamento = cfg.GetSection("Superendividamento").Get<RegrasSuperendividamento>() ?? new RegrasSuperendividamento();
 var pastaSinteticos = Caminho(cfg["PastaSinteticos"] ?? "../../../dados/sinteticos");
 var modoExtracao = cfg["Extracao:Modo"] ?? "gabarito"; // "gabarito" (dev) | "llm"
 
@@ -124,6 +125,12 @@ api.MapGet("/exemplos/{id}", (string id) =>
     var arq = Path.Combine(pastaSinteticos, "gabarito", Path.GetFileName(id) + ".json");
     return File.Exists(arq) ? Results.Ok(Gabarito.Carregar(File.ReadAllText(arq)).Contrato) : Results.NotFound();
 });
+
+// E4 — plano de pagamento da Lei 14.181 (superendividamento)
+api.MapPost("/superendividamento/plano", (PedidoPlano p) =>
+    Superendividamento.Validar(p, regrasSuperendividamento) is { Count: > 0 } erros
+        ? Results.BadRequest(new { titulo = "Dados do plano inválidos", erros })
+        : Results.Ok(Superendividamento.Montar(p, regrasSuperendividamento)));
 
 // E3 — cartão de crédito
 api.MapGet("/cartao/exemplos", () =>
