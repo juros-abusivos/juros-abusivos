@@ -1,0 +1,232 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json.Nodes;
+using JuroAbusivo.Core.Sinteticos;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+
+namespace JuroAbusivo.Testes;
+
+/// <summary>
+/// Sobe a API em memória (sem porta) com configuração estável: sem chamar o Banco Central,
+/// cache numa pasta temporária e extração pelo gabarito (sem LLM).
+/// </summary>
+public sealed class FabricaApi : WebApplicationFactory<Program>
+{
+    private readonly string _cache = Path.Combine(Path.GetTempPath(), "juro-abusivo-testes-" + Guid.NewGuid().ToString("N"));
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        // UseSetting entra antes do código de Program.cs ler a configuração.
+        builder.UseSetting("Mercado:UsarApisBcb", "false");
+        builder.UseSetting("Mercado:PastaCache", _cache);
+        builder.UseSetting("Extracao:Modo", "gabarito");
+        builder.UseSetting("PastaSinteticos", Dados.PastaSinteticos());
+        builder.UseSetting("Mercado:ArquivoSemente", Path.Combine(Dados.PastaSinteticos(), "referencias_mercado.json"));
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+        try { if (Directory.Exists(_cache)) Directory.Delete(_cache, recursive: true); } catch (IOException) { }
+    }
+}
+
+/// <summary>
+/// Testes de integração: cada endpoint via HTTP, como o front chama.
+/// Pegam o que os testes de unidade não pegam: rota, nome no JSON, configuração, caminho de arquivo e validação.
+/// </summary>
+public class ApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
+{
+    private readonly HttpClient _http = fabrica.CreateClient();
+    private static readonly string Sinteticos = Dados.PastaSinteticos();
+
+    private async Task<(HttpStatusCode Status, JsonNode? Corpo)> Get(string rota)
+    {
+        var r = await _http.GetAsync(rota);
+        return (r.StatusCode, await Ler(r));
+    }
+
+    private async Task<(HttpStatusCode Status, JsonNode? Corpo)> Post(string rota, string json)
+    {
+        var r = await _http.PostAsync(rota, new StringContent(json, Encoding.UTF8, "application/json"));
+        return (r.StatusCode, await Ler(r));
+    }
+
+    private static async Task<JsonNode?> Ler(HttpResponseMessage r)
+    {
+        var texto = await r.Content.ReadAsStringAsync();
+        return texto.Length == 0 ? null : JsonNode.Parse(texto);
+    }
+
+    private async Task<JsonNode> ContratoCtr002()
+    {
+        var (status, contrato) = await Get("/api/exemplos/CTR-002");
+        Assert.Equal(HttpStatusCode.OK, status);
+        return contrato!;
+    }
+
+    // ---------- geral ----------
+
+    [Fact]
+    public async Task Saude_responde_com_a_configuracao_do_teste()
+    {
+        var (status, r) = await Get("/api/saude");
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.True(r!["ok"]!.GetValue<bool>());
+        Assert.Equal("gabarito", r["modo_extracao"]!.GetValue<string>());
+        Assert.False(r["usar_apis_bcb"]!.GetValue<bool>());
+    }
+
+    // ---------- contratos ----------
+
+    [Fact]
+    public async Task Exemplos_lista_os_30_contratos()
+    {
+        var (status, r) = await Get("/api/exemplos");
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(30, r!.AsArray().Count);
+        Assert.Equal("CTR-001", r[0]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task Exemplo_existente_vem_em_snake_case()
+    {
+        var c = await ContratoCtr002();
+        Assert.Equal("aquisicao_veiculos", c["modalidade"]!.GetValue<string>());
+        Assert.NotNull(c["valor_parcela"]);
+    }
+
+    [Fact]
+    public async Task Exemplo_inexistente_e_404() =>
+        Assert.Equal(HttpStatusCode.NotFound, (await Get("/api/exemplos/CTR-999")).Status);
+
+    [Fact]
+    public async Task Analisar_ctr002_da_os_sinais_do_gabarito()
+    {
+        var caso = Gabarito.Carregar(File.ReadAllText(Path.Combine(Sinteticos, "gabarito", "CTR-002.json")));
+        var pedido = new JsonObject { ["contrato"] = await ContratoCtr002(), ["data_referencia"] = caso.DataReferencia.ToString("yyyy-MM-dd") };
+
+        var (status, r) = await Post("/api/analisar", pedido.ToJsonString());
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        var sinais = r!["sinais"]!.AsArray().Select(s => s!["codigo"]!.GetValue<string>()).Order();
+        Assert.Equal(caso.SinaisEsperados.Order(), sinais);
+        Assert.True(Math.Abs(caso.CetRealAa - r["calculo"]!["cet_real_aa"]!.GetValue<double>()) < 0.2);
+    }
+
+    [Fact]
+    public async Task Portabilidade_responde_para_o_ctr002()
+    {
+        var pedido = new JsonObject { ["contrato"] = await ContratoCtr002(), ["data_referencia"] = "2026-11-10" };
+        Assert.Equal(HttpStatusCode.OK, (await Post("/api/saidas/portabilidade", pedido.ToJsonString())).Status);
+    }
+
+    [Fact]
+    public async Task Desenrola_depois_do_prazo_nao_e_elegivel()
+    {
+        const string pedido = """
+            { "divida": { "modalidade": "cartao_rotativo", "data_contratacao": "2025-06-01", "dias_em_atraso": 120 },
+              "renda_mensal": 3000, "hoje": "2026-11-18" }
+            """;
+        var (status, r) = await Post("/api/saidas/desenrola", pedido);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.False(r!["elegivel"]!.GetValue<bool>());
+        Assert.Contains(r["motivos"]!.AsArray(), m => m!.GetValue<string>().Contains("prazo de adesão"));
+    }
+
+    // ---------- mercado (semente local; o BC fica desligado no teste) ----------
+
+    [Fact]
+    public async Task Media_de_mercado_vem_da_semente()
+    {
+        var (status, r) = await Get("/api/mercado/media?modalidade=aquisicao_veiculos&ano=2026&mes=8");
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("aquisicao_veiculos", r!["modalidade"]!.GetValue<string>());
+        Assert.InRange(r["taxa_am"]!.GetValue<double>(), 1.0, 3.0);
+    }
+
+    [Fact]
+    public async Task Ranking_de_mercado_responde() =>
+        Assert.Equal(HttpStatusCode.OK, (await Get("/api/mercado/ranking?modalidade=aquisicao_veiculos&ano=2026&mes=10")).Status);
+
+    [Theory]
+    [InlineData("/api/mercado/media?modalidade=xyz&ano=2026&mes=8")]
+    [InlineData("/api/mercado/ranking?modalidade=xyz&ano=2026&mes=10")]
+    public async Task Modalidade_desconhecida_e_400(string rota) =>
+        Assert.Equal(HttpStatusCode.BadRequest, (await Get(rota)).Status);
+
+    // ---------- extração (modo gabarito) ----------
+
+    [Fact]
+    public async Task Extrair_pdf_do_ctr002_devolve_o_contrato()
+    {
+        using var form = new MultipartFormDataContent();
+        var pdf = new ByteArrayContent(File.ReadAllBytes(Path.Combine(Sinteticos, "pdf", "CTR-002.pdf")));
+        pdf.Headers.ContentType = new MediaTypeHeaderValue("application/pdf");
+        form.Add(pdf, "arquivo", "CTR-002.pdf");
+
+        var r = await _http.PostAsync("/api/extrair", form);
+
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        var corpo = await Ler(r);
+        Assert.Equal("aquisicao_veiculos", corpo!["contrato"]!["modalidade"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task Extrair_arquivo_vazio_e_400()
+    {
+        using var form = new MultipartFormDataContent();
+        form.Add(new ByteArrayContent([]), "arquivo", "vazio.pdf");
+        Assert.Equal(HttpStatusCode.BadRequest, (await _http.PostAsync("/api/extrair", form)).StatusCode);
+    }
+
+    // ---------- cartão (E3) ----------
+
+    [Fact]
+    public async Task Cartao_exemplos_devolve_os_tres_conjuntos()
+    {
+        var (status, r) = await Get("/api/cartao/exemplos");
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(["rotativo-longo", "tres-em-seis", "parcelou"], r!.AsArray().Select(c => c!["id"]!.GetValue<string>()));
+        Assert.NotNull(r[0]!["faturas"]![0]!["saldo_rotativo"]);
+    }
+
+    public static IEnumerable<object[]> ConjuntosCartao() =>
+        Directory.GetFiles(Path.Combine(Dados.PastaSinteticos(), "faturas", "gabarito"), "FAT-*.json")
+            .Order(StringComparer.Ordinal).Select(f => new object[] { Path.GetFileName(f) });
+
+    [Theory]
+    [MemberData(nameof(ConjuntosCartao))]
+    public async Task Cartao_analisar_bate_com_o_gabarito(string arquivo)
+    {
+        var g = JsonNode.Parse(File.ReadAllText(Path.Combine(Sinteticos, "faturas", "gabarito", arquivo)))!;
+        var conjunto = g["conjunto"]!;
+        var pedido = new JsonObject { ["emissor"] = conjunto["emissor"]!.DeepClone(), ["faturas"] = conjunto["faturas"]!.DeepClone() };
+
+        var (status, r) = await Post("/api/cartao/analisar", pedido.ToJsonString());
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        var e = g["gabarito"]!["analise"]!;
+        Assert.True(Math.Abs(e["saldo_atual"]!.GetValue<double>() - r!["saldo_atual"]!.GetValue<double>()) < 0.011);
+        Assert.Equal(e["teto"]!["ultrapassou"]!.GetValue<bool>(), r["teto"]!["ultrapassou"]!.GetValue<bool>());
+        Assert.Equal(e["vulnerabilidade"]!["padrao"]!.GetValue<bool>(), r["vulnerabilidade"]!["padrao"]!.GetValue<bool>());
+        Assert.Equal(e["sinais"]!.AsArray().Select(s => s!["codigo"]!.GetValue<string>()),
+                     r["sinais"]!.AsArray().Select(s => s!["codigo"]!.GetValue<string>()));
+        Assert.Equal(e["saidas"]!.AsArray().Select(s => s!["codigo"]!.GetValue<string>()),
+                     r["saidas"]!.AsArray().Select(s => s!["codigo"]!.GetValue<string>()));
+    }
+
+    [Theory]
+    [InlineData("""{ "emissor": "X", "faturas": [] }""", "Envie pelo menos uma fatura.")]
+    [InlineData("""{ "emissor": "X", "faturas": [{ "mes": "2026-13" }] }""", "Mês inválido")]
+    [InlineData("""{ "emissor": "X", "faturas": [{ "mes": "2026-10" }, { "mes": "2026-10" }] }""", "2 faturas para o mês 2026-10")]
+    public async Task Cartao_analisar_com_faturas_invalidas_e_400(string pedido, string trechoDoErro)
+    {
+        var (status, r) = await Post("/api/cartao/analisar", pedido);
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Contains(r!["erros"]!.AsArray(), m => m!.GetValue<string>().Contains(trechoDoErro));
+    }
+}
