@@ -183,6 +183,41 @@ public class ApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
         Assert.Equal(HttpStatusCode.BadRequest, (await _http.PostAsync("/api/extrair", form)).StatusCode);
     }
 
+    // ---------- superendividamento (E4) ----------
+
+    [Fact]
+    public async Task Plano_de_superendividamento_responde_no_formato_do_front()
+    {
+        const string pedido = """
+            { "renda_mensal": 3800, "despesas_essenciais": 2350, "dividas": [
+                { "credor": "Banco Fictício Alfa", "modalidade": "cartao_rotativo", "saldo": 6800, "parcela_atual": 1020 },
+                { "credor": "Financeira V", "modalidade": "aquisicao_veiculos", "saldo": 30000, "parcela_atual": 400 } ] }
+            """;
+        var (status, r) = await Post("/api/superendividamento/plano", pedido);
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(1050, r!["disponivel_mensal"]!.GetValue<double>()); // 3800 − 2350 − 400 do veículo
+        Assert.Equal(7, r["prazo_meses"]!.GetValue<int>());             // ceil(6800 / 1050)
+        Assert.True(r["viavel"]!.GetValue<bool>());
+        Assert.Equal(600, r["minimo_existencial"]!.GetValue<double>());
+        var propostas = r["propostas"]!.AsArray();
+        Assert.Equal("cartao_rotativo", propostas[0]!["modalidade"]!.GetValue<string>());
+        Assert.Equal(971.42, propostas[0]!["parcela_proposta"]!.GetValue<double>()); // 6800 / 7, para baixo
+        Assert.True(propostas[1]!["fora_do_plano"]!.GetValue<bool>());
+        Assert.NotEmpty(r["observacoes"]!.AsArray());
+    }
+
+    [Fact]
+    public async Task Plano_com_dados_invalidos_e_400_com_os_erros()
+    {
+        var (status, r) = await Post("/api/superendividamento/plano",
+            """{ "renda_mensal": 3000, "despesas_essenciais": 1000, "dividas": [], "prazo_max_meses": 72 }""");
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        var erros = r!["erros"]!.AsArray().Select(e => e!.GetValue<string>()).ToList();
+        Assert.Contains(erros, e => e.Contains("pelo menos uma dívida"));
+        Assert.Contains(erros, e => e.Contains("entre 1 e 60"));
+    }
+
     // ---------- cartão (E3) ----------
 
     [Fact]
