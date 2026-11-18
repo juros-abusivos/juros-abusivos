@@ -1,0 +1,212 @@
+{
+  "codigo": "FAT-002",
+  "pdfs": [
+    "FAT-002/FAT-002-2026-05.pdf",
+    "FAT-002/FAT-002-2026-06.pdf",
+    "FAT-002/FAT-002-2026-07.pdf",
+    "FAT-002/FAT-002-2026-08.pdf",
+    "FAT-002/FAT-002-2026-09.pdf",
+    "FAT-002/FAT-002-2026-10.pdf"
+  ],
+  "titular": {
+    "nome": "Aline Dias Ferreira",
+    "cpf": "480.982.290-86",
+    "cartao_final": "2298",
+    "limite": 6000
+  },
+  "conjunto": {
+    "id": "tres-em-seis",
+    "titulo": "Rotativo em 4 de 6 faturas",
+    "descricao": "Entra e sai do rotativo. Ainda longe do teto, mas já no padrão de risco da Res. BCB 602.",
+    "emissor": "Banco Digital Fictício Zeta",
+    "renda_mensal": 4500,
+    "faturas": [
+      {
+        "mes": "2026-05",
+        "vencimento": "2026-05-10",
+        "total": 2100.0,
+        "pagamento_minimo": 315.0,
+        "valor_pago": 1500.0,
+        "saldo_rotativo": 600.0,
+        "juros_rotativo": 0.0,
+        "iof": 0.0,
+        "multa_mora": 0.0,
+        "juros_mora": 0.0,
+        "parcelamento_fatura": null,
+        "taxa_rotativo_am": 15.29,
+        "taxa_parcelamento_am": null
+      },
+      {
+        "mes": "2026-06",
+        "vencimento": "2026-06-10",
+        "total": 2495.5,
+        "pagamento_minimo": 374.33,
+        "valor_pago": 2495.5,
+        "saldo_rotativo": 0.0,
+        "juros_rotativo": 91.74,
+        "iof": 3.76,
+        "multa_mora": 0.0,
+        "juros_mora": 0.0,
+        "parcelamento_fatura": null,
+        "taxa_rotativo_am": 15.29,
+        "taxa_parcelamento_am": null
+      },
+      {
+        "mes": "2026-07",
+        "vencimento": "2026-07-10",
+        "total": 2300.0,
+        "pagamento_minimo": 345.0,
+        "valor_pago": 1700.0,
+        "saldo_rotativo": 600.0,
+        "juros_rotativo": 0.0,
+        "iof": 0.0,
+        "multa_mora": 0.0,
+        "juros_mora": 0.0,
+        "parcelamento_fatura": null,
+        "taxa_rotativo_am": 15.29,
+        "taxa_parcelamento_am": null
+      },
+      {
+        "mes": "2026-08",
+        "vencimento": "2026-08-10",
+        "total": 2595.5,
+        "pagamento_minimo": 389.33,
+        "valor_pago": 2595.5,
+        "saldo_rotativo": 0.0,
+        "juros_rotativo": 91.74,
+        "iof": 3.76,
+        "multa_mora": 0.0,
+        "juros_mora": 0.0,
+        "parcelamento_fatura": null,
+        "taxa_rotativo_am": 15.29,
+        "taxa_parcelamento_am": null
+      },
+      {
+        "mes": "2026-09",
+        "vencimento": "2026-09-10",
+        "total": 2600.0,
+        "pagamento_minimo": 390.0,
+        "valor_pago": 1900.0,
+        "saldo_rotativo": 700.0,
+        "juros_rotativo": 0.0,
+        "iof": 0.0,
+        "multa_mora": 0.0,
+        "juros_mora": 0.0,
+        "parcelamento_fatura": null,
+        "taxa_rotativo_am": 15.29,
+        "taxa_parcelamento_am": null
+      },
+      {
+        "mes": "2026-10",
+        "vencimento": "2026-10-10",
+        "total": 2811.41,
+        "pagamento_minimo": 421.71,
+        "valor_pago": 2200.0,
+        "saldo_rotativo": 611.41,
+        "juros_rotativo": 107.03,
+        "iof": 4.38,
+        "multa_mora": 0.0,
+        "juros_mora": 0.0,
+        "parcelamento_fatura": null,
+        "taxa_rotativo_am": 15.29,
+        "taxa_parcelamento_am": null
+      }
+    ]
+  },
+  "gabarito": {
+    "analise": {
+      "emissor": "Banco Digital Fictício Zeta",
+      "saldo_atual": 611.41,
+      "teto": {
+        "valor_original": 600.0,
+        "encargos_cobrados": 302.41,
+        "limite": 600.0,
+        "excedente": 0.0,
+        "ultrapassou": false,
+        "desde_mes": "2026-05"
+      },
+      "vulnerabilidade": {
+        "padrao": true,
+        "faturas_com_credito_caro": 4,
+        "janela": 6,
+        "minimo": 3,
+        "meses_com_credito_caro": [
+          "2026-05",
+          "2026-07",
+          "2026-09",
+          "2026-10"
+        ]
+      },
+      "referencia": {
+        "codigo": "ficar_no_rotativo",
+        "taxa_am": 15.29,
+        "prazo_meses": 12,
+        "parcela": 75.75,
+        "custo_total": 909.0,
+        "economia": 0.0,
+        "recomendada": false
+      },
+      "saidas": [
+        {
+          "codigo": "consignado_clt",
+          "taxa_am": 3.75,
+          "prazo_meses": 12,
+          "parcela": 64.21,
+          "custo_total": 770.52,
+          "economia": 138.48,
+          "recomendada": false
+        },
+        {
+          "codigo": "portabilidade",
+          "taxa_am": 4.2,
+          "prazo_meses": 12,
+          "parcela": 65.91,
+          "custo_total": 790.92,
+          "economia": 118.08,
+          "recomendada": true
+        },
+        {
+          "codigo": "credito_pessoal",
+          "taxa_am": 6.42,
+          "prazo_meses": 12,
+          "parcela": 74.62,
+          "custo_total": 895.44,
+          "economia": 13.56,
+          "recomendada": false
+        },
+        {
+          "codigo": "parcelamento_fatura",
+          "taxa_am": 9.37,
+          "prazo_meses": 12,
+          "parcela": 86.98,
+          "custo_total": 1043.76,
+          "economia": -134.76,
+          "recomendada": false
+        }
+      ],
+      "sinais": [
+        {
+          "codigo": "padrao_vulnerabilidade",
+          "gravidade": "media",
+          "base": "Res. BCB 602/2026 (cliente em situação de vulnerabilidade)"
+        }
+      ]
+    },
+    "sinais_esperados": [
+      {
+        "codigo": "padrao_vulnerabilidade",
+        "gravidade": "media"
+      }
+    ],
+    "limpo": false,
+    "taxas_am": {
+      "rotativo": 15.29,
+      "parcelamento": 9.37,
+      "pessoal": 6.42,
+      "pessoal_barato": 4.2,
+      "consignado_clt": 3.75
+    },
+    "fonte_taxas": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
+    "data_referencia": "2026-11-10"
+  }
+}
