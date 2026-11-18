@@ -23,7 +23,7 @@ flowchart LR
 | **Taxa efetiva = TIR do fluxo real (base 30 dias corridos)** | Igual à planilha de evolução de uma CCB. Revela a parcela que "não fecha" com a taxa declarada (CTR-009 e CTR-024). |
 | **CET pela Res. CMN 3.517 (base 365, sobre o valor liberado)** | É a definição legal. Revela tarifas e seguros embutidos (CTR-002: 62,76% declarado contra 73,77% real). |
 | **Bisseção em vez de Newton** | Converge sempre, inclusive com CET acima de 1.000% a.a. (CTR-006). |
-| **`double`, arredondando só na saída** | Igual ao gerador Python do gabarito; a diferença com `decimal` fica abaixo de um centavo. Se for para produção, trocar por `decimal` nas somas de dinheiro. |
+| **Taxas em `double`; somas de dinheiro em `decimal` (`Financeiro/Dinheiro.cs`)** | TIR, CET, Price e IOF usam potência e bisseção, que o `decimal` não tem, e o gabarito Python é calculado em ponto flutuante: ficam em `double`. Totais, encargos, saldos e economias somam em `decimal` e arredondam em centavos (`Dinheiro.Somar`, `Subtrair`, `Multiplicar`), o que evita 0,1 + 0,2 = 0,30000000000000004 e arredonda 2,675 para 2,68 como o Python. Os modelos continuam `double`. Desde 18/11; a avaliação continuou 30/30 com o relatório idêntico. |
 | **Fonte de mercado com fallback (cache → BC → semente)** | A demo nunca quebra porque o BC está lento ou fora do ar. O cache em `dados/cache` pode ser commitado antes da final. |
 | **Portabilidade ignora o quartil mais barato do ranking** | O topo é taxa de montadora (0 km) ou de perfil de risco muito baixo. Prometer isso a quem financiou um usado seria enganoso. |
 | **Cliente LLM compatível com OpenAI** | Uma implementação atende Ollama (local, LGPD), Gemini (grátis), Groq e OpenRouter. Trocar de modelo é mudar configuração. |
