@@ -22,6 +22,10 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 | POST | `/api/saidas/desenrola` | Saídas |
 | GET | `/api/mercado/media?modalidade=&ano=&mes=` | Início, Mapa do Juro |
 | GET | `/api/mercado/ranking?modalidade=&ano=&mes=` | Meu contrato (faixa entre bancos), Mapa do Juro |
+| GET | `/api/cartao/exemplos` | Cartão (exemplos) |
+| POST | `/api/cartao/analisar` | Cartão (resultado) |
+
+> Cartão: `exemplos` e `analisar` existem desde 18/11 e batem com o mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). O `extrair` ainda não existe. Como `VITE_APIS_REAIS=cartao` liga o grupo inteiro, o upload de faturas responde 404 nesse modo até o `extrair` ficar pronto; os exemplos funcionam.
 
 > Correção feita em 14/11: `media` e `ranking` não aceitavam a modalidade em snake_case na query (o binder de query string ignora o conversor JSON e respondia 500). Agora o parse é manual e uma modalidade desconhecida responde 400.
 
@@ -29,17 +33,19 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 
 ### Grupo `cartao` — espaço E3
 
-**GET `/api/cartao/exemplos`** → `ConjuntoFaturas[]`
-Conjuntos de faturas sintéticas para a demo. O mock gera 3 casos: o teto ultrapassado, o rotativo em 4 de 6 faturas e um parcelamento único. **Pessoa 2:** gerar no gerador Python, com gabarito.
+**GET `/api/cartao/exemplos`** → `ConjuntoFaturas[]` · **implementado**
+Conjuntos de faturas sintéticas para a demo: o teto ultrapassado, o rotativo em 4 de 6 faturas e um parcelamento único. Lidos de `dados/sinteticos/faturas/gabarito` (gerador `gerador/faturas.py`).
 
 **POST `/api/cartao/extrair`** (multipart, campo `arquivos`, vários PDFs) → `ResultadoExtracaoFaturas`
 ```json
 { "emissor": "Banco X", "faturas": [FaturaExtraida], "avisos": ["..."] }
 ```
 
-**POST `/api/cartao/analisar`** `{ emissor, faturas: FaturaExtraida[] }` → `AnaliseCartao`
+**POST `/api/cartao/analisar`** `{ emissor, faturas: FaturaExtraida[] }` → `AnaliseCartao` · **implementado** (`Core/Analise/AnalisadorCartao.cs`)
 
-Regras que o mock aplica (reimplementar em C# com `JuroAbusivo.Financeiro.Cartao`):
+Sem faturas, com `mes` fora do formato `AAAA-MM` ou com dois meses iguais, responde 400 com `{ titulo, erros[] }`. As taxas ficam em `appsettings.json` (`Cartao`).
+
+Regras (as mesmas do mock):
 
 | Campo | Regra |
 |---|---|
