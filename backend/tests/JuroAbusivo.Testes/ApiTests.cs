@@ -219,6 +219,64 @@ public class ApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
                      r["saidas"]!.AsArray().Select(s => s!["codigo"]!.GetValue<string>()));
     }
 
+    private static MultipartFormDataContent FormFaturas(IEnumerable<(string Nome, byte[] Conteudo)> arquivos)
+    {
+        var form = new MultipartFormDataContent();
+        foreach (var (nome, conteudo) in arquivos)
+        {
+            var parte = new ByteArrayContent(conteudo);
+            parte.Headers.ContentType = new MediaTypeHeaderValue("application/pdf");
+            form.Add(parte, "arquivos", nome);
+        }
+        return form;
+    }
+
+    [Fact]
+    public async Task Cartao_extrair_le_as_faturas_enviadas_e_o_resultado_vai_direto_para_analisar()
+    {
+        var pasta = Path.Combine(Sinteticos, "faturas");
+        var caso = GabaritoCartao.Carregar(File.ReadAllText(Path.Combine(pasta, "gabarito", "FAT-001.json")));
+        using var form = FormFaturas(caso.Pdfs.Select(p => (Path.GetFileName(p), File.ReadAllBytes(Path.Combine(pasta, "pdf", p)))));
+
+        var resp = await _http.PostAsync("/api/cartao/extrair", form);
+
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+        var r = (await Ler(resp))!;
+        Assert.Equal("Banco Fictício Alfa", r["emissor"]!.GetValue<string>());
+        Assert.Equal(8, r["faturas"]!.AsArray().Count);
+        Assert.Equal("gabarito", r["metodo"]!.GetValue<string>());
+        Assert.NotNull(r["avisos"]);
+
+        // O front manda o que foi extraído (depois da conferência) para a análise.
+        var pedido = new JsonObject { ["emissor"] = r["emissor"]!.DeepClone(), ["faturas"] = r["faturas"]!.DeepClone() };
+        var (status, analise) = await Post("/api/cartao/analisar", pedido.ToJsonString());
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.True(analise!["teto"]!["ultrapassou"]!.GetValue<bool>());
+    }
+
+    [Fact]
+    public async Task Cartao_extrair_sem_arquivos_e_400()
+    {
+        using var form = new MultipartFormDataContent { { new StringContent("x"), "outro_campo" } };
+        Assert.Equal(HttpStatusCode.BadRequest, (await _http.PostAsync("/api/cartao/extrair", form)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Cartao_extrair_arquivo_vazio_e_400()
+    {
+        using var form = FormFaturas([("FAT-001-2026-03.pdf", [])]);
+        Assert.Equal(HttpStatusCode.BadRequest, (await _http.PostAsync("/api/cartao/extrair", form)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Cartao_extrair_sem_nenhuma_fatura_lida_e_422_com_os_motivos()
+    {
+        using var form = FormFaturas([("extrato.pdf", [1, 2, 3])]);
+        var resp = await _http.PostAsync("/api/cartao/extrair", form);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, resp.StatusCode);
+        Assert.Contains((await Ler(resp))!["erros"]!.AsArray(), e => e!.GetValue<string>().Contains("extrato.pdf"));
+    }
+
     [Theory]
     [InlineData("""{ "emissor": "X", "faturas": [] }""", "Envie pelo menos uma fatura.")]
     [InlineData("""{ "emissor": "X", "faturas": [{ "mes": "2026-13" }] }""", "Mês inválido")]
