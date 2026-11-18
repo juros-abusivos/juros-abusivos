@@ -25,6 +25,7 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 | GET | `/api/cartao/exemplos` | Cartão (exemplos) |
 | POST | `/api/cartao/extrair` | Cartão (upload) |
 | POST | `/api/cartao/analisar` | Cartão (resultado) |
+| POST | `/api/superendividamento/plano` | Plano de superendividamento |
 
 > Cartão: o grupo inteiro existe desde 18/11 e já pode usar `VITE_APIS_REAIS=cartao`. `exemplos` e `analisar` batem com o mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
 
@@ -84,15 +85,23 @@ Regras de redação: o documento é do próprio consumidor, não é petição. N
 
 ### Grupo `superendividamento` — espaço E4
 
-**POST `/api/superendividamento/plano`** `{ renda_mensal, despesas_essenciais, dividas: DividaPlano[], prazo_max_meses? }` → `PlanoSuperendividamento`
+**POST `/api/superendividamento/plano`** `{ renda_mensal, despesas_essenciais, dividas: DividaPlano[], prazo_max_meses? }` → `PlanoSuperendividamento` · **implementado** (`Core/Saidas/Superendividamento.cs`)
 
-| Campo | Regra do mock |
+| Campo | Regra |
 |---|---|
-| `minimo_existencial` | R$ 600 (Decreto 11.567/2023, valor contestado; deixar configurável) |
-| `disponivel_mensal` | `renda − max(despesas_essenciais, minimo_existencial)` |
-| `prazo_meses` | `ceil(saldo_total / disponivel)`, até 60 |
-| `viavel` | `false` se nem em 60 meses cobre o saldo (a observação diz o percentual coberto) |
-| `propostas[].parcela_proposta` | `disponivel × saldo_da_dívida / saldo_total`, sem novos juros |
+| `minimo_existencial` | R$ 600 (Decreto 11.567/2023, valor contestado), configurável em `appsettings.json` (`Superendividamento:MinimoExistencial`) |
+| `disponivel_mensal` | `renda − max(despesas_essenciais, minimo_existencial) − parcelas das dívidas fora do plano` |
+| `prazo_meses` | `ceil(saldo_no_plano / disponivel)`, até 60 (CDC art. 104-A) ou até `prazo_max_meses` |
+| `viavel` | `false` se nem no prazo máximo cobre o saldo (a observação diz o percentual coberto) |
+| `propostas[].parcela_proposta` | viável: `saldo_da_dívida / prazo`; inviável: `disponivel × saldo_da_dívida / saldo_no_plano`. Sem novos juros, truncado em centavos |
+| `propostas[].fora_do_plano` | **novo**: `true` para financiamento de veículo (garantia real fica fora da repactuação, CDC art. 104-A, §1º). Mantém a parcela atual |
+
+Diferenças em relação ao mock, de propósito:
+- **Viável, o devedor não paga a mais.** O mock dividia o disponível inteiro pelo prazo arredondado para cima: no exemplo da tela, R$ 1.450 × 18 = R$ 26.100 para um saldo de R$ 25.600. Agora cada credor recebe `saldo / prazo`, que quita o saldo e cabe no disponível.
+- **Veículo fica fora do plano**, como manda a lei; a parcela dele sai do disponível. O exemplo da tela não tem veículo, então não muda.
+- **Parcela truncada em centavos**: o arredondamento comum podia passar alguns centavos do saldo. A última parcela de cada credor ajusta os centavos.
+
+Dados inválidos (renda ou despesas negativas, nenhuma dívida, credor vazio, saldo zero, prazo fora de 1 a 60) respondem 400 com `{ titulo, erros[] }`.
 
 ### Grupo `golpe` — espaço E5
 
