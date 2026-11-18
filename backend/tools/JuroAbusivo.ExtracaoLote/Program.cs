@@ -6,6 +6,7 @@
 //   dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm anthropic --paralelo 4          # Claude (claude-haiku-5-5); chave em JURO_LLM_API_KEY
 //   dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm anthropic --modelo claude-sonnet-5-5 --esforco low
 //   dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --apenas CTR-002,CTR-006 --paralelo 2
+//   dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm anthropic --escaneados          # PDFs escaneados, lidos como imagem
 //   dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm gabarito             # testa o encanamento sem LLM
 //   dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --textos ../dados/extracao/<execucao>/texto   # reaproveita textos
 //
@@ -21,7 +22,9 @@ using JuroAbusivo.Extracao;
 
 var a = Argumentos.Ler(args);
 var dados = a.Valor("dados") ?? AcharPastaDados();
-var pastaPdfs = a.Valor("pdfs") ?? Path.Combine(dados, "sinteticos", "pdf");
+// --escaneados: lê dados/sinteticos/pdf_escaneado e grava CTR-001.json (sem o "_escaneado"), para casar com o gabarito
+var escaneados = a.Tem("escaneados");
+var pastaPdfs = a.Valor("pdfs") ?? Path.Combine(dados, "sinteticos", escaneados ? "pdf_escaneado" : "pdf");
 var pastaTextos = a.Valor("textos");
 var execucao = DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
 var saida = a.Valor("saida") ?? Path.Combine(dados, "extracao", execucao);
@@ -56,7 +59,7 @@ var entradas = (pastaTextos is not null
         ? Directory.GetFiles(pastaTextos, "*.txt")
         : Directory.GetFiles(pastaPdfs, "*.pdf"))
     .Order()
-    .Select(f => (Id: Path.GetFileNameWithoutExtension(f), Caminho: f))
+    .Select(f => (Id: IdDoArquivo(f), Caminho: f))
     .Where(e => apenas is null || apenas.Contains(e.Id))
     .ToList();
 
@@ -107,13 +110,14 @@ async Task<LinhaResumo> Processar(string id, string caminho, CancellationToken c
 {
     var relogio = Stopwatch.StartNew();
     string texto;
+    byte[]? bytesPdf = null;
     try
     {
         if (pastaTextos is not null) texto = await File.ReadAllTextAsync(caminho, ct);
         else
         {
-            await using var s = File.OpenRead(caminho);
-            texto = textoPdf.Extrair(s);
+            bytesPdf = await File.ReadAllBytesAsync(caminho, ct);
+            texto = textoPdf.Extrair(new MemoryStream(bytesPdf));
         }
     }
     catch (Exception ex)
@@ -124,7 +128,7 @@ async Task<LinhaResumo> Processar(string id, string caminho, CancellationToken c
     await File.WriteAllTextAsync(Path.Combine(saida, "texto", id + ".txt"), texto, ct);
     var tokens = MontadorTexto.EstimarTokens(texto);
     if (soTexto)
-        return new(id, texto.Count(char.IsLetterOrDigit) < 200 ? "sem_texto" : "texto", relogio.Elapsed.TotalSeconds, texto.Length, tokens, 0, 0, "");
+        return new(id, ExtratorContratoLlm.SemTexto(texto) ? "sem_texto" : "texto", relogio.Elapsed.TotalSeconds, texto.Length, tokens, 0, 0, "");
 
     IClienteLlm cliente = modoLlm == "gabarito"
         ? new ClienteLlmGabarito(Path.Combine(dados, "sinteticos", "gabarito", id + ".json"))
@@ -134,7 +138,10 @@ async Task<LinhaResumo> Processar(string id, string caminho, CancellationToken c
     ExtracaoDetalhada d;
     try
     {
-        d = await extrator.ExtrairDoTextoAsync(texto, ct);
+        // Do PDF: se não houver camada de texto e o cliente aceitar documento, vai o PDF como imagem.
+        d = bytesPdf is not null
+            ? await extrator.ExtrairDeBytesAsync(bytesPdf, texto, ct)
+            : await extrator.ExtrairDoTextoAsync(texto, ct);
     }
     catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException)
     {
@@ -148,7 +155,9 @@ async Task<LinhaResumo> Processar(string id, string caminho, CancellationToken c
     if (r.Contrato is not null)
         await File.WriteAllTextAsync(Path.Combine(saida, "contrato", id + ".json"), JsonSerializer.Serialize(new { contrato = r.Contrato, avisos = r.Avisos }, Json.Opcoes), ct);
 
-    var status = r.Contrato is not null ? "ok" : d.Tentativas == 0 ? "sem_texto" : "erro";
+    var status = r.Contrato is not null
+        ? r.Metodo == ExtratorContratoLlm.MetodoImagem ? "ok_imagem" : "ok"
+        : d.Tentativas == 0 ? "sem_texto" : "erro";
     return new(id, status, relogio.Elapsed.TotalSeconds, texto.Length, tokens, d.Tentativas, r.Avisos.Count, string.Join(" / ", r.Avisos));
 }
 
@@ -169,7 +178,7 @@ void EscreverResumo(List<LinhaResumo> ls, TimeSpan total)
     sb.AppendLine($"# Extração em lote — {execucao}");
     sb.AppendLine();
     sb.AppendLine(soTexto ? "- Modo: só texto (sem LLM)" : $"- LLM: {(modoLlm == "gabarito" ? "simulado pelo gabarito" : $"`{opLlm.Modelo}` em {opLlm.BaseUrl}")}");
-    sb.AppendLine($"- Contratos: {ls.Count}; ok: {ls.Count(l => l.Status is "ok" or "texto")}; com erro: {ls.Count(l => l.Status == "erro")}; sem texto (precisam de OCR): {ls.Count(l => l.Status == "sem_texto")}");
+    sb.AppendLine($"- Contratos: {ls.Count}; ok: {ls.Count(l => l.Status is "ok" or "ok_imagem" or "texto")} (lidos como imagem: {ls.Count(l => l.Status == "ok_imagem")}); com erro: {ls.Count(l => l.Status == "erro")}; sem texto e sem leitura por imagem: {ls.Count(l => l.Status == "sem_texto")}");
     sb.AppendLine($"- Tempo total: {total.TotalSeconds:F0} s; média por contrato: {ls.Average(l => l.Segundos):F1} s");
     if (clienteReal is IContaTokens conta)
         sb.AppendLine($"- Tokens cobrados: {conta.TokensEntrada:N0} de entrada e {conta.TokensSaida:N0} de saída (inclui re-tentativas; o preço por milhão está na página de preços da Anthropic)");
@@ -180,6 +189,15 @@ void EscreverResumo(List<LinhaResumo> ls, TimeSpan total)
     foreach (var l in ls)
         sb.AppendLine($"| {l.Id} | {l.Status} | {l.Segundos:F1} | {l.TokensEstimados} | {l.Tentativas} | {l.Avisos} | {Curto(l.Mensagem).Replace("|", "/").Replace("\n", " ")} |");
     File.WriteAllText(Path.Combine(saida, "resumo.md"), sb.ToString());
+}
+
+// CTR-001_escaneado.pdf → CTR-001 com --escaneados; nos outros modos, o nome do arquivo sem extensão.
+string IdDoArquivo(string caminho)
+{
+    var nome = Path.GetFileNameWithoutExtension(caminho);
+    if (!escaneados) return nome;
+    var m = System.Text.RegularExpressions.Regex.Match(nome, @"CTR-\d{3}");
+    return m.Success ? m.Value : nome;
 }
 
 static string Curto(string s) => s.Length <= 160 ? s : s[..157] + "...";
@@ -208,10 +226,13 @@ static string AcharPastaDados()
 internal sealed record LinhaResumo(string Id, string Status, double Segundos, int Caracteres, int TokensEstimados, int Tentativas, int Avisos, string Mensagem);
 
 /// <summary>LLM falso que responde o próprio gabarito em JSON. Serve para testar leitura, normalização e gravação sem modelo.</summary>
-internal sealed class ClienteLlmGabarito(string arquivoGabarito) : IClienteLlm
+internal sealed class ClienteLlmGabarito(string arquivoGabarito) : IClienteLlm, IClienteLlmDocumento
 {
     public Task<string> CompletarAsync(string sistema, string usuario, CancellationToken ct = default) =>
         Task.FromResult(JsonSerializer.Serialize(Gabarito.Carregar(File.ReadAllText(arquivoGabarito)).Contrato, Json.Opcoes));
+
+    public Task<string> CompletarComPdfAsync(string sistema, byte[] pdf, string usuario, CancellationToken ct = default) =>
+        CompletarAsync(sistema, usuario, ct);
 }
 
 internal sealed class Argumentos

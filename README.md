@@ -40,6 +40,12 @@ dotnet test                                     # 107 testes; 90 deles comparam 
 dotnet run --project tools/JuroAbusivo.Avaliacao -- --md ../docs/avaliacao.md
 ```
 
+Para medir a extração de verdade, aponte a avaliação para a pasta `contrato/` de uma rodada da `ExtracaoLote`. O relatório passa a ter a análise feita sobre o que o LLM extraiu e a acurácia campo a campo contra o gabarito: geral, campos que entram no cálculo, campos que decidem sinais e identificação.
+
+```bash
+dotnet run --project tools/JuroAbusivo.Avaliacao -- ../dados/sinteticos --contratos ../dados/extracao/<rodada>/contrato --md ../docs/avaliacao-extracao.md
+```
+
 A avaliação gera a tabela que vai para o palco. Hoje o resultado é **30/30 contratos corretos** e **100% de precisão e recall** nos 28 sinais esperados. Ela sai com exit code 1 se algo regredir.
 
 ### Extração com LLM de verdade
@@ -90,6 +96,13 @@ dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm openai \
 
 # Outras opções: --apenas CTR-002,CTR-010   --sem-json-mode   --timeout 300
 #                --textos <pasta com CTR-xxx.txt> (pula o PDF)   --llm gabarito (testa o encanamento)
+```
+
+**PDFs escaneados (sem camada de texto):** com `--llm anthropic`, o PDF vai inteiro para o Claude, que lê cada página como imagem. O app faz o mesmo com `Llm:Provedor = anthropic`. Os provedores só de texto (Ollama, Gemini pela API da OpenAI) devolvem "sem texto".
+
+```bash
+dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm anthropic --escaneados
+dotnet run --project tools/JuroAbusivo.Avaliacao -- ../dados/sinteticos --contratos ../dados/extracao/<rodada>/contrato --so-extraidos
 ```
 
 O texto entregue ao LLM não é o texto cru do PdfPig. `MontadorTexto` agrupa as palavras em linhas pela coordenada, separa rótulo e valor com ` | `, junta rótulos quebrados em duas linhas, remove cabeçalho e rodapé repetidos e resume a planilha de parcelas (primeiras 3 linhas, marcador, última). Isso reduz o texto de ~8,5k para ~5,7k caracteres (~1,6k tokens) e mantém 100% dos valores do gabarito. Depois, `NormalizadorResposta` conserta o que modelos pequenos erram: cercas de código, números pt-BR em string, datas dd/mm/aaaa, modalidade por extenso, nomes de tarifa. Se ainda faltar campo obrigatório, o extrator tenta de novo uma vez, mostrando o erro ao modelo.

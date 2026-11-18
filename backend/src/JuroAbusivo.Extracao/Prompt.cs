@@ -89,4 +89,24 @@ public static class Prompt
 
         {Usuario(textoContrato)}
         """;
+
+    /// <summary>PDF escaneado: o contrato vai anexo como documento (imagem de cada página), não como texto.</summary>
+    public static string UsuarioDocumento() => $"""
+        O contrato está no PDF anexo. É uma digitalização: cada página é uma imagem e pode ter manchas,
+        leve inclinação ou baixa nitidez. Leia o quadro-resumo, as tabelas e as cláusulas.
+        Se um valor estiver ilegível, use null em vez de adivinhar.
+
+        Extraia os campos no formato do exemplo (mesmas chaves; os valores do exemplo são fictícios e NÃO devem ser copiados).
+
+        EXEMPLO DE FORMATO:
+        {Exemplo}
+        """;
+
+    /// <summary>Segunda tentativa do PDF escaneado.</summary>
+    public static string CorrigirDocumento(string erro) => $"""
+        Sua resposta anterior não pôde ser usada: {erro}
+        Responda de novo, só com o objeto JSON no formato do exemplo, com todos os campos.
+
+        {UsuarioDocumento()}
+        """;
 }

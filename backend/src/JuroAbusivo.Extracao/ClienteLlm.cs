@@ -39,6 +39,15 @@ public static class ClienteLlm
         opcoes.EhAnthropic ? new ClienteLlmAnthropic(http, opcoes) : new ClienteLlmOpenAiCompativel(http, opcoes);
 }
 
+/// <summary>
+/// Cliente que aceita o PDF inteiro (lido pelo modelo como imagem de cada página). É o caminho dos PDFs
+/// escaneados, sem camada de texto. Hoje só a Anthropic implementa.
+/// </summary>
+public interface IClienteLlmDocumento
+{
+    Task<string> CompletarComPdfAsync(string sistema, byte[] pdf, string usuario, CancellationToken ct = default);
+}
+
 /// <summary>Tokens gastos, somados entre chamadas (para estimar custo do lote).</summary>
 public interface IContaTokens
 {
@@ -90,7 +99,7 @@ public sealed class ClienteLlmOpenAiCompativel(HttpClient http, OpcoesLlm opcoes
 /// A chave vem de VariavelChave (JURO_LLM_API_KEY) ou, se vazia, de ANTHROPIC_API_KEY.
 /// Re-tenta 429 (limite), 529 (sobrecarga) e 5xx com espera crescente, respeitando retry-after.
 /// </summary>
-public sealed class ClienteLlmAnthropic(HttpClient http, OpcoesLlm opcoes) : IClienteLlm, IContaTokens
+public sealed class ClienteLlmAnthropic(HttpClient http, OpcoesLlm opcoes) : IClienteLlm, IClienteLlmDocumento, IContaTokens
 {
     public const string Versao = "2023-06-01";
     public int MaximoTentativas { get; init; } = 4;
@@ -100,7 +109,30 @@ public sealed class ClienteLlmAnthropic(HttpClient http, OpcoesLlm opcoes) : ICl
     public long TokensEntrada => Interlocked.Read(ref entrada);
     public long TokensSaida => Interlocked.Read(ref saida);
 
-    public async Task<string> CompletarAsync(string sistema, string usuario, CancellationToken ct = default)
+    public Task<string> CompletarAsync(string sistema, string usuario, CancellationToken ct = default) =>
+        EnviarAsync(sistema, usuario, ct);
+
+    /// <summary>
+    /// O PDF vai em base64 num bloco "document", antes do texto (recomendação da documentação de PDF da Anthropic).
+    /// A API converte cada página em imagem e também extrai o texto que houver.
+    /// </summary>
+    public Task<string> CompletarComPdfAsync(string sistema, byte[] pdf, string usuario, CancellationToken ct = default) =>
+        EnviarAsync(sistema, new JsonArray
+        {
+            new JsonObject
+            {
+                ["type"] = "document",
+                ["source"] = new JsonObject
+                {
+                    ["type"] = "base64",
+                    ["media_type"] = "application/pdf",
+                    ["data"] = Convert.ToBase64String(pdf),
+                },
+            },
+            new JsonObject { ["type"] = "text", ["text"] = usuario },
+        }, ct);
+
+    async Task<string> EnviarAsync(string sistema, JsonNode conteudoUsuario, CancellationToken ct)
     {
         var chave = Environment.GetEnvironmentVariable(opcoes.VariavelChave);
         if (string.IsNullOrWhiteSpace(chave)) chave = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY");
@@ -112,7 +144,7 @@ public sealed class ClienteLlmAnthropic(HttpClient http, OpcoesLlm opcoes) : ICl
             ["model"] = opcoes.Modelo,
             ["max_tokens"] = opcoes.MaxTokens,
             ["system"] = sistema,
-            ["messages"] = new JsonArray { new JsonObject { ["role"] = "user", ["content"] = usuario } },
+            ["messages"] = new JsonArray { new JsonObject { ["role"] = "user", ["content"] = conteudoUsuario } },
         };
         if (!string.IsNullOrWhiteSpace(opcoes.Esforco))
             corpo["output_config"] = new JsonObject { ["effort"] = opcoes.Esforco };
