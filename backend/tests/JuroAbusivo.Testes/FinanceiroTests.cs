@@ -84,4 +84,31 @@ public class FinanceiroTests
     [InlineData(new[] { false, false, true, true, true }, true)]          // menos de 6 faturas
     public void Padrao_de_vulnerabilidade_da_res_602(bool[] faturas, bool esperado) =>
         Assert.Equal(esperado, Cartao.PadraoVulnerabilidade(faturas));
+
+    [Fact]
+    public void Soma_de_dinheiro_e_exata_onde_double_erra()
+    {
+        Assert.NotEqual(0.3, 0.1 + 0.2);              // o problema do double
+        Assert.Equal(0.3, Dinheiro.Somar(0.1, 0.2));
+
+        // 1.000 parcelas de R$ 0,10: em double a soma escorrega; em decimal dá R$ 100,00 exatos.
+        var parcelas = Enumerable.Repeat(0.1, 1000).ToList();
+        Assert.NotEqual(100.0, parcelas.Sum());
+        Assert.Equal(100.0, Dinheiro.Somar(parcelas));
+    }
+
+    [Theory]
+    [InlineData(2.675, 2.68)]  // em double, 2,675 é 2,67499999… e Taxas.R2 dá 2,67; o gerador Python dá 2,68
+    [InlineData(1.005, 1.01)]
+    [InlineData(-1.005, -1.01)]
+    public void Centavos_arredondam_como_o_gerador_python(double valor, double esperado) =>
+        Assert.Equal(esperado, Dinheiro.Somar(valor));
+
+    [Fact]
+    public void Diferenca_e_multiplicacao_em_centavos()
+    {
+        Assert.Equal(0.01, Dinheiro.Subtrair(1.11, 1.10));
+        Assert.NotEqual(435.0, 4.35 * 100);                  // em double: 434.99999999999994
+        Assert.Equal(435.0, Dinheiro.Multiplicar(4.35, 100));
+    }
 }
