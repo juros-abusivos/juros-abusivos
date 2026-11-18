@@ -56,6 +56,10 @@ builder.Services.AddSingleton<IExtratorContrato>(sp => modoExtracao == "llm"
     ? new ExtratorContratoLlm(new ExtratorTextoPdfPig(),
         ClienteLlm.Criar(sp.GetRequiredService<IHttpClientFactory>().CreateClient("llm"), opLlm))
     : new ExtratorGabarito(Path.Combine(pastaSinteticos, "gabarito")));
+builder.Services.AddSingleton<IExtratorFaturas>(sp => modoExtracao == "llm"
+    ? new ExtratorFaturasLlm(new ExtratorTextoPdfPig(),
+        ClienteLlm.Criar(sp.GetRequiredService<IHttpClientFactory>().CreateClient("llm"), opLlm))
+    : new ExtratorFaturasGabarito(Path.Combine(pastaSinteticos, "faturas", "gabarito")));
 
 var app = builder.Build();
 app.UseCors();
@@ -127,6 +131,33 @@ api.MapGet("/cartao/exemplos", () =>
     var pasta = Path.Combine(pastaSinteticos, "faturas", "gabarito");
     return Directory.Exists(pasta) ? Results.Ok(GabaritoCartao.CarregarPasta(pasta).Select(c => c.Conjunto)) : Results.Ok(Array.Empty<ConjuntoFaturas>());
 });
+
+// Upload de faturas (campo "arquivos", um PDF por fatura) → faturas extraídas para o usuário conferir.
+api.MapPost("/cartao/extrair", async (HttpRequest req, IExtratorFaturas extrator, CancellationToken ct) =>
+{
+    const int MaxArquivos = 24;
+    const long MaxBytes = 15 * 1024 * 1024;
+    if (!req.HasFormContentType) return Results.BadRequest(new { erro = "Envie as faturas em PDF como multipart/form-data, no campo \"arquivos\"." });
+    var arquivos = (await req.ReadFormAsync(ct)).Files;
+    if (arquivos.Count == 0) return Results.BadRequest(new { erro = "Envie pelo menos uma fatura em PDF, no campo \"arquivos\"." });
+    if (arquivos.Count > MaxArquivos) return Results.BadRequest(new { erro = $"Envie no máximo {MaxArquivos} faturas por vez." });
+    if (arquivos.FirstOrDefault(a => a.Length is 0 or > MaxBytes) is { } ruim)
+        return Results.BadRequest(new { erro = $"{ruim.FileName}: cada fatura precisa ser um PDF de até 15 MB." });
+
+    // LGPD: os arquivos não são gravados em disco; só vivem nesta requisição.
+    var lidos = new List<ArquivoFatura>();
+    foreach (var a in arquivos)
+    {
+        using var ms = new MemoryStream();
+        await a.CopyToAsync(ms, ct);
+        lidos.Add(new ArquivoFatura(a.FileName, ms.ToArray()));
+    }
+
+    var r = await extrator.ExtrairAsync(lidos, ct);
+    return r.Faturas.Count == 0
+        ? Results.UnprocessableEntity(new { titulo = "Nenhuma fatura lida", erros = r.Avisos })
+        : Results.Ok(r);
+}).DisableAntiforgery();
 
 api.MapPost("/cartao/analisar", (PedidoAnaliseCartao p, AnalisadorCartao analisador) =>
     ErrosFaturas(p) is { Count: > 0 } erros
