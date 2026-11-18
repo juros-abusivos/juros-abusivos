@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\JuroAbusivo.Core\JuroAbusivo.Core.csproj" />
     <ProjectReference Include="..\..\src\JuroAbusivo.Mercado\JuroAbusivo.Mercado.csproj" />
+    <ProjectReference Include="..\..\src\JuroAbusivo.Extracao\JuroAbusivo.Extracao.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

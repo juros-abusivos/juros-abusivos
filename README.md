@@ -40,6 +40,12 @@ dotnet test                                     # 107 testes; 90 deles comparam 
 dotnet run --project tools/JuroAbusivo.Avaliacao -- --md ../docs/avaliacao.md
 ```
 
+Para medir a extração de verdade, aponte a avaliação para a pasta `contrato/` de uma rodada da `ExtracaoLote`. O relatório passa a ter a análise feita sobre o que o LLM extraiu e a acurácia campo a campo contra o gabarito: geral, campos que entram no cálculo, campos que decidem sinais e identificação.
+
+```bash
+dotnet run --project tools/JuroAbusivo.Avaliacao -- ../dados/sinteticos --contratos ../dados/extracao/<rodada>/contrato --md ../docs/avaliacao-extracao.md
+```
+
 A avaliação gera a tabela que vai para o palco. Hoje o resultado é **30/30 contratos corretos** e **100% de precisão e recall** nos 28 sinais esperados. Ela sai com exit code 1 se algo regredir.
 
 ### Extração com LLM de verdade
@@ -54,7 +60,52 @@ Por padrão, `Extracao:Modo = "gabarito"`: um upload com `CTR-xxx` no nome devol
 // "Llm": { "BaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/", "Modelo": "gemini-2.5-flash" }
 ```
 
-A chave vai na variável de ambiente `JURO_LLM_API_KEY`. **Nunca commite a chave.**
+Para usar o Claude no app, troque o provedor (pode ser por variável de ambiente, sem editar o arquivo):
+
+```powershell
+$env:JURO_LLM_API_KEY = "sk-ant-..."     # chave da Anthropic (platform.claude.com)
+$env:Extracao__Modo = "llm"
+$env:Llm__Provedor = "anthropic"
+$env:Llm__BaseUrl = "https://api.anthropic.com/"
+$env:Llm__Modelo = "claude-haiku-5-5"
+```
+
+A chave vai na variável de ambiente `JURO_LLM_API_KEY` (com o provedor Anthropic, `ANTHROPIC_API_KEY` também serve). **Nunca commite a chave.** Com um provedor na nuvem, o texto do contrato sai da máquina: tudo bem para os PDFs sintéticos; com contrato real, avise o usuário na tela (LGPD).
+
+#### Extração em lote (os 30 PDFs)
+
+`tools/JuroAbusivo.ExtracaoLote` roda o pipeline inteiro (PdfPig → montagem do texto → LLM → normalização) e grava tudo em `dados/extracao/<data-hora>/` (fora do git): `texto/` (o que o LLM recebeu), `resposta/` (a resposta bruta), `contrato/` (o JSON normalizado e os avisos) e `resumo.md`.
+
+```bash
+cd backend
+# 1) Só o texto, sem LLM: confira se o quadro-resumo sai em ordem
+dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --so-texto
+
+# 2) Ollama local
+ollama pull qwen2.5:7b
+OLLAMA_CONTEXT_LENGTH=16384 ollama serve        # o contexto padrão corta o prompt (~4k tokens)
+dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm openai --modelo qwen2.5:7b
+
+# 3) Claude (Anthropic), o recomendado: exporte JURO_LLM_API_KEY com a chave da Anthropic antes
+dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm anthropic --paralelo 4
+#    padrão claude-haiku-5-5; para mais precisão: --modelo claude-sonnet-5-5; para gastar menos: --esforco low
+
+# 4) Gemini: exporte JURO_LLM_API_KEY antes
+dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm openai \
+  --base-url https://generativelanguage.googleapis.com/v1beta/openai/ --modelo gemini-2.5-flash --paralelo 2
+
+# Outras opções: --apenas CTR-002,CTR-010   --sem-json-mode   --timeout 300
+#                --textos <pasta com CTR-xxx.txt> (pula o PDF)   --llm gabarito (testa o encanamento)
+```
+
+**PDFs escaneados (sem camada de texto):** com `--llm anthropic`, o PDF vai inteiro para o Claude, que lê cada página como imagem. O app faz o mesmo com `Llm:Provedor = anthropic`. Os provedores só de texto (Ollama, Gemini pela API da OpenAI) devolvem "sem texto".
+
+```bash
+dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm anthropic --escaneados
+dotnet run --project tools/JuroAbusivo.Avaliacao -- ../dados/sinteticos --contratos ../dados/extracao/<rodada>/contrato --so-extraidos
+```
+
+O texto entregue ao LLM não é o texto cru do PdfPig. `MontadorTexto` agrupa as palavras em linhas pela coordenada, separa rótulo e valor com ` | `, junta rótulos quebrados em duas linhas, remove cabeçalho e rodapé repetidos e resume a planilha de parcelas (primeiras 3 linhas, marcador, última). Isso reduz o texto de ~8,5k para ~5,7k caracteres (~1,6k tokens) e mantém 100% dos valores do gabarito. Depois, `NormalizadorResposta` conserta o que modelos pequenos erram: cercas de código, números pt-BR em string, datas dd/mm/aaaa, modalidade por extenso, nomes de tarifa. Se ainda faltar campo obrigatório, o extrator tenta de novo uma vez, mostrando o erro ao modelo.
 
 ## Estrutura
 

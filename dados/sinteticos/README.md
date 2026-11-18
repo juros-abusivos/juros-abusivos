@@ -5,7 +5,7 @@ São 30 Cédulas de Crédito Bancário **fictícias**, calibradas pelo mercado d
 | Caminho | Conteúdo |
 |---|---|
 | `pdf/` | 30 PDFs com camada de texto |
-| `pdf_escaneado/` | 5 versões em imagem (CTR-001, 002, 003, 017 e 024) para testar OCR |
+| `pdf_escaneado/` | 5 versões em imagem (CTR-001, 002, 003, 017 e 024): páginas 1 e 2 e, se houver, o laudo de vistoria, com rotação, desfoque e ruído. Geradas por `gerador/escanear.py` |
 | `gabarito/CTR-xxx.json` | `contrato_impresso` (o que a extração deve achar) + `gabarito` (cálculo real, mercado, sinais esperados) |
 | `gabarito.csv` | Uma linha por contrato |
 | `referencias_mercado.json` | Médias do BC por modalidade e mês, dispersão, tetos, IOF e tarifas, com fonte |

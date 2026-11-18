@@ -1,47 +1,52 @@
-using System.Text;
-
 namespace JuroAbusivo.Extracao;
 
 public interface IExtratorTextoPdf
 {
-    /// <summary>Texto da camada de texto do PDF, página a página. Vazio = PDF escaneado (precisa de OCR).</summary>
+    /// <summary>Texto pronto para o LLM. Vazio (ou quase) = PDF escaneado, sem camada de texto: precisa de OCR.</summary>
     string Extrair(Stream pdf);
+
+    /// <summary>Palavras com posição, página a página (para depuração e para a ferramenta de lote).</summary>
+    IReadOnlyList<PaginaPdf> LerPaginas(Stream pdf);
 }
 
-#if !SEM_PDFPIG
-public sealed class ExtratorTextoPdfPig : IExtratorTextoPdf
+/// <summary>
+/// Adaptador fino: o PdfPig só entrega as palavras com a caixa de cada uma.
+/// Toda a montagem do texto (linhas, colunas, cabeçalho, planilhas) está em <see cref="MontadorTexto"/>,
+/// que não depende do PdfPig e tem testes próprios.
+/// </summary>
+public sealed class ExtratorTextoPdfPig(OpcoesTexto? opcoes = null) : IExtratorTextoPdf
 {
-    public string Extrair(Stream pdf)
+    public string Extrair(Stream pdf) => MontadorTexto.Montar(LerPaginas(pdf), opcoes);
+
+#if !SEM_PDFPIG
+    // Leituras simultâneas com o PdfPig falharam nos primeiros PDFs de um lote paralelo
+    // ("No XObject with name /X4 found on page 1"), e os mesmos arquivos leram bem sozinhos:
+    // corrida na inicialização da biblioteca. Ler um PDF leva menos de 1 s, então serializar não pesa.
+    static readonly object Trava = new();
+
+    public IReadOnlyList<PaginaPdf> LerPaginas(Stream pdf)
     {
         using var ms = new MemoryStream();
         pdf.CopyTo(ms);
-        using var doc = UglyToad.PdfPig.PdfDocument.Open(ms.ToArray());
-        var sb = new StringBuilder();
-        foreach (var pagina in doc.GetPages())
-        {
-            sb.AppendLine($"--- página {pagina.Number} ---");
-            // Remonta linhas a partir das palavras (pagina.Text cola tudo sem espaços nas tabelas da CCB).
-            var palavras = pagina.GetWords().OrderByDescending(w => w.BoundingBox.Bottom).ThenBy(w => w.BoundingBox.Left).ToList();
-            double? yAtual = null;
-            var linha = new List<string>();
-            foreach (var w in palavras)
-            {
-                if (yAtual is { } y && Math.Abs(y - w.BoundingBox.Bottom) > 3)
-                {
-                    sb.AppendLine(string.Join(' ', linha));
-                    linha.Clear();
-                }
-                yAtual = w.BoundingBox.Bottom;
-                linha.Add(w.Text);
-            }
-            if (linha.Count > 0) sb.AppendLine(string.Join(' ', linha));
-        }
-        return sb.ToString();
+        var bytes = ms.ToArray();
+        lock (Trava) return Ler(bytes);
     }
-}
+
+    static IReadOnlyList<PaginaPdf> Ler(byte[] bytes)
+    {
+        using var doc = UglyToad.PdfPig.PdfDocument.Open(bytes);
+        return doc.GetPages()
+            .Select(p => new PaginaPdf(
+                p.Number,
+                p.Width,
+                p.Height,
+                p.GetWords()
+                    .Select(w => new PalavraPdf(w.Text, w.BoundingBox.Left, w.BoundingBox.Right, w.BoundingBox.Bottom, w.BoundingBox.Top))
+                    .ToList()))
+            .ToList();
+    }
 #else
-public sealed class ExtratorTextoPdfPig : IExtratorTextoPdf
-{
-    public string Extrair(Stream pdf) => throw new NotSupportedException("Compilado com SemPdfPig=true: leitura de PDF desativada.");
-}
+    public IReadOnlyList<PaginaPdf> LerPaginas(Stream pdf) =>
+        throw new NotSupportedException("Compilado com SemPdfPig=true: leitura de PDF desativada.");
 #endif
+}

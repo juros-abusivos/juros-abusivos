@@ -1,4 +1,4 @@
-using System.Text.Json;
+using System.Diagnostics;
 using JuroAbusivo.Core;
 using JuroAbusivo.Core.Modelos;
 using JuroAbusivo.Core.Sinteticos;
@@ -11,47 +11,105 @@ public sealed record ResultadoExtracao(
     string Metodo,
     int CaracteresLidos);
 
+/// <summary>Resultado com o que é útil para depurar e medir: texto enviado, resposta crua, tentativas e tempo.</summary>
+public sealed record ExtracaoDetalhada(
+    ResultadoExtracao Resultado,
+    string Texto,
+    string? RespostaBruta,
+    int Tentativas,
+    TimeSpan Duracao);
+
 public interface IExtratorContrato
 {
     Task<ResultadoExtracao> ExtrairAsync(Stream arquivo, string nomeArquivo, CancellationToken ct = default);
 }
 
 /// <summary>
-/// Caminho real: texto do PDF → LLM com instrução e exemplo de JSON → desserializa → valida.
+/// Caminho real: texto do PDF (montado por <see cref="MontadorTexto"/>) → LLM → <see cref="NormalizadorResposta"/> → conferências.
 /// O resultado SEMPRE passa por confirmação do usuário na tela antes da análise.
 /// </summary>
 public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) : IExtratorContrato
 {
     private const int MaxCaracteres = 60_000;
 
-    public async Task<ResultadoExtracao> ExtrairAsync(Stream arquivo, string nomeArquivo, CancellationToken ct = default)
+    /// <summary>Uma nova tentativa quando a primeira resposta não vira contrato (modelos pequenos às vezes erram o formato).</summary>
+    public int Tentativas { get; init; } = 2;
+
+    public async Task<ResultadoExtracao> ExtrairAsync(Stream arquivo, string nomeArquivo, CancellationToken ct = default) =>
+        (await ExtrairDetalhadoAsync(arquivo, ct)).Resultado;
+
+    public const string MetodoTexto = "llm";
+    public const string MetodoImagem = "llm_imagem";
+
+    /// <summary>Menos que isso de letras e dígitos = o PDF não tem camada de texto (escaneado).</summary>
+    public const int MinimoCaracteresTexto = 200;
+
+    public static bool SemTexto(string texto) => texto.Count(char.IsLetterOrDigit) < MinimoCaracteresTexto;
+
+    public async Task<ExtracaoDetalhada> ExtrairDetalhadoAsync(Stream arquivo, CancellationToken ct = default)
     {
+        using var ms = new MemoryStream();
+        await arquivo.CopyToAsync(ms, ct);
+        var bytes = ms.ToArray();
+        return await ExtrairDeBytesAsync(bytes, pdf.Extrair(new MemoryStream(bytes)), ct);
+    }
+
+    /// <summary>Com camada de texto: manda o texto montado. Escaneado: manda o PDF como imagem, se o cliente aceitar.</summary>
+    public Task<ExtracaoDetalhada> ExtrairDeBytesAsync(byte[] bytesPdf, string texto, CancellationToken ct = default) =>
+        SemTexto(texto) && llm is IClienteLlmDocumento
+            ? ExtrairDoDocumentoAsync(bytesPdf, ct)
+            : ExtrairDoTextoAsync(texto, ct);
+
+    public async Task<ExtracaoDetalhada> ExtrairDoTextoAsync(string texto, CancellationToken ct = default)
+    {
+        var relogio = Stopwatch.StartNew();
         var avisos = new List<string>();
-        var texto = pdf.Extrair(arquivo);
-        if (texto.Count(char.IsLetterOrDigit) < 200)
-            return new ResultadoExtracao(null, ["O PDF não tem camada de texto (parece escaneado). OCR ainda não implementado — ver BACKLOG, item P1-4."], "llm", texto.Length);
+
+        if (SemTexto(texto))
+            return new(new(null, ["O PDF não tem camada de texto (parece escaneado). Para ler PDFs escaneados, use o provedor Anthropic (Llm:Provedor = anthropic), que lê as páginas como imagem."], MetodoTexto, texto.Length),
+                texto, null, 0, relogio.Elapsed);
 
         if (texto.Length > MaxCaracteres)
         {
-            avisos.Add($"Texto truncado em {MaxCaracteres} caracteres; a planilha de evolução no fim foi ignorada.");
+            avisos.Add($"Texto truncado em {MaxCaracteres} caracteres.");
             texto = texto[..MaxCaracteres];
         }
 
-        var resposta = await llm.CompletarAsync(Prompt.Sistema, Prompt.Usuario(texto), ct);
-        var json = LimparCercas(resposta);
+        return await Perguntar(erro => llm.CompletarAsync(Prompt.Sistema, erro is null ? Prompt.Usuario(texto) : Prompt.Corrigir(texto, erro), ct),
+            avisos, MetodoTexto, texto, relogio);
+    }
 
-        ContratoExtraido? contrato;
-        try
+    /// <summary>PDF escaneado: o modelo lê as páginas como imagem. Mesma normalização, re-tentativa e conferências.</summary>
+    public async Task<ExtracaoDetalhada> ExtrairDoDocumentoAsync(byte[] bytesPdf, CancellationToken ct = default)
+    {
+        var relogio = Stopwatch.StartNew();
+        if (llm is not IClienteLlmDocumento doc)
+            return new(new(null, ["O provedor de LLM configurado não lê PDF como imagem. Use Llm:Provedor = anthropic."], MetodoImagem, 0), "", null, 0, relogio.Elapsed);
+
+        var avisos = new List<string> { "PDF sem camada de texto: lido como imagem. Confira os valores com atenção redobrada." };
+        return await Perguntar(erro => doc.CompletarComPdfAsync(Prompt.Sistema, bytesPdf, erro is null ? Prompt.UsuarioDocumento() : Prompt.CorrigirDocumento(erro), ct),
+            avisos, MetodoImagem, "", relogio);
+    }
+
+    async Task<ExtracaoDetalhada> Perguntar(Func<string?, Task<string>> perguntar, List<string> avisos, string metodo, string texto, Stopwatch relogio)
+    {
+        string? resposta = null;
+        RespostaNormalizada? r = null;
+        var tentativa = 0;
+        while (tentativa < Math.Max(1, Tentativas))
         {
-            contrato = JsonSerializer.Deserialize<ContratoExtraido>(json, Json.Opcoes);
-        }
-        catch (JsonException e)
-        {
-            return new ResultadoExtracao(null, [$"O LLM devolveu um JSON inválido: {e.Message}"], "llm", texto.Length);
+            tentativa++;
+            resposta = await perguntar(tentativa == 1 ? null : r?.Erro);
+            r = NormalizadorResposta.Normalizar(resposta);
+            if (r.Contrato is not null) break;
         }
 
-        if (contrato is not null) avisos.AddRange(Conferir(contrato));
-        return new ResultadoExtracao(contrato, avisos, "llm", texto.Length);
+        avisos.AddRange(r!.Avisos);
+        if (r.Contrato is null)
+            return new(new(null, [.. avisos, r.Erro ?? "Não foi possível ler o contrato."], metodo, texto.Length), texto, resposta, tentativa, relogio.Elapsed);
+
+        avisos.AddRange(Conferir(r.Contrato));
+        return new(new(r.Contrato, avisos, metodo, texto.Length), texto, resposta, tentativa, relogio.Elapsed);
     }
 
     /// <summary>Checagens baratas que pegam alucinação antes do usuário confirmar.</summary>
@@ -64,17 +122,8 @@ public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) 
             yield return "A soma das parcelas não cobre o valor financiado. Confira parcela e prazo.";
         if (c.TaxaJurosAmDeclarada is > 30)
             yield return "Taxa mensal acima de 30%: confira se não foi lida a taxa anual no lugar da mensal.";
-    }
-
-    private static string LimparCercas(string s)
-    {
-        s = s.Trim();
-        if (s.StartsWith("```"))
-        {
-            s = s[(s.IndexOf('\n') + 1)..];
-            if (s.EndsWith("```")) s = s[..^3];
-        }
-        return s.Trim();
+        if (c.PrimeiroVencimento <= c.DataEmissao)
+            yield return "O primeiro vencimento está antes da emissão. Confira as datas.";
     }
 }
 

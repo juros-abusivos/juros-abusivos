@@ -52,7 +52,7 @@ builder.Services.AddSingleton(sp => new AnalisadorContrato(sp.GetRequiredService
 builder.Services.AddHttpClient("llm", c => c.Timeout = TimeSpan.FromSeconds(opLlm.TimeoutSegundos));
 builder.Services.AddSingleton<IExtratorContrato>(sp => modoExtracao == "llm"
     ? new ExtratorContratoLlm(new ExtratorTextoPdfPig(),
-        new ClienteLlmOpenAiCompativel(sp.GetRequiredService<IHttpClientFactory>().CreateClient("llm"), opLlm))
+        ClienteLlm.Criar(sp.GetRequiredService<IHttpClientFactory>().CreateClient("llm"), opLlm))
     : new ExtratorGabarito(Path.Combine(pastaSinteticos, "gabarito")));
 
 var app = builder.Build();
