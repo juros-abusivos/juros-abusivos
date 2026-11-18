@@ -140,7 +140,7 @@ public static class NormalizadorResposta
         return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : null;
     }
 
-    private static JsonNode? NumeroOuNull(JsonNode? no, string campo, List<string> avisos)
+    internal static JsonNode? NumeroOuNull(JsonNode? no, string campo, List<string> avisos)
     {
         if (no is null) return null;
         if (no is JsonValue v && v.TryGetValue<double>(out var d)) return JsonValue.Create(d);
@@ -171,7 +171,7 @@ public static class NormalizadorResposta
                 ? r.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
     }
 
-    private static JsonNode? DataOuNull(JsonNode? no, string campo, List<string> avisos, bool primeiroDoMes = false)
+    internal static JsonNode? DataOuNull(JsonNode? no, string campo, List<string> avisos, bool primeiroDoMes = false)
     {
         if (no is not JsonValue v || !v.TryGetValue<string>(out var s) || string.IsNullOrWhiteSpace(s)) return null;
         if (Data(s, primeiroDoMes) is { } iso) return JsonValue.Create(iso);
@@ -179,7 +179,7 @@ public static class NormalizadorResposta
         return null;
     }
 
-    private static bool? Booleano(JsonNode? no)
+    internal static bool? Booleano(JsonNode? no)
     {
         if (no is not JsonValue v) return null;
         if (v.TryGetValue<bool>(out var b)) return b;
