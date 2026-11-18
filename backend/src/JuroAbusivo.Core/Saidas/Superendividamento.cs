@@ -87,12 +87,12 @@ public static class Superendividamento
         var fora = p.Dividas.Where(ForaDoPlano).ToList();
         var dentro = p.Dividas.Where(d => !ForaDoPlano(d)).ToList();
 
-        var parcelasAtuais = Taxas.R2(p.Dividas.Sum(d => d.ParcelaAtual));
-        var parcelasFora = fora.Sum(d => d.ParcelaAtual);
+        var parcelasAtuais = Dinheiro.Somar(p.Dividas.Select(d => d.ParcelaAtual));
+        var parcelasFora = Dinheiro.Somar(fora.Select(d => d.ParcelaAtual));
         var preservado = Math.Max(p.DespesasEssenciais, r.MinimoExistencial);
         // As dívidas fora do plano continuam sendo pagas: a parcela delas sai antes da divisão.
-        var disponivel = Taxas.R2(Math.Max(0, p.RendaMensal - preservado - parcelasFora));
-        var saldoPlano = dentro.Sum(d => d.Saldo);
+        var disponivel = Math.Max(0, Dinheiro.Somar(p.RendaMensal, -preservado, -parcelasFora));
+        var saldoPlano = Dinheiro.Somar(dentro.Select(d => d.Saldo));
 
         // Prazo: o menor número de meses que cabe no disponível, até o máximo.
         int prazo;
@@ -124,7 +124,7 @@ public static class Superendividamento
             "Os valores propostos não incluem novos juros remuneratórios: a correção de cada dívida é negociada na audiência.",
         };
         if (viavel && prazo > 0)
-            observacoes.Add($"As parcelas somam {Brl(propostas.Where(x => !x.ForaDoPlano).Sum(x => x.ParcelaProposta))} por mês e quitam o saldo de {Brl(saldoPlano)} em {prazo} meses (a última parcela de cada credor ajusta os centavos). Pela lei, a primeira parcela pode vencer em até 180 dias da homologação do plano.");
+            observacoes.Add($"As parcelas somam {Brl(Dinheiro.Somar(propostas.Where(x => !x.ForaDoPlano).Select(x => x.ParcelaProposta)))} por mês e quitam o saldo de {Brl(saldoPlano)} em {prazo} meses (a última parcela de cada credor ajusta os centavos). Pela lei, a primeira parcela pode vencer em até 180 dias da homologação do plano.");
         if (!viavel && disponivel > 0)
             observacoes.Add($"Mesmo em {prazoMax} meses, a renda disponível cobre {Math.Round(disponivel * prazo / saldoPlano * 100)}% do saldo total. Proponho que o restante seja tratado na audiência, com redução de juros e encargos já cobrados.");
         if (disponivel <= 0 && saldoPlano > 0)

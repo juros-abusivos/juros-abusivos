@@ -41,9 +41,9 @@ public sealed class AnalisadorCartao(ParametrosCartao? parametros = null)
         // Teto de 100%: encargos desde que a dívida entrou no rotativo, contra o valor que entrou.
         var k = fs.FindIndex(f => f.SaldoRotativo > 0);
         var valorOriginal = k >= 0 ? fs[k].SaldoRotativo : 0;
-        var encargos = k >= 0 ? Taxas.R2(fs.Skip(k + 1).Sum(f => f.JurosRotativo + f.Iof + f.MultaMora + f.JurosMora)) : 0;
+        var encargos = k >= 0 ? Dinheiro.Somar(fs.Skip(k + 1).SelectMany(f => new[] { f.JurosRotativo, f.Iof, f.MultaMora, f.JurosMora })) : 0;
         var teto = Cartao.VerificarTeto(valorOriginal, encargos);
-        var excedente = Taxas.R2(teto.Excedente);
+        var excedente = Math.Max(0, Dinheiro.Subtrair(encargos, valorOriginal));
 
         // Res. BCB 602: conta a fatura que foi para o rotativo ou em que um parcelamento começou (parcela 1),
         // não cada mês de um parcelamento já em curso.
@@ -56,7 +56,7 @@ public sealed class AnalisadorCartao(ParametrosCartao? parametros = null)
         var pf = ultima.ParcelamentoFatura;
         var faltam = pf is null ? 0 : pf.De - pf.Numero;
         var saldoParcelado = pf is null ? 0 : Taxas.R2(Price.ValorPresente(pf.Parcela, _p.TaxaParcelamentoAm, faltam));
-        var saldo = Taxas.R2(ultima.SaldoRotativo + saldoParcelado);
+        var saldo = Dinheiro.Somar(ultima.SaldoRotativo, saldoParcelado);
 
         var sinais = new List<Sinal>();
         if (excedente > 0)
@@ -93,16 +93,17 @@ public sealed class AnalisadorCartao(ParametrosCartao? parametros = null)
             var p = ultima.ParcelamentoFatura!;
             n = p.De - p.Numero;
             referencia = new(CodigoSaidaCartao.ContinuarParcelamento, "Continuar no parcelamento", _p.TaxaParcelamentoAm, n,
-                p.Parcela, Taxas.R2(p.Parcela * n), 0, $"Faltam {n} parcelas de {Brl(p.Parcela)}.", false);
+                p.Parcela, Dinheiro.Multiplicar(p.Parcela, n), 0, $"Faltam {n} parcelas de {Brl(p.Parcela)}.", false);
         }
         else
         {
             n = _p.PrazoSaidasMeses;
             // O teto limita o que ainda pode ser cobrado sobre esta dívida.
-            var folgaTeto = Math.Max(0, valorOriginal - encargos);
+            var folgaTeto = Math.Max(0, Dinheiro.Subtrair(valorOriginal, encargos));
             var juros = Taxas.R2(Math.Min(Cartao.SaldoRotativo(saldo, _p.TaxaRotativoAm, n) - saldo, folgaTeto));
+            var custo = Dinheiro.Somar(saldo, juros);
             referencia = new(CodigoSaidaCartao.FicarNoRotativo, "Continuar no rotativo", _p.TaxaRotativoAm, n,
-                Taxas.R2((saldo + juros) / n), Taxas.R2(saldo + juros), 0,
+                Taxas.R2(custo / n), custo, 0,
                 excedente > 0
                     ? $"O teto já foi atingido: novos encargos sobre esta dívida são indevidos. Conteste os {Brl(excedente)} cobrados a mais."
                     : $"O teto de 100% limita os encargos que ainda podem ser cobrados a {Brl(folgaTeto)}.",
@@ -113,8 +114,8 @@ public sealed class AnalisadorCartao(ParametrosCartao? parametros = null)
         SaidaCartao Opcao(CodigoSaidaCartao codigo, string nome, double taxa, string observacao)
         {
             var parcela = Taxas.R2(Price.Parcela(saldo, taxa, n));
-            var custo = Taxas.R2(parcela * n);
-            return new(codigo, nome, taxa, n, parcela, custo, Taxas.R2(baseCusto - custo), observacao, false);
+            var custo = Dinheiro.Multiplicar(parcela, n);
+            return new(codigo, nome, taxa, n, parcela, custo, Dinheiro.Subtrair(baseCusto, custo), observacao, false);
         }
 
         var saidas = new List<SaidaCartao>();

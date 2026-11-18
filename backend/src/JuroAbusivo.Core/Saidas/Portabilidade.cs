@@ -50,8 +50,9 @@ public static class Portabilidade
             .Select(r =>
             {
                 var nova = Taxas.R2(Price.ParcelaPorDias(saldo, r.TaxaAm, dias));
+                var economiaMensal = Dinheiro.Subtrair(c.ValorParcela, nova);
                 return new OfertaPortabilidade(r.Instituicao, r.TaxaAm, nova,
-                    Taxas.R2((c.ValorParcela - nova) * restantes), Taxas.R2(c.ValorParcela - nova));
+                    Dinheiro.Multiplicar(economiaMensal, restantes), economiaMensal);
             })
             .ToList();
 

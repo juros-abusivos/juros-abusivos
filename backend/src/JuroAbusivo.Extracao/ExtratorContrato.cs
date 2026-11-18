@@ -2,6 +2,7 @@ using System.Diagnostics;
 using JuroAbusivo.Core;
 using JuroAbusivo.Core.Modelos;
 using JuroAbusivo.Core.Sinteticos;
+using JuroAbusivo.Financeiro;
 
 namespace JuroAbusivo.Extracao;
 
@@ -115,7 +116,7 @@ public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) 
     /// <summary>Checagens baratas que pegam alucinação antes do usuário confirmar.</summary>
     public static IEnumerable<string> Conferir(ContratoExtraido c)
     {
-        var soma = c.ValorLiberado + c.Tarifas.Values.Sum() + (c.Seguro is { Optou: true } s ? s.Premio : 0) + c.Iof;
+        var soma = Dinheiro.Somar([c.ValorLiberado, .. c.Tarifas.Values, c.Seguro is { Optou: true } s ? s.Premio : 0, c.Iof]);
         if (Math.Abs(soma - c.ValorTotalFinanciado) > 1)
             yield return $"Liberado + tarifas + seguro + IOF = {Formato.Brl(soma)}, mas o total financiado lido foi {Formato.Brl(c.ValorTotalFinanciado)}. Confira os valores.";
         if (c.ValorParcela * c.NumeroParcelas <= c.ValorTotalFinanciado)

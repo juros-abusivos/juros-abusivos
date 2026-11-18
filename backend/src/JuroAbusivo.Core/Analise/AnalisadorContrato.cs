@@ -41,7 +41,7 @@ public sealed class AnalisadorContrato(IFonteTaxasMercado mercado, ParametrosReg
             CetRealAa: cet.Aa,
             IofCorreto: Taxas.R2(iofCorreto),
             IofCobrado: c.Iof,
-            TotalPagoPrevisto: Taxas.R2(parcelas.Sum()),
+            TotalPagoPrevisto: Dinheiro.Somar(parcelas),
             ParcelasVencidasAteRef: vencidas,
             ComprometimentoRendaPct: comprometimento);
 
@@ -61,7 +61,7 @@ public sealed class AnalisadorContrato(IFonteTaxasMercado mercado, ParametrosReg
         if (media is null) return null;
 
         var parcelaMedia = Taxas.R2(Price.ParcelaPorDias(c.ValorTotalFinanciado, media.TaxaAm, dias));
-        var diferenca = c.ValorParcela - parcelaMedia;
+        var diferenca = Math.Max(0, Dinheiro.Subtrair(c.ValorParcela, parcelaMedia));
 
         PosicaoNoMercado? posicao = null;
         var ranking = await mercado.TaxasPorInstituicaoAsync(c.Modalidade, ano, mes, ct);
@@ -78,8 +78,8 @@ public sealed class AnalisadorContrato(IFonteTaxasMercado mercado, ParametrosReg
             MediaAa: Taxas.MensalParaAnual(media.TaxaAm),
             MultiploDaMedia: calc.TaxaEfetivaAm / media.TaxaAm,
             ParcelaSeFosseMedia: parcelaMedia,
-            PagoAcimaDaMediaTotalPrevisto: Taxas.R2(Math.Max(0, diferenca * c.NumeroParcelas)),
-            PagoAcimaDaMediaAteRef: Taxas.R2(Math.Max(0, diferenca * vencidas)),
+            PagoAcimaDaMediaTotalPrevisto: Dinheiro.Multiplicar(diferenca, c.NumeroParcelas),
+            PagoAcimaDaMediaAteRef: Dinheiro.Multiplicar(diferenca, vencidas),
             Fonte: media.Fonte,
             Posicao: posicao);
     }
