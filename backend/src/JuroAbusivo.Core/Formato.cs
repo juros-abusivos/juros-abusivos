@@ -20,4 +20,11 @@ public static class Formato
     public static string Mes(int ano, int mes) => $"{mes:00}/{ano}";
 
     public static string Data(DateOnly d) => d.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
+
+    private static readonly string[] Meses =
+        ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+    /// <summary>"2026-03" → "março de 2026".</summary>
+    public static string MesExtenso(string aaaaMm) =>
+        $"{Meses[int.Parse(aaaaMm[5..7], CultureInfo.InvariantCulture) - 1]} de {aaaaMm[..4]}";
 }

@@ -22,6 +22,12 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 | POST | `/api/saidas/desenrola` | Saídas |
 | GET | `/api/mercado/media?modalidade=&ano=&mes=` | Início, Mapa do Juro |
 | GET | `/api/mercado/ranking?modalidade=&ano=&mes=` | Meu contrato (faixa entre bancos), Mapa do Juro |
+| GET | `/api/cartao/exemplos` | Cartão (exemplos) |
+| POST | `/api/cartao/extrair` | Cartão (upload) |
+| POST | `/api/cartao/analisar` | Cartão (resultado) |
+| POST | `/api/superendividamento/plano` | Plano de superendividamento |
+
+> Cartão: o grupo inteiro existe desde 18/11 e já pode usar `VITE_APIS_REAIS=cartao`. `exemplos` e `analisar` batem com o mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
 
 > Correção feita em 14/11: `media` e `ranking` não aceitavam a modalidade em snake_case na query (o binder de query string ignora o conversor JSON e respondia 500). Agora o parse é manual e uma modalidade desconhecida responde 400.
 
@@ -29,17 +35,23 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 
 ### Grupo `cartao` — espaço E3
 
-**GET `/api/cartao/exemplos`** → `ConjuntoFaturas[]`
-Conjuntos de faturas sintéticas para a demo. O mock gera 3 casos: o teto ultrapassado, o rotativo em 4 de 6 faturas e um parcelamento único. **Pessoa 2:** gerar no gerador Python, com gabarito.
+**GET `/api/cartao/exemplos`** → `ConjuntoFaturas[]` · **implementado**
+Conjuntos de faturas sintéticas para a demo: o teto ultrapassado, o rotativo em 4 de 6 faturas e um parcelamento único. Lidos de `dados/sinteticos/faturas/gabarito` (gerador `gerador/faturas.py`).
 
-**POST `/api/cartao/extrair`** (multipart, campo `arquivos`, vários PDFs) → `ResultadoExtracaoFaturas`
+**POST `/api/cartao/extrair`** (multipart, campo `arquivos`, um PDF por fatura) → `ResultadoExtracaoFaturas` · **implementado** (`Extracao/ExtratorFaturas.cs`)
 ```json
-{ "emissor": "Banco X", "faturas": [FaturaExtraida], "avisos": ["..."] }
+{ "emissor": "Banco X", "faturas": [FaturaExtraida], "avisos": ["..."], "metodo": "llm" }
 ```
+- Mesmo pipeline dos contratos: PdfPig → `MontadorTexto` → LLM (`PromptFatura`) → `NormalizadorFatura`. PDF escaneado vai como imagem com o provedor Anthropic.
+- O LLM só copia o que está impresso. O código aplica as convenções: mês = mês do vencimento; fatura parcelada tem `valor_pago = total`; quando a fatura não diz quanto foi pago, o valor vem da fatura do mês seguinte ("pagamento recebido").
+- `avisos` traz o que o usuário deve conferir: mês faltando ou repetido, juros que não batem com o rotativo anterior, taxa anual lida no lugar da mensal, emissores diferentes, PDF que não abriu.
+- Até 24 PDFs de até 15 MB. Sem arquivos ou com arquivo vazio: 400. Nenhuma fatura lida: 422 com `{ titulo, erros[] }`.
 
-**POST `/api/cartao/analisar`** `{ emissor, faturas: FaturaExtraida[] }` → `AnaliseCartao`
+**POST `/api/cartao/analisar`** `{ emissor, faturas: FaturaExtraida[] }` → `AnaliseCartao` · **implementado** (`Core/Analise/AnalisadorCartao.cs`)
 
-Regras que o mock aplica (reimplementar em C# com `JuroAbusivo.Financeiro.Cartao`):
+Sem faturas, com `mes` fora do formato `AAAA-MM` ou com dois meses iguais, responde 400 com `{ titulo, erros[] }`. As taxas ficam em `appsettings.json` (`Cartao`).
+
+Regras (as mesmas do mock):
 
 | Campo | Regra |
 |---|---|
@@ -73,15 +85,23 @@ Regras de redação: o documento é do próprio consumidor, não é petição. N
 
 ### Grupo `superendividamento` — espaço E4
 
-**POST `/api/superendividamento/plano`** `{ renda_mensal, despesas_essenciais, dividas: DividaPlano[], prazo_max_meses? }` → `PlanoSuperendividamento`
+**POST `/api/superendividamento/plano`** `{ renda_mensal, despesas_essenciais, dividas: DividaPlano[], prazo_max_meses? }` → `PlanoSuperendividamento` · **implementado** (`Core/Saidas/Superendividamento.cs`)
 
-| Campo | Regra do mock |
+| Campo | Regra |
 |---|---|
-| `minimo_existencial` | R$ 600 (Decreto 11.567/2023, valor contestado; deixar configurável) |
-| `disponivel_mensal` | `renda − max(despesas_essenciais, minimo_existencial)` |
-| `prazo_meses` | `ceil(saldo_total / disponivel)`, até 60 |
-| `viavel` | `false` se nem em 60 meses cobre o saldo (a observação diz o percentual coberto) |
-| `propostas[].parcela_proposta` | `disponivel × saldo_da_dívida / saldo_total`, sem novos juros |
+| `minimo_existencial` | R$ 600 (Decreto 11.567/2023, valor contestado), configurável em `appsettings.json` (`Superendividamento:MinimoExistencial`) |
+| `disponivel_mensal` | `renda − max(despesas_essenciais, minimo_existencial) − parcelas das dívidas fora do plano` |
+| `prazo_meses` | `ceil(saldo_no_plano / disponivel)`, até 60 (CDC art. 104-A) ou até `prazo_max_meses` |
+| `viavel` | `false` se nem no prazo máximo cobre o saldo (a observação diz o percentual coberto) |
+| `propostas[].parcela_proposta` | viável: `saldo_da_dívida / prazo`; inviável: `disponivel × saldo_da_dívida / saldo_no_plano`. Sem novos juros, truncado em centavos |
+| `propostas[].fora_do_plano` | **novo**: `true` para financiamento de veículo (garantia real fica fora da repactuação, CDC art. 104-A, §1º). Mantém a parcela atual |
+
+Diferenças em relação ao mock, de propósito:
+- **Viável, o devedor não paga a mais.** O mock dividia o disponível inteiro pelo prazo arredondado para cima: no exemplo da tela, R$ 1.450 × 18 = R$ 26.100 para um saldo de R$ 25.600. Agora cada credor recebe `saldo / prazo`, que quita o saldo e cabe no disponível.
+- **Veículo fica fora do plano**, como manda a lei; a parcela dele sai do disponível. O exemplo da tela não tem veículo, então não muda.
+- **Parcela truncada em centavos**: o arredondamento comum podia passar alguns centavos do saldo. A última parcela de cada credor ajusta os centavos.
+
+Dados inválidos (renda ou despesas negativas, nenhuma dívida, credor vazio, saldo zero, prazo fora de 1 a 60) respondem 400 com `{ titulo, erros[] }`.
 
 ### Grupo `golpe` — espaço E5
 
