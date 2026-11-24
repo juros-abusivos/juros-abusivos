@@ -26,6 +26,7 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 | POST | `/api/cartao/extrair` | Cartão (upload) |
 | POST | `/api/cartao/analisar` | Cartão (resultado) |
 | POST | `/api/superendividamento/plano` | Plano de superendividamento |
+| POST | `/api/golpe/analisar` | É golpe? |
 
 > Cartão: o grupo inteiro existe desde 18/11 e já pode usar `VITE_APIS_REAIS=cartao`. `exemplos` e `analisar` batem com o mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
 
@@ -105,8 +106,11 @@ Dados inválidos (renda ou despesas negativas, nenhuma dívida, credor vazio, sa
 
 ### Grupo `golpe` — espaço E5
 
-**POST `/api/golpe/analisar`** `{ mensagem }` → `AnaliseGolpe`
-O mock usa regras de expressão regular: pagamento antecipado, "pare de pagar", promessa de resultado, contato a partir de processo, urgência, canal informal e advogado sem número da OAB. `risco = alto` com 2 ou mais alertas de gravidade alta (ou 1 alta e 3 no total). Cada alerta devolve o `trecho` encontrado, e a tela grifa esse trecho na mensagem.
+**POST `/api/golpe/analisar`** `{ mensagem }` → `AnaliseGolpe` · **implementado**
+
+As regras detectam pagamento antecipado, "pare de pagar", promessa de resultado, contato a partir de processo, urgência, canal informal e advogado sem número da OAB. O risco é `alto` com pelo menos dois alertas de gravidade alta, ou um alto e pelo menos três alertas no total. Nos demais casos, é `medio` quando há alertas e `baixo` quando a lista está vazia. Cada alerta traz o primeiro trecho que disparou a regra para a tela grifar.
+
+Mensagem ausente ou em branco retorna 400 com `{ erro }`. Para usar a API no frontend local, rode `VITE_APIS_REAIS=golpe npm run dev`.
 
 ### Grupo `mapa` — espaço E6
 
