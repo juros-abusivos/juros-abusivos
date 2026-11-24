@@ -22,6 +22,7 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 | POST | `/api/saidas/desenrola` | Saídas |
 | GET | `/api/mercado/media?modalidade=&ano=&mes=` | Início, Mapa do Juro |
 | GET | `/api/mercado/ranking?modalidade=&ano=&mes=` | Meu contrato (faixa entre bancos), Mapa do Juro |
+| GET | `/api/mapa?modalidade=&ano=&mes=` | Mapa do Juro |
 | GET | `/api/cartao/exemplos` | Cartão (exemplos) |
 | POST | `/api/cartao/extrair` | Cartão (upload) |
 | POST | `/api/cartao/analisar` | Cartão (resultado) |
@@ -110,5 +111,10 @@ O mock usa regras de expressão regular: pagamento antecipado, "pare de pagar", 
 
 ### Grupo `mapa` — espaço E6
 
-**GET `/api/mapa?modalidade=&ano=&mes=`** → `MapaJuro`
-O mock já usa as taxas reais de `/api/mercado/ranking` e `/api/mercado/media`. Só o `indice_reclamacoes` é inventado, calculado a partir de um hash do nome. **Pessoa 3:** cruzar com o Ranking de Reclamações do BC (dados abertos, por trimestre), casando por CNPJ8.
+**GET `/api/mapa?modalidade=&ano=&mes=`** → `MapaJuro` · **implementado**
+
+O endpoint busca as taxas da Olinda para o mês solicitado. Se vier vazio, consulta o mês anterior e depois procura o último mês disponível no arquivo local até a data pedida. `periodo` identifica o intervalo das taxas e `periodo_media` identifica o mês da média de mercado, quando disponível.
+
+Cada linha cruza o CNPJ8 da instituição com o índice oficial publicado no trimestre indicado em `periodo_reclamacoes`. Quando o Banco Central publica o índice no nível do conglomerado, `conglomerado_reclamacoes` indica o grupo. Instituições sem índice publicado têm `indice_reclamacoes: null`.
+
+O arquivo `dados/mercado/reclamacoes_bcb.json` usa o CSV “Bancos e financeiras - Reclamações por instituição financeira e conglomerado” do 3º trimestre de 2026. O índice de cada conglomerado vem da linha agregada do CSV, e os CNPJs vêm das linhas de instituições vinculadas. [Histórico do Banco Central](https://www3.bcb.gov.br/ranking/historico.do) · [Catálogo de dados e licença ODbL](https://dadosabertos.bcb.gov.br/dataset/ranking-de-instituicoes-por-indice-de-reclamacoes)

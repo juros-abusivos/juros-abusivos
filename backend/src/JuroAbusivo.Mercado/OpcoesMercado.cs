@@ -16,6 +16,7 @@ public sealed class OpcoesMercado
 
     /// <summary>Opcional: ranking por instituição salvo da Olinda, para demo sem rede.</summary>
     public string? ArquivoRankingSemente { get; set; } = "../../../dados/mercado/ranking_instituicoes.json";
+    public string ArquivoReclamacoes { get; set; } = "../../../dados/mercado/reclamacoes_bcb.json";
 
     public string PastaCache { get; set; } = "../../../dados/cache";
 

@@ -163,6 +163,32 @@ public class ApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
     }
 
     [Theory]
+    [InlineData(8, "2026-08-03 a 2026-08-07", 38)]
+    [InlineData(11, "2026-10-01 a 2026-10-07", 40)]
+    public async Task Mapa_offline_cruza_taxas_e_reclamacoes_por_cnpj8(int mes, string periodo, int total)
+    {
+        var (status, corpo) = await Get($"/api/mapa?modalidade=aquisicao_veiculos&ano=2026&mes={mes}");
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(periodo, corpo!["periodo"]!.GetValue<string>());
+        Assert.Equal("3º trimestre de 2026", corpo["periodo_reclamacoes"]!.GetValue<string>());
+        var linhas = corpo["linhas"]!.AsArray();
+        Assert.Equal(total, linhas.Count);
+        var bb = Assert.Single(linhas, linha => linha!["instituicao"]!.GetValue<string>() == "BCO DO BRASIL S.A.");
+        Assert.Equal(29.94, bb!["indice_reclamacoes"]!.GetValue<double>());
+        Assert.Equal("BB", bb["conglomerado_reclamacoes"]!.GetValue<string>());
+        var cnh = Assert.Single(linhas, linha => linha!["instituicao"]!.GetValue<string>() == "BANCO CNH INDUSTRIAL CAPITAL S.A");
+        Assert.Null(cnh!["indice_reclamacoes"]);
+    }
+
+    [Fact]
+    public async Task Mapa_sem_taxas_no_periodo_devolve_lista_vazia() =>
+        Assert.Empty((await Get("/api/mapa?modalidade=aquisicao_veiculos&ano=2025&mes=10")).Corpo!["linhas"]!.AsArray());
+
+    [Theory]
+    [InlineData("/api/mapa?modalidade=aquisicao_veiculos&ano=2026&mes=13")]
+    [InlineData("/api/mapa?modalidade=aquisicao_veiculos&ano=0&mes=8")]
+    [InlineData("/api/mapa?modalidade=xyz&ano=2026&mes=8")]
     [InlineData("/api/mercado/media?modalidade=xyz&ano=2026&mes=8")]
     [InlineData("/api/mercado/ranking?modalidade=xyz&ano=2026&mes=10")]
     public async Task Modalidade_desconhecida_e_400(string rota) =>

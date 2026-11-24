@@ -35,6 +35,8 @@ builder.Services.AddProblemDetails();
 
 // ---------- Mercado: cache → SGS/Olinda → semente ----------
 builder.Services.AddHttpClient("bcb", c => c.Timeout = TimeSpan.FromSeconds(15));
+builder.Services.AddSingleton(_ => new FonteSemente(Caminho(opMercado.ArquivoSemente),
+    opMercado.ArquivoRankingSemente is null ? null : Caminho(opMercado.ArquivoRankingSemente)));
 builder.Services.AddSingleton<IFonteTaxasMercado>(sp =>
 {
     var http = sp.GetRequiredService<IHttpClientFactory>().CreateClient("bcb");
@@ -44,10 +46,11 @@ builder.Services.AddSingleton<IFonteTaxasMercado>(sp =>
         fontes.Add(new FonteSgs(http, opMercado));
         fontes.Add(new FonteOlinda(http, opMercado));
     }
-    fontes.Add(new FonteSemente(Caminho(opMercado.ArquivoSemente),
-        opMercado.ArquivoRankingSemente is null ? null : Caminho(opMercado.ArquivoRankingSemente)));
+    fontes.Add(sp.GetRequiredService<FonteSemente>());
     return new FonteComFallback(fontes, Caminho(opMercado.PastaCache));
 });
+builder.Services.AddSingleton(sp => new MapaDoJuro(sp.GetRequiredService<IFonteTaxasMercado>(),
+    sp.GetRequiredService<FonteSemente>(), Caminho(opMercado.ArquivoReclamacoes)));
 builder.Services.AddSingleton(sp => new AnalisadorContrato(sp.GetRequiredService<IFonteTaxasMercado>(), regras));
 builder.Services.AddSingleton(new AnalisadorCartao(parametrosCartao));
 
@@ -115,6 +118,14 @@ api.MapGet("/mercado/media", async (string modalidade, int ano, int mes, IFonteT
 api.MapGet("/mercado/ranking", async (string modalidade, int ano, int mes, IFonteTaxasMercado m, CancellationToken ct) =>
     LerModalidade(modalidade) is not { } mod ? ModalidadeInvalida(modalidade)
     : Results.Ok(await m.TaxasPorInstituicaoAsync(mod, ano, mes, ct)));
+
+api.MapGet("/mapa", async (string modalidade, int ano, int mes, MapaDoJuro mapa, CancellationToken ct) =>
+{
+    if (LerModalidade(modalidade) is not { } mod) return ModalidadeInvalida(modalidade);
+    if (ano is < 1 or > 9998 || mes is < 1 or > 12)
+        return Results.BadRequest(new { erro = "Informe ano e mês válidos." });
+    return Results.Ok(await mapa.ConsultarAsync(mod, new DateOnly(ano, mes, 1), ct));
+});
 
 // Demo — contratos sintéticos prontos para a tela de "experimente"
 api.MapGet("/exemplos", () => Directory.GetFiles(Path.Combine(pastaSinteticos, "gabarito"), "CTR-*.json")

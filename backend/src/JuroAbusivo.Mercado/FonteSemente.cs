@@ -78,6 +78,17 @@ public sealed class FonteSemente : IFonteTaxasMercado
         Task.FromResult<IReadOnlyList<TaxaInstituicao>>(
             _ranking.TryGetValue((modalidade, $"{ano:0000}-{mes:00}"), out var l) ? l : []);
 
+    internal DateOnly? UltimoMesComRanking(Modalidade modalidade, DateOnly ate)
+    {
+        var limite = $"{ate:yyyy-MM}";
+        var mes = _ranking
+            .Where(kv => kv.Key.Item1 == modalidade && kv.Value.Count > 0 && string.CompareOrdinal(kv.Key.Item2, limite) <= 0)
+            .Select(kv => kv.Key.Item2)
+            .OrderDescending(StringComparer.Ordinal)
+            .FirstOrDefault();
+        return mes is null ? null : DateOnly.ParseExact(mes + "-01", "yyyy-MM-dd");
+    }
+
     internal static bool TentarModalidade(string snake, out Modalidade m)
     {
         var pascal = string.Concat(snake.Split('_').Select(p => p.Length == 0 ? p : char.ToUpperInvariant(p[0]) + p[1..]));

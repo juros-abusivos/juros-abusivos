@@ -274,8 +274,8 @@ export function Dispersao({ pontos, media }: { pontos: { nome: string; x: number
   const L = useLargura(ref)
   const H = L < 500 ? 300 : 360
   const m = { e: 52, d: 16, t: 16, b: 44 }
-  const mx = marcas(Math.max(...pontos.map(p => p.x)), 6)
-  const my = marcas(Math.max(...pontos.map(p => p.y)), 4)
+  const mx = marcas(Math.max(media ?? 0, ...pontos.map(p => p.x)) || 1, 6)
+  const my = marcas(Math.max(...pontos.map(p => p.y)) || 1, 4)
   const sx = (v: number) => m.e + (v / mx.fim) * (L - m.e - m.d)
   const sy = (v: number) => H - m.b - (v / my.fim) * (H - m.t - m.b)
   const tx = mx.lista
