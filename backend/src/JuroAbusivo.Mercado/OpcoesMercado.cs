@@ -21,18 +21,17 @@ public sealed class OpcoesMercado
 
     /// <summary>
     /// Nome da modalidade na Olinda (campo "Modalidade" de TaxasJurosDiariaPorInicioPeriodo).
-    /// CONFIRMAR com: curl "{OlindaBaseUrl}TaxasJurosDiariaPorInicioPeriodo?$top=50&$format=json&$select=Segmento,Modalidade"
     /// </summary>
     public Dictionary<Modalidade, string> ModalidadesOlinda { get; set; } = new()
     {
-        [Modalidade.CreditoPessoalNaoConsignado] = "Crédito pessoal não consignado - Pré-fixado",
-        [Modalidade.AquisicaoVeiculos] = "Aquisição de veículos - Pré-fixado",
-        [Modalidade.ConsignadoInss] = "Crédito pessoal consignado INSS - Pré-fixado",
-        [Modalidade.ConsignadoClt] = "Crédito pessoal consignado privado - Pré-fixado",
-        [Modalidade.ConsignadoServidorPublico] = "Crédito pessoal consignado público - Pré-fixado",
-        [Modalidade.CartaoRotativo] = "Cartão de crédito - rotativo total - Pré-fixado",
-        [Modalidade.CartaoParcelado] = "Cartão de crédito - parcelado - Pré-fixado",
-        [Modalidade.ChequeEspecial] = "Cheque especial - Pré-fixado",
+        [Modalidade.CreditoPessoalNaoConsignado] = "Crédito pessoal não consignado - Prefixado",
+        [Modalidade.AquisicaoVeiculos] = "Aquisição de veículos - Prefixado",
+        [Modalidade.ConsignadoInss] = "Crédito pessoal consignado INSS - Prefixado",
+        [Modalidade.ConsignadoClt] = "Crédito pessoal consignado privado - Prefixado",
+        [Modalidade.ConsignadoServidorPublico] = "Crédito pessoal consignado público - Prefixado",
+        [Modalidade.CartaoRotativo] = "Cartão de crédito - rotativo total - Prefixado",
+        [Modalidade.CartaoParcelado] = "Cartão de crédito - parcelado - Prefixado",
+        [Modalidade.ChequeEspecial] = "Cheque especial - Prefixado",
     };
 
     /// <summary>

@@ -43,7 +43,7 @@ public sealed class FonteSgs(HttpClient http, OpcoesMercado opcoes) : IFonteTaxa
 /// <summary>
 /// Olinda taxaJuros v2: taxa por instituição, média de 5 dias úteis.
 /// Usa o primeiro período que começa no mês da contratação.
-/// Nomes de campo conforme a documentação do BC — CONFIRMAR na primeira chamada real (ver README).
+/// Consulta as taxas de pessoa física.
 /// </summary>
 public sealed class FonteOlinda(HttpClient http, OpcoesMercado opcoes) : IFonteTaxasMercado
 {
@@ -56,7 +56,7 @@ public sealed class FonteOlinda(HttpClient http, OpcoesMercado opcoes) : IFonteT
 
         var ini = new DateOnly(ano, mes, 1);
         var fim = ini.AddMonths(1).AddDays(-1);
-        var filtro = $"Modalidade eq '{nome}' and InicioPeriodo ge '{ini:yyyy-MM-dd}' and InicioPeriodo le '{fim:yyyy-MM-dd}'";
+        var filtro = $"Segmento eq 'PESSOA FÍSICA' and Modalidade eq '{nome}' and InicioPeriodo ge '{ini:yyyy-MM-dd}' and InicioPeriodo le '{fim:yyyy-MM-dd}'";
         var url = $"{opcoes.OlindaBaseUrl}TaxasJurosDiariaPorInicioPeriodo?$format=json&$top=1000" +
                   $"&$filter={Uri.EscapeDataString(filtro)}&$orderby=InicioPeriodo,Posicao";
 
