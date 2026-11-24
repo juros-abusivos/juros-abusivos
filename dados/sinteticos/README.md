@@ -8,7 +8,7 @@ São 30 Cédulas de Crédito Bancário **fictícias**, calibradas pelo mercado d
 | `pdf_escaneado/` | 5 versões em imagem (CTR-001, 002, 003, 017 e 024): páginas 1 e 2 e, se houver, o laudo de vistoria, com rotação, desfoque e ruído. Geradas por `gerador/escanear.py` |
 | `gabarito/CTR-xxx.json` | `contrato_impresso` (o que a extração deve achar) + `gabarito` (cálculo real, mercado, sinais esperados) |
 | `gabarito.csv` | Uma linha por contrato |
-| `referencias_mercado.json` | Médias do BC por modalidade e mês, dispersão, tetos, IOF e tarifas, com fonte |
+| `referencias_mercado.json` | Médias mensais oficiais do SGS por modalidade, dispersão, tetos, IOF e tarifas, com fonte |
 | `gerador/` | Scripts Python que geram tudo |
 
 Composição: 16 contratos limpos e 14 com sinais (28 sinais no total). Os limpos medem falso positivo.
@@ -48,7 +48,7 @@ Convenções herdadas do mock, que o backend deve seguir:
 - No mês em que a fatura é parcelada, `valor_pago = total` e `saldo_rotativo = 0`.
 - `parcelamento_fatura` da fatura M é o parcelamento que cobra parcela em M.
 
-As taxas (rotativo 15,29%, parcelamento 9,37%, pessoal 6,42%, pessoal barato 4,2% e consignado CLT 3,75% a.m.) são as do mock. Rotativo e parcelamento ainda precisam ser confirmados no SGS (tarefa 3-2). Se mudarem, regere o gabarito.
+As taxas do rotativo (15,29%), parcelamento (9,37%), crédito pessoal (6,42%) e consignado CLT (3,75%) coincidem com as médias mensais do SGS em setembro de 2026. A opção de crédito pessoal mais barato usa a taxa de 4,2% a.m. do cenário sintético. Se os parâmetros mudarem, regere o gabarito.
 
 ```bash
 cd gerador

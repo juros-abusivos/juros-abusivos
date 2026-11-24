@@ -141,7 +141,7 @@ JSON em `snake_case`, com enums como `"aquisicao_veiculos"`.
 
 ## Pendências conhecidas (ver `docs/BACKLOG.md`)
 
-- **Olinda e SGS não foram chamados de verdade:** o ambiente onde o esqueleto foi gerado bloqueia o BC. Os nomes de campo e de modalidade da Olinda seguem a documentação e precisam ser confirmados. Só a série SGS 20749 (veículos) está confirmada. Enquanto isso, a API cai para a semente local sem quebrar.
+- **Médias do SGS.** A API usa as séries mensais oficiais de oito modalidades. A semente guarda os meses dos contratos da demo e setembro de 2026, último mês publicado na consulta de 23/11/2026. Para meses mais recentes sem publicação, a resposta identifica o mês da média usada como aproximação.
 - **Desenrola 2.0:** a adesão estava prorrogada até 31/08/2026. Confirmar se houve nova prorrogação. Se não houve, a regra já responde "prazo encerrado".
 - **Ranking por banco em `dados/mercado` é fictício.** Substituir pela Olinda real antes da final.
 - **Extração real e OCR** ainda não foram medidos. É o item P1 do backlog.

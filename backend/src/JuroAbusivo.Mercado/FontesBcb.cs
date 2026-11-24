@@ -12,7 +12,7 @@ namespace JuroAbusivo.Mercado;
 /// <summary>
 /// SGS do Banco Central: taxa média mensal por modalidade.
 /// GET {base}bcdata.sgs.{codigo}/dados?formato=json&amp;dataInicial=01/09/2026&amp;dataFinal=30/09/2026
-/// Resposta: [{"data":"01/09/2026","valor":"26.42"}]
+/// Exemplo da série mensal 25471: [{"data":"01/09/2026","valor":"1.96"}]
 /// </summary>
 public sealed class FonteSgs(HttpClient http, OpcoesMercado opcoes) : IFonteTaxasMercado
 {
@@ -88,7 +88,8 @@ public sealed class FonteComFallback(IReadOnlyList<IFonteTaxasMercado> fontes, s
 {
     public async Task<TaxaMediaMercado?> MediaDaModalidadeAsync(Modalidade modalidade, int ano, int mes, CancellationToken ct = default)
     {
-        var chave = $"media_{modalidade}_{ano:0000}-{mes:00}";
+        // As médias antigas de veículos foram calculadas com a série anual 20749.
+        var chave = $"media_sgs_{modalidade}_{ano:0000}-{mes:00}";
         if (LerCache<TaxaMediaMercado>(chave) is { } c) return c;
         foreach (var f in fontes)
         {
