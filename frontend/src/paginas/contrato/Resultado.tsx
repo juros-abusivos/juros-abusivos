@@ -88,7 +88,6 @@ export function ResultadoContrato() {
             </p>
           )}
           <FaixaBancos taxas={ranking.map(r => ({ nome: r.instituicao, taxa: r.taxa_am }))} sua={calc.taxa_efetiva_am} media={m?.media_am} periodo={ranking[0].periodo} />
-          {ranking[0].periodo.startsWith('MOCK') && <p className="simulado">Ranking fictício de demonstração até a integração com a API Olinda do Banco Central.</p>}
         </section>
       )}
 

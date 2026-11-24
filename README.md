@@ -121,7 +121,7 @@ backend/
 frontend/src/api               Cliente da API: real.ts (endpoints existentes) + mocks/ (os que faltam)
 frontend/src/paginas           Uma tela por rota; componentes/graficos.tsx tem os gráficos em SVG
 dados/sinteticos/              30 CCBs fictícias (PDF, 5 escaneadas, gabarito JSON/CSV, gerador Python)
-dados/mercado/                 Ranking por instituição FICTÍCIO para demo offline
+dados/mercado/                 Ranking oficial da Olinda por instituição e período para demo offline
 docs/                          Arquitetura, backlog por pessoa e API-FRONT.md (contrato dos mocks)
 ```
 
@@ -141,9 +141,10 @@ JSON em `snake_case`, com enums como `"aquisicao_veiculos"`.
 
 ## Pendências conhecidas (ver `docs/BACKLOG.md`)
 
+- **Médias do SGS.** A série 20749 (veículos, % a.a.) está configurada. As demais modalidades usam as referências locais até a integração das séries mensais.
 - **Médias do SGS.** A API usa as séries mensais oficiais de oito modalidades. A semente guarda os meses dos contratos da demo e setembro de 2026, último mês publicado na consulta de 23/11/2026. Para meses mais recentes sem publicação, a resposta identifica o mês da média usada como aproximação.
 - **Desenrola 2.0:** a adesão estava prorrogada até 31/08/2026. Confirmar se houve nova prorrogação. Se não houve, a regra já responde "prazo encerrado".
-- **Ranking por banco em `dados/mercado` é fictício.** Substituir pela Olinda real antes da final.
+- **Cobertura do ranking offline.** O arquivo em `dados/mercado` contém o primeiro período com início em cada mês disponível da demo para cinco modalidades de pessoa física. A cobertura inclui novembro de 2025 e os meses de junho a outubro de 2026. A consulta à Olinda em 23/11/2026 retornou uma lista vazia para novembro de 2026.
 - **Extração real e OCR** ainda não foram medidos. É o item P1 do backlog.
 
 ## Limites (não negociáveis)
