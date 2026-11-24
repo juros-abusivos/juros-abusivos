@@ -149,8 +149,18 @@ public class ApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
     }
 
     [Fact]
-    public async Task Ranking_de_mercado_responde() =>
-        Assert.Equal(HttpStatusCode.OK, (await Get("/api/mercado/ranking?modalidade=aquisicao_veiculos&ano=2026&mes=10")).Status);
+    public async Task Ranking_offline_devolve_as_taxas_da_olinda_para_o_mes_da_CTR002()
+    {
+        var (status, corpo) = await Get("/api/mercado/ranking?modalidade=aquisicao_veiculos&ano=2026&mes=8");
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        var ranking = corpo!.AsArray();
+        Assert.Equal(38, ranking.Count);
+        Assert.Equal("02992446", ranking[0]!["cnpj8"]!.GetValue<string>());
+        Assert.Equal(0.22, ranking[0]!["taxa_am"]!.GetValue<double>());
+        Assert.All(ranking, linha => Assert.Equal("2026-08-03 a 2026-08-07", linha!["periodo"]!.GetValue<string>()));
+        Assert.Equal(Enumerable.Range(1, ranking.Count), ranking.Select(linha => linha!["posicao"]!.GetValue<int>()));
+    }
 
     [Theory]
     [InlineData("/api/mercado/media?modalidade=xyz&ano=2026&mes=8")]
