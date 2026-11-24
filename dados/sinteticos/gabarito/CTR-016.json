@@ -109,14 +109,14 @@
     },
     "referencia_mercado": {
       "mes": "2026-06",
-      "media_bc_am": 1.972,
-      "media_bc_aa": 26.41,
+      "media_bc_am": 1.97,
+      "media_bc_aa": 26.38,
       "multiplo_da_media": 1.6,
-      "fonte_media": "https://oespecialista.safra.com.br/analise/credito-veiculos-junho-2026-localiza-movida/",
-      "nota_media": "média BC jun/2026: 26,4% a.a.",
-      "parcela_se_fosse_a_media": 1381.55,
-      "pago_acima_da_media_total_previsto": 17126.88,
-      "pago_acima_da_media_ate_ref": 1784.05,
+      "fonte_media": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25471/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+      "nota_media": "BC/SGS série 25471 (2026-06, % a.m.)",
+      "parcela_se_fosse_a_media": 1380.98,
+      "pago_acima_da_media_total_previsto": 17154.24,
+      "pago_acima_da_media_ate_ref": 1786.9,
       "data_referencia": "2026-11-10",
       "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
     }
