@@ -1,0 +1,554 @@
+{
+  "periodo": "3º trimestre de 2026",
+  "fonte": "https://www3.bcb.gov.br/ranking/historico.do",
+  "indices": {
+    "00000000": {
+      "indice": 29.94,
+      "conglomerado": "BB"
+    },
+    "00000208": {
+      "indice": 232.74,
+      "conglomerado": "BRB"
+    },
+    "00360305": {
+      "indice": 17.15,
+      "conglomerado": "CAIXA ECONÔMICA FEDERAL"
+    },
+    "00416968": {
+      "indice": 18.45,
+      "conglomerado": "INTER"
+    },
+    "00517645": {
+      "indice": 42801.11,
+      "conglomerado": "BANCO RIBEIRÃO PRETO"
+    },
+    "00556603": {
+      "indice": 1053.0,
+      "conglomerado": "BANCO BARI DE INVESTIMENTO E FINANCI."
+    },
+    "01425787": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "01701201": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "01858774": {
+      "indice": 68.6,
+      "conglomerado": "VOTORANTIM"
+    },
+    "02038232": {
+      "indice": 11.95,
+      "conglomerado": "BANCO SICOOB"
+    },
+    "02206577": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "02682287": {
+      "indice": 40.6,
+      "conglomerado": "BTG PACTUAL/BANCO PAN"
+    },
+    "03017677": {
+      "indice": 207.93,
+      "conglomerado": "SAFRA"
+    },
+    "03130170": {
+      "indice": 216.27,
+      "conglomerado": "COBUCCIO SCFI"
+    },
+    "03311443": {
+      "indice": 30756.2,
+      "conglomerado": "MEUTUDO SCFI"
+    },
+    "03323840": {
+      "indice": 207.93,
+      "conglomerado": "SAFRA"
+    },
+    "03634220": {
+      "indice": 79.8,
+      "conglomerado": "HONDA"
+    },
+    "03847413": {
+      "indice": 120.78,
+      "conglomerado": "BCO DO EST. DE SE S.A."
+    },
+    "03877288": {
+      "indice": 329.26,
+      "conglomerado": "SENFFNET IP"
+    },
+    "04088208": {
+      "indice": 16.49,
+      "conglomerado": "SEM PARAR IP"
+    },
+    "04184779": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "04670195": {
+      "indice": 17.0,
+      "conglomerado": "CREDSYSTEM IP"
+    },
+    "04814563": {
+      "indice": 143.17,
+      "conglomerado": "BANCO AFINZ BM"
+    },
+    "04862600": {
+      "indice": 149.78,
+      "conglomerado": "PORTO SEGURO"
+    },
+    "04866275": {
+      "indice": 115.4,
+      "conglomerado": "BCO INBURSA S.A."
+    },
+    "04913711": {
+      "indice": 244.02,
+      "conglomerado": "BCO DO EST. DO PA S.A."
+    },
+    "05503849": {
+      "indice": 10.12,
+      "conglomerado": "CLOUDWALK IP"
+    },
+    "06271464": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "06881898": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "07207996": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "07652226": {
+      "indice": 2424.87,
+      "conglomerado": "LECCA"
+    },
+    "07707650": {
+      "indice": 29.75,
+      "conglomerado": "SANTANDER"
+    },
+    "08257293": {
+      "indice": 83.03,
+      "conglomerado": "SOFISA"
+    },
+    "08357240": {
+      "indice": 20.31,
+      "conglomerado": "BCO CSF S.A."
+    },
+    "08422119": {
+      "indice": 194.0,
+      "conglomerado": "BULLLA IP"
+    },
+    "08561701": {
+      "indice": 28.52,
+      "conglomerado": "PAGSEGURO"
+    },
+    "08611734": {
+      "indice": 41.41,
+      "conglomerado": "CALCARD IP"
+    },
+    "09089356": {
+      "indice": 83.62,
+      "conglomerado": "EFI S.A. IP"
+    },
+    "09516419": {
+      "indice": 35.51,
+      "conglomerado": "PICPAY"
+    },
+    "10264663": {
+      "indice": 28.52,
+      "conglomerado": "PAGSEGURO"
+    },
+    "10440482": {
+      "indice": 29.75,
+      "conglomerado": "SANTANDER"
+    },
+    "10573521": {
+      "indice": 30.57,
+      "conglomerado": "MERCADO PAGO IP"
+    },
+    "10664513": {
+      "indice": 108.74,
+      "conglomerado": "AGIBANK"
+    },
+    "11275560": {
+      "indice": 27.42,
+      "conglomerado": "RECARGAPAY IP"
+    },
+    "11285104": {
+      "indice": 18.02,
+      "conglomerado": "NEON PAGAMENTOS IP"
+    },
+    "11970623": {
+      "indice": 329.26,
+      "conglomerado": "SENFFNET IP"
+    },
+    "12481100": {
+      "indice": 28.72,
+      "conglomerado": "OMNI"
+    },
+    "13009717": {
+      "indice": 120.78,
+      "conglomerado": "BCO DO EST. DE SE S.A."
+    },
+    "13140088": {
+      "indice": 68.6,
+      "conglomerado": "VOTORANTIM"
+    },
+    "13370835": {
+      "indice": 7.64,
+      "conglomerado": "DOCK IP"
+    },
+    "13660104": {
+      "indice": 108.74,
+      "conglomerado": "AGIBANK"
+    },
+    "13935893": {
+      "indice": 21.8,
+      "conglomerado": "CELCOIN IP"
+    },
+    "14388334": {
+      "indice": 44.59,
+      "conglomerado": "PARANÁ BANCO"
+    },
+    "15011719": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "15124464": {
+      "indice": 40.6,
+      "conglomerado": "BTG PACTUAL/BANCO PAN"
+    },
+    "15581638": {
+      "indice": 396.25,
+      "conglomerado": "FACTA S.A. CFI"
+    },
+    "16501555": {
+      "indice": 103.74,
+      "conglomerado": "STONE IP"
+    },
+    "16668076": {
+      "indice": 58.07,
+      "conglomerado": "SUMUP IP"
+    },
+    "17167412": {
+      "indice": 207.93,
+      "conglomerado": "SAFRA"
+    },
+    "17184037": {
+      "indice": 206.61,
+      "conglomerado": "MERCANTIL DO BRASIL"
+    },
+    "18189547": {
+      "indice": 10.12,
+      "conglomerado": "CLOUDWALK IP"
+    },
+    "18236120": {
+      "indice": 10.68,
+      "conglomerado": "NU PAGAMENTOS"
+    },
+    "19540550": {
+      "indice": 73.78,
+      "conglomerado": "ASAAS GESTAO FINANCEIRA IP"
+    },
+    "20855875": {
+      "indice": 18.02,
+      "conglomerado": "NEON PAGAMENTOS IP"
+    },
+    "21018182": {
+      "indice": 392.03,
+      "conglomerado": "EBANX IP"
+    },
+    "22177858": {
+      "indice": 18.45,
+      "conglomerado": "INTER"
+    },
+    "22896431": {
+      "indice": 35.51,
+      "conglomerado": "PICPAY"
+    },
+    "24313102": {
+      "indice": 5.98,
+      "conglomerado": "99PAY IP"
+    },
+    "25021356": {
+      "indice": 152.87,
+      "conglomerado": "DLOCAL BRASIL INSTITUIÇÃO DE PAGAMENTO - PRUDENCIA"
+    },
+    "27098060": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "27351731": {
+      "indice": 20.57,
+      "conglomerado": "REALIZE SCFI"
+    },
+    "28127603": {
+      "indice": 67.52,
+      "conglomerado": "BANESTES"
+    },
+    "30172491": {
+      "indice": 29.75,
+      "conglomerado": "SANTANDER"
+    },
+    "30306294": {
+      "indice": 40.6,
+      "conglomerado": "BTG PACTUAL/BANCO PAN"
+    },
+    "30680829": {
+      "indice": 10.68,
+      "conglomerado": "NU PAGAMENTOS"
+    },
+    "31872495": {
+      "indice": 52.31,
+      "conglomerado": "BANCO C6"
+    },
+    "32343119": {
+      "indice": 199.1,
+      "conglomerado": "MÊNTORE IP"
+    },
+    "33040601": {
+      "indice": 206.61,
+      "conglomerado": "MERCANTIL DO BRASIL"
+    },
+    "33136888": {
+      "indice": 232.74,
+      "conglomerado": "BRB"
+    },
+    "33147315": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "33254319": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "33264668": {
+      "indice": 24.39,
+      "conglomerado": "XP"
+    },
+    "34006497": {
+      "indice": 2215.77,
+      "conglomerado": "ASTRO IP"
+    },
+    "34169557": {
+      "indice": 206.61,
+      "conglomerado": "MERCANTIL DO BRASIL"
+    },
+    "35713491": {
+      "indice": 41103.46,
+      "conglomerado": "PROTOTYPE IP"
+    },
+    "36947229": {
+      "indice": 216.27,
+      "conglomerado": "COBUCCIO SCFI"
+    },
+    "37122487": {
+      "indice": 41.41,
+      "conglomerado": "CALCARD IP"
+    },
+    "37229413": {
+      "indice": 83.62,
+      "conglomerado": "EFI S.A. IP"
+    },
+    "37241230": {
+      "indice": 58.07,
+      "conglomerado": "SUMUP IP"
+    },
+    "37679449": {
+      "indice": 30.57,
+      "conglomerado": "MERCADO PAGO IP"
+    },
+    "38372267": {
+      "indice": 19.16,
+      "conglomerado": "MAREE IP"
+    },
+    "40473435": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "40710595": {
+      "indice": 11.88,
+      "conglomerado": "NG CASH IP"
+    },
+    "43180355": {
+      "indice": 77.48,
+      "conglomerado": "PEFISA S.A."
+    },
+    "43818780": {
+      "indice": 71.51,
+      "conglomerado": "BCO DAYCOVAL S.A"
+    },
+    "44431743": {
+      "indice": 27.42,
+      "conglomerado": "RECARGAPAY IP"
+    },
+    "45246410": {
+      "indice": 38.86,
+      "conglomerado": "GENIAL"
+    },
+    "45437547": {
+      "indice": 207.93,
+      "conglomerado": "SAFRA"
+    },
+    "48786608": {
+      "indice": 73.78,
+      "conglomerado": "ASAAS GESTAO FINANCEIRA IP"
+    },
+    "50585090": {
+      "indice": 82.84,
+      "conglomerado": "BMG"
+    },
+    "50871921": {
+      "indice": 2043.65,
+      "conglomerado": "MT IP"
+    },
+    "53505601": {
+      "indice": 103.74,
+      "conglomerado": "STONE IP"
+    },
+    "53822116": {
+      "indice": 859383.75,
+      "conglomerado": "MW IP"
+    },
+    "54403563": {
+      "indice": 66.11,
+      "conglomerado": "BCO ARBI S.A."
+    },
+    "58160789": {
+      "indice": 207.93,
+      "conglomerado": "SAFRA"
+    },
+    "59109165": {
+      "indice": 291.44,
+      "conglomerado": "VOLKSWAGEN"
+    },
+    "59285411": {
+      "indice": 40.6,
+      "conglomerado": "BTG PACTUAL/BANCO PAN"
+    },
+    "59379565": {
+      "indice": 5.98,
+      "conglomerado": "99PAY IP"
+    },
+    "59588111": {
+      "indice": 68.6,
+      "conglomerado": "VOTORANTIM"
+    },
+    "60114865": {
+      "indice": 143.17,
+      "conglomerado": "BANCO AFINZ BM"
+    },
+    "60394079": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "60701190": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "60746948": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "60779196": {
+      "indice": 64.61,
+      "conglomerado": "CREFISA S.A. CFI"
+    },
+    "60850229": {
+      "indice": 28.72,
+      "conglomerado": "OMNI"
+    },
+    "60872504": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "60889128": {
+      "indice": 83.03,
+      "conglomerado": "SOFISA"
+    },
+    "61033106": {
+      "indice": 64.61,
+      "conglomerado": "CREFISA S.A. CFI"
+    },
+    "61182408": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "61186680": {
+      "indice": 82.84,
+      "conglomerado": "BMG"
+    },
+    "61190658": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "61348538": {
+      "indice": 52.31,
+      "conglomerado": "BANCO C6"
+    },
+    "61384004": {
+      "indice": 43.2,
+      "conglomerado": "ITAU"
+    },
+    "62144175": {
+      "indice": 261.48,
+      "conglomerado": "PINE"
+    },
+    "62232889": {
+      "indice": 71.51,
+      "conglomerado": "BCO DAYCOVAL S.A"
+    },
+    "62307848": {
+      "indice": 29.75,
+      "conglomerado": "SANTANDER"
+    },
+    "62421979": {
+      "indice": 82.84,
+      "conglomerado": "BMG"
+    },
+    "63055668": {
+      "indice": 19.16,
+      "conglomerado": "MAREE IP"
+    },
+    "76543115": {
+      "indice": 40.6,
+      "conglomerado": "BTG PACTUAL/BANCO PAN"
+    },
+    "90400888": {
+      "indice": 29.75,
+      "conglomerado": "SANTANDER"
+    },
+    "91669747": {
+      "indice": 70.03,
+      "conglomerado": "DM SCFI"
+    },
+    "91884981": {
+      "indice": 57.23,
+      "conglomerado": "BRADESCO"
+    },
+    "92228410": {
+      "indice": 28.72,
+      "conglomerado": "OMNI"
+    },
+    "92702067": {
+      "indice": 31.05,
+      "conglomerado": "BANRISUL"
+    },
+    "92874270": {
+      "indice": 2064.73,
+      "conglomerado": "BANCO DIGIMAIS"
+    },
+    "92894922": {
+      "indice": 74.39,
+      "conglomerado": "ORIGINAL"
+    },
+    "92934215": {
+      "indice": 31.05,
+      "conglomerado": "BANRISUL"
+    }
+  }
+}

@@ -1,8 +1,7 @@
-// MOCKS de superendividamento (E4), detector de golpe (E5) e Mapa do Juro (E6).
+// MOCKS de superendividamento (E4) e detector de golpe (E5).
 import { r2 } from '../../formato'
 import { esperar } from '../http'
-import { real } from '../real'
-import type { AnaliseGolpe, Gravidade, MapaJuro, Modalidade, PedidoPlano, PlanoSuperendividamento } from '../tipos'
+import type { AnaliseGolpe, Gravidade, PedidoPlano, PlanoSuperendividamento } from '../tipos'
 
 // ---------------------------------------------------------------- superendividamento
 
@@ -126,31 +125,3 @@ export const EXEMPLOS_GOLPE = [
   'Pare de pagar o banco agora! Com a nossa revisão de juros você quita seu financiamento pela metade. Últimas vagas desta semana.',
   'Prezado cliente, sua proposta de portabilidade foi registrada sob o protocolo 2026110301. Acompanhe pelo aplicativo oficial do banco ou pelo SAC 0800 que consta no seu contrato.',
 ]
-
-// ---------------------------------------------------------------- Mapa do Juro
-
-/** Índice de reclamações determinístico por nome (mock até integrarmos o Ranking de Reclamações do BC). */
-function indiceFicticio(nome: string, taxa: number) {
-  let h = 0
-  for (const ch of nome) h = (h * 31 + ch.charCodeAt(0)) >>> 0
-  const ruido = (h % 1000) / 1000
-  return Math.round((4 + taxa * 2.2 + ruido * 18) * 10) / 10
-}
-
-export async function mapaDoJuro(modalidade: Modalidade, ano: number, mes: number): Promise<MapaJuro> {
-  // As taxas vêm do endpoint real (/api/mercado/ranking); só o índice de reclamações é simulado.
-  const [ranking, media] = await Promise.all([real.ranking(modalidade, ano, mes), real.media(modalidade, ano, mes)])
-  return {
-    modalidade,
-    periodo: ranking[0]?.periodo ?? `${String(mes).padStart(2, '0')}/${ano}`,
-    media_am: media?.taxa_am ?? null,
-    linhas: ranking.map(r => ({
-      instituicao: r.instituicao,
-      taxa_am: r.taxa_am,
-      posicao_taxa: r.posicao,
-      indice_reclamacoes: indiceFicticio(r.instituicao, r.taxa_am),
-    })),
-    simulado: true,
-  }
-}
-

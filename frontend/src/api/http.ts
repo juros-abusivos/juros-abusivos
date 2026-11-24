@@ -48,7 +48,7 @@ export const postForm = <T>(url: string, fd: FormData) => chamar<T>(url, { metho
  * Para trocar um grupo pelo backend real quando ele ficar pronto:
  *   VITE_APIS_REAIS=cartao,documentos npm run dev
  */
-export type GrupoMock = 'cartao' | 'documentos' | 'superendividamento' | 'golpe' | 'mapa'
+export type GrupoMock = 'cartao' | 'documentos' | 'superendividamento' | 'golpe'
 
 const reais = new Set(
   String(import.meta.env.VITE_APIS_REAIS ?? '')

@@ -45,7 +45,7 @@ export const api = {
 
   // E6 — Mapa do Juro
   mapa: (modalidade: Modalidade, ano: number, mes: number) =>
-    usaMock('mapa') ? outros.mapaDoJuro(modalidade, ano, mes) : get<MapaJuro>(`/api/mapa?modalidade=${modalidade}&ano=${ano}&mes=${mes}`),
+    get<MapaJuro>(`/api/mapa?modalidade=${modalidade}&ano=${ano}&mes=${mes}`),
 }
 
 export { EXEMPLOS_GOLPE } from './mocks/outros'

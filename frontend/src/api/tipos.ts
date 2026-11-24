@@ -268,19 +268,23 @@ export interface AnaliseGolpe extends Simulavel {
   recomendacoes: string[]
 }
 
-// ---------------------------------------------------------------- MOCK: Mapa do Juro (E6)
+// ---------------------------------------------------------------- Mapa do Juro (E6)
 
 export interface LinhaMapa {
   instituicao: string
   taxa_am: number
   posicao_taxa: number
-  /** Reclamações procedentes por milhão de clientes, último trimestre (Ranking de Reclamações do BC). */
-  indice_reclamacoes: number
+  /** Índice oficial por milhão de clientes no trimestre informado, quando publicado. */
+  indice_reclamacoes: number | null
+  conglomerado_reclamacoes: string | null
 }
 
-export interface MapaJuro extends Simulavel {
+export interface MapaJuro {
   modalidade: Modalidade
-  periodo: string
+  periodo: string | null
   media_am: number | null
+  periodo_media: string | null
+  periodo_reclamacoes: string | null
+  fonte_reclamacoes: string | null
   linhas: LinhaMapa[]
 }

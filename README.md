@@ -26,7 +26,7 @@ Abra http://localhost:5173. Em **Meu contrato**, escolha "Carro usado em finance
 
 ### Frontend e mocks
 
-O front cobre todas as telas: Início, Meu contrato, Cartão, Saídas, Plano de superendividamento, É golpe?, Mapa do Juro e Documento pronto. As APIs que o backend ainda não tem (cartão, documentos, superendividamento, golpe e reclamações do Mapa) rodam como mock no navegador, e a tela avisa "Resultado simulado". O contrato de cada uma, para o backend implementar, está em `docs/API-FRONT.md`. Quando um grupo ficar pronto no backend:
+O Mapa do Juro consulta a API diretamente e combina taxas da Olinda com o índice trimestral de reclamações do Banco Central. As telas que usam respostas simuladas exibem o aviso "Resultado simulado". O contrato de cada API está em `docs/API-FRONT.md`. Para ativar os demais grupos já integrados ao backend, use:
 
 ```bash
 VITE_APIS_REAIS=cartao,documentos npm run dev    # ou VITE_APIS_REAIS=todas
@@ -135,6 +135,7 @@ docs/                          Arquitetura, backlog por pessoa e API-FRONT.md (c
 | POST | `/api/saidas/desenrola` | `{ divida, renda_mensal }` → elegível ou motivos |
 | GET | `/api/mercado/media?modalidade=&ano=&mes=` | Média da modalidade no mês |
 | GET | `/api/mercado/ranking?modalidade=&ano=&mes=` | Taxa por instituição |
+| GET | `/api/mapa?modalidade=&ano=&mes=` | Taxas e índice de reclamações por instituição |
 | GET | `/api/exemplos`, `/api/exemplos/{id}` | Contratos sintéticos para a demo |
 
 JSON em `snake_case`, com enums como `"aquisicao_veiculos"`.
