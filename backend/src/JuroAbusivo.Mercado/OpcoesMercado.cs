@@ -35,12 +35,18 @@ public sealed class OpcoesMercado
     };
 
     /// <summary>
-    /// Séries SGS de taxa média PF por modalidade. Só 20749 (veículos, % a.a.) foi confirmada na pesquisa.
-    /// As demais ficam vazias até alguém confirmar no SGS (https://www3.bcb.gov.br/sgspub) — enquanto isso, usa a semente.
+    /// Séries SGS da taxa média mensal de novas operações de crédito livre para pessoas físicas.
     /// </summary>
     public Dictionary<Modalidade, SerieSgs> SeriesSgs { get; set; } = new()
     {
-        [Modalidade.AquisicaoVeiculos] = new SerieSgs { Codigo = 20749, Unidade = UnidadeTaxa.AoAno },
+        [Modalidade.CreditoPessoalNaoConsignado] = new SerieSgs { Codigo = 25464, Unidade = UnidadeTaxa.AoMes },
+        [Modalidade.AquisicaoVeiculos] = new SerieSgs { Codigo = 25471, Unidade = UnidadeTaxa.AoMes },
+        [Modalidade.ConsignadoInss] = new SerieSgs { Codigo = 25468, Unidade = UnidadeTaxa.AoMes },
+        [Modalidade.ConsignadoClt] = new SerieSgs { Codigo = 25466, Unidade = UnidadeTaxa.AoMes },
+        [Modalidade.ConsignadoServidorPublico] = new SerieSgs { Codigo = 25467, Unidade = UnidadeTaxa.AoMes },
+        [Modalidade.CartaoRotativo] = new SerieSgs { Codigo = 25477, Unidade = UnidadeTaxa.AoMes },
+        [Modalidade.CartaoParcelado] = new SerieSgs { Codigo = 25478, Unidade = UnidadeTaxa.AoMes },
+        [Modalidade.ChequeEspecial] = new SerieSgs { Codigo = 25463, Unidade = UnidadeTaxa.AoMes },
     };
 }
 

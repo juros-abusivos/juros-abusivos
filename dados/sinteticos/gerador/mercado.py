@@ -1,46 +1,28 @@
-"""Parâmetros de mercado usados para calibrar os contratos sintéticos.
-
-Todos os valores vêm de fontes públicas consultadas em 11/11/2026 (ver campo "fonte").
-Quando o número é aproximação nossa, o campo "nota" diz isso. Antes de usar em produção,
-substituir pelas séries oficiais do BC (SGS / Olinda taxaJuros).
-"""
-
-def aa_para_am(aa_pct):
-    return ((1 + aa_pct / 100) ** (1 / 12) - 1) * 100
+"""Parâmetros de mercado usados para calibrar os contratos sintéticos."""
 
 
-# Taxa média de mercado (pessoa física, recursos livres) por modalidade e mês de contratação, em % a.m.
+def medias_sgs(codigo, valores):
+    fonte = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
+             "?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026")
+    return {
+        mes: {"am": taxa, "fonte": fonte, "nota": f"BC/SGS série {codigo} ({mes}, % a.m.)"}
+        for mes, taxa in valores.items()
+    }
+
+
+# Crédito livre para pessoas físicas, em % a.m. Meses de contratação do gabarito
+# e setembro de 2026, último mês disponível na consulta de 23/11/2026.
 MEDIAS = {
-    "credito_pessoal_nao_consignado": {
-        "2026-07": {"am": 6.42, "fonte": "https://valorfinal.com.br/guia/taxa-de-juros-emprestimo-pessoal",
-                    "nota": "média BC jul/2026 (110,95% a.a.)"},
-        "2026-09": {"am": 6.42, "fonte": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
-                    "nota": "média BC set/2026 (110,94% a.a.)"},
-    },
-    "aquisicao_veiculos": {
-        "2025-11": {"am": round(aa_para_am(26.61), 3), "fonte": "https://motorshow.com.br/financiamento-carros-recorde-2025",
-                    "nota": "média BC nov/2025: 26,61% a.a."},
-        "2026-06": {"am": round(aa_para_am(26.4), 3), "fonte": "https://oespecialista.safra.com.br/analise/credito-veiculos-junho-2026-localiza-movida/",
-                    "nota": "média BC jun/2026: 26,4% a.a."},
-        "2026-08": {"am": round(aa_para_am(26.42), 3), "fonte": "https://garagem360.com.br/?p=321743",
-                    "nota": "média BC ago/2026: 26,42% a.a. (série SGS 20749)"},
-    },
-    "consignado_inss": {
-        "2026-06": {"am": 1.80, "fonte": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
-                    "nota": "média BC jun/2026 citada como 1,8% a.m. (arredondada)"},
-        "2026-09": {"am": 1.76, "fonte": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
-                    "nota": "média BC set/2026 (23,22% a.a.)"},
-    },
-    "consignado_clt": {
-        "2026-06": {"am": 3.40, "fonte": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
-                    "nota": "média BC jun/2026 do consignado privado citada como 3,4% a.m."},
-        "2026-09": {"am": 3.75, "fonte": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
-                    "nota": "média BC set/2026 do consignado do trabalhador privado (55,46% a.a.)"},
-    },
-    "consignado_servidor_publico": {
-        "2026-06": {"am": 2.20, "fonte": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
-                    "nota": "média BC jun/2026 do consignado público citada como 2,2% a.m. (arredondada)"},
-    },
+    "credito_pessoal_nao_consignado": medias_sgs(25464, {"2026-07": 6.42, "2026-09": 6.42}),
+    "aquisicao_veiculos": medias_sgs(25471, {
+        "2025-11": 2.01, "2026-06": 1.97, "2026-08": 1.97, "2026-09": 1.96,
+    }),
+    "consignado_inss": medias_sgs(25468, {"2026-06": 1.83, "2026-09": 1.76}),
+    "consignado_clt": medias_sgs(25466, {"2026-06": 3.66, "2026-09": 3.75}),
+    "consignado_servidor_publico": medias_sgs(25467, {"2026-06": 1.80, "2026-09": 1.81}),
+    "cartao_rotativo": medias_sgs(25477, {"2026-09": 15.29}),
+    "cartao_parcelado": medias_sgs(25478, {"2026-09": 9.37}),
+    "cheque_especial": medias_sgs(25463, {"2026-09": 7.53}),
 }
 
 # Dispersão observada entre instituições (ranking semanal do BC por instituição)

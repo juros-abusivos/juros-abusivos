@@ -79,14 +79,14 @@
     },
     "referencia_mercado": {
       "mes": "2026-06",
-      "media_bc_am": 2.2,
-      "media_bc_aa": 29.84,
-      "multiplo_da_media": 0.9,
-      "fonte_media": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
-      "nota_media": "média BC jun/2026 do consignado público citada como 2,2% a.m. (arredondada)",
-      "parcela_se_fosse_a_media": 667.24,
-      "pago_acima_da_media_total_previsto": 0.0,
-      "pago_acima_da_media_ate_ref": 0.0,
+      "media_bc_am": 1.8,
+      "media_bc_aa": 23.87,
+      "multiplo_da_media": 1.1,
+      "fonte_media": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25467/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+      "nota_media": "BC/SGS série 25467 (2026-06, % a.m.)",
+      "parcela_se_fosse_a_media": 581.18,
+      "pago_acima_da_media_total_previsto": 3656.64,
+      "pago_acima_da_media_ate_ref": 152.36,
       "data_referencia": "2026-11-10",
       "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
     }

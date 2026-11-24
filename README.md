@@ -142,6 +142,7 @@ JSON em `snake_case`, com enums como `"aquisicao_veiculos"`.
 ## Pendências conhecidas (ver `docs/BACKLOG.md`)
 
 - **Médias do SGS.** A série 20749 (veículos, % a.a.) está configurada. As demais modalidades usam as referências locais até a integração das séries mensais.
+- **Médias do SGS.** A API usa as séries mensais oficiais de oito modalidades. A semente guarda os meses dos contratos da demo e setembro de 2026, último mês publicado na consulta de 23/11/2026. Para meses mais recentes sem publicação, a resposta identifica o mês da média usada como aproximação.
 - **Desenrola 2.0:** a adesão estava prorrogada até 31/08/2026. Confirmar se houve nova prorrogação. Se não houve, a regra já responde "prazo encerrado".
 - **Cobertura do ranking offline.** O arquivo em `dados/mercado` contém o primeiro período com início em cada mês disponível da demo para cinco modalidades de pessoa física. A cobertura inclui novembro de 2025 e os meses de junho a outubro de 2026. A consulta à Olinda em 23/11/2026 retornou uma lista vazia para novembro de 2026.
 - **Extração real e OCR** ainda não foram medidos. É o item P1 do backlog.

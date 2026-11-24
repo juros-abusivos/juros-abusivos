@@ -6,7 +6,7 @@
 | ID | Taxa efetiva a.m. | CET real a.a. | x média | R$ acima da média (total) | Sinais | Resultado |
 |---|---|---|---|---|---|---|
 | CTR-001 | 5.79% | 117.34% | 0.90 | 0.00 | limpo | OK |
-| CTR-002 | 3.89% | 73.77% | 1.97 | 35994.72 | avaliacao_sem_laudo, cet_declarado_menor_que_real, seguro_sem_opcao, taxa_1_5x_media | OK |
+| CTR-002 | 3.89% | 73.77% | 1.97 | 36046.08 | avaliacao_sem_laudo, cet_declarado_menor_que_real, seguro_sem_opcao, taxa_1_5x_media | OK |
 | CTR-003 | 1.95% | 28.11% | 1.11 | 1165.08 | acima_teto_inss, margem_consignavel_excedida | OK |
 | CTR-004 | 4.19% | 71.25% | 0.65 | 0.00 | limpo | OK |
 | CTR-005 | 2.35% | 40.85% | 0.37 | 0.00 | limpo | OK |
@@ -17,24 +17,24 @@
 | CTR-010 | 5.20% | 90.84% | 0.81 | 0.00 | capitalizacao_nao_pactuada | OK |
 | CTR-011 | 11.90% | 324.09% | 1.85 | 471.80 | iof_acima_do_legal, taxa_1_5x_media | OK |
 | CTR-012 | 0.89% | 15.19% | 0.45 | 0.00 | limpo | OK |
-| CTR-013 | 0.59% | 13.48% | 0.30 | 0.00 | avaliacao_em_zero_km | OK |
+| CTR-013 | 0.59% | 13.48% | 0.29 | 0.00 | avaliacao_em_zero_km | OK |
 | CTR-014 | 1.89% | 32.03% | 0.96 | 0.00 | limpo | OK |
-| CTR-015 | 2.05% | 31.84% | 1.03 | 1474.80 | limpo | OK |
-| CTR-016 | 3.15% | 59.84% | 1.60 | 17126.88 | servico_acessorio_embutido, taxa_1_5x_media | OK |
-| CTR-017 | 4.35% | 79.37% | 2.19 | 40987.80 | taxa_2x_media | OK |
+| CTR-015 | 2.05% | 31.84% | 1.02 | 923.40 | limpo | OK |
+| CTR-016 | 3.15% | 59.84% | 1.60 | 17154.24 | servico_acessorio_embutido, taxa_1_5x_media | OK |
+| CTR-017 | 4.35% | 79.37% | 2.16 | 40617.00 | taxa_2x_media | OK |
 | CTR-018 | 1.62% | 24.86% | 0.82 | 0.00 | limpo | OK |
-| CTR-019 | 2.69% | 45.08% | 1.36 | 10399.20 | limpo | OK |
-| CTR-020 | 1.79% | 25.64% | 0.99 | 0.00 | limpo | OK |
+| CTR-019 | 2.69% | 45.08% | 1.37 | 10427.04 | limpo | OK |
+| CTR-020 | 1.79% | 25.64% | 0.98 | 0.00 | limpo | OK |
 | CTR-021 | 1.72% | 24.46% | 0.98 | 0.00 | limpo | OK |
 | CTR-022 | 1.85% | 29.35% | 1.05 | 262.08 | cet_declarado_menor_que_real, seguro_sem_opcao | OK |
-| CTR-023 | 1.66% | 23.68% | 0.92 | 0.00 | limpo | OK |
-| CTR-024 | 2.05% | 29.67% | 1.14 | 1254.96 | acima_teto_inss, cet_declarado_menor_que_real, taxa_efetiva_divergente | OK |
+| CTR-023 | 1.66% | 23.68% | 0.91 | 0.00 | limpo | OK |
+| CTR-024 | 2.05% | 29.67% | 1.12 | 1107.12 | acima_teto_inss, cet_declarado_menor_que_real, taxa_efetiva_divergente | OK |
 | CTR-025 | 4.79% | 82.88% | 1.28 | 1134.24 | limpo | OK |
-| CTR-026 | 2.95% | 45.93% | 0.87 | 0.00 | limpo | OK |
-| CTR-027 | 4.60% | 85.52% | 1.35 | 4671.36 | margem_consignavel_excedida, seguro_sem_opcao | OK |
+| CTR-026 | 2.95% | 45.93% | 0.81 | 0.00 | limpo | OK |
+| CTR-027 | 4.60% | 85.52% | 1.26 | 3691.80 | margem_consignavel_excedida, seguro_sem_opcao | OK |
 | CTR-028 | 3.49% | 57.56% | 0.93 | 0.00 | limpo | OK |
-| CTR-029 | 1.98% | 28.46% | 0.90 | 0.00 | limpo | OK |
-| CTR-030 | 2.15% | 31.44% | 0.98 | 0.00 | limpo | OK |
+| CTR-029 | 1.98% | 28.46% | 1.10 | 3656.64 | limpo | OK |
+| CTR-030 | 2.15% | 31.44% | 1.19 | 2905.20 | limpo | OK |
 
 | Sinal | VP | FP | FN |
 |---|---|---|---|

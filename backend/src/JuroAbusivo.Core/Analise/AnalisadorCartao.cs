@@ -7,7 +7,7 @@ namespace JuroAbusivo.Core.Analise;
 /// <summary>
 /// Taxas e limites do cartão. Ficam em appsettings ("Cartao") para trocar pelas médias do BC sem recompilar.
 /// Padrão: médias PF de set/2026, as mesmas do gerador de faturas sintéticas (dados/sinteticos/gerador/faturas.py).
-/// Rotativo e parcelamento ainda precisam ser confirmados no SGS (BACKLOG 3-2).
+/// As médias de rotativo, parcelamento, crédito pessoal e consignado CLT são do SGS de setembro de 2026.
 /// </summary>
 public sealed record ParametrosCartao
 {

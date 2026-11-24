@@ -3,61 +3,92 @@
     "credito_pessoal_nao_consignado": {
       "2026-07": {
         "am": 6.42,
-        "fonte": "https://valorfinal.com.br/guia/taxa-de-juros-emprestimo-pessoal",
-        "nota": "média BC jul/2026 (110,95% a.a.)"
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25464/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25464 (2026-07, % a.m.)"
       },
       "2026-09": {
         "am": 6.42,
-        "fonte": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
-        "nota": "média BC set/2026 (110,94% a.a.)"
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25464/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25464 (2026-09, % a.m.)"
       }
     },
     "aquisicao_veiculos": {
       "2025-11": {
-        "am": 1.986,
-        "fonte": "https://motorshow.com.br/financiamento-carros-recorde-2025",
-        "nota": "média BC nov/2025: 26,61% a.a."
+        "am": 2.01,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25471/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25471 (2025-11, % a.m.)"
       },
       "2026-06": {
-        "am": 1.972,
-        "fonte": "https://oespecialista.safra.com.br/analise/credito-veiculos-junho-2026-localiza-movida/",
-        "nota": "média BC jun/2026: 26,4% a.a."
+        "am": 1.97,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25471/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25471 (2026-06, % a.m.)"
       },
       "2026-08": {
-        "am": 1.973,
-        "fonte": "https://garagem360.com.br/?p=321743",
-        "nota": "média BC ago/2026: 26,42% a.a. (série SGS 20749)"
+        "am": 1.97,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25471/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25471 (2026-08, % a.m.)"
+      },
+      "2026-09": {
+        "am": 1.96,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25471/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25471 (2026-09, % a.m.)"
       }
     },
     "consignado_inss": {
       "2026-06": {
-        "am": 1.8,
-        "fonte": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
-        "nota": "média BC jun/2026 citada como 1,8% a.m. (arredondada)"
+        "am": 1.83,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25468/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25468 (2026-06, % a.m.)"
       },
       "2026-09": {
         "am": 1.76,
-        "fonte": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
-        "nota": "média BC set/2026 (23,22% a.a.)"
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25468/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25468 (2026-09, % a.m.)"
       }
     },
     "consignado_clt": {
       "2026-06": {
-        "am": 3.4,
-        "fonte": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
-        "nota": "média BC jun/2026 do consignado privado citada como 3,4% a.m."
+        "am": 3.66,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25466/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25466 (2026-06, % a.m.)"
       },
       "2026-09": {
         "am": 3.75,
-        "fonte": "https://rankia.com.br/rotativo-cartao-451-ao-ano-divida-recorde-97-bilhoes-novas-regras-bc/",
-        "nota": "média BC set/2026 do consignado do trabalhador privado (55,46% a.a.)"
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25466/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25466 (2026-09, % a.m.)"
       }
     },
     "consignado_servidor_publico": {
       "2026-06": {
-        "am": 2.2,
-        "fonte": "https://www.creditas.com/exponencial/qual-banco-tem-a-menor-taxa-de-juros-para-emprestimo",
-        "nota": "média BC jun/2026 do consignado público citada como 2,2% a.m. (arredondada)"
+        "am": 1.8,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25467/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25467 (2026-06, % a.m.)"
+      },
+      "2026-09": {
+        "am": 1.81,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25467/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25467 (2026-09, % a.m.)"
+      }
+    },
+    "cartao_rotativo": {
+      "2026-09": {
+        "am": 15.29,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25477/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25477 (2026-09, % a.m.)"
+      }
+    },
+    "cartao_parcelado": {
+      "2026-09": {
+        "am": 9.37,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25478/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25478 (2026-09, % a.m.)"
+      }
+    },
+    "cheque_especial": {
+      "2026-09": {
+        "am": 7.53,
+        "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25463/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+        "nota": "BC/SGS série 25463 (2026-09, % a.m.)"
       }
     }
   },

@@ -88,14 +88,14 @@
     },
     "referencia_mercado": {
       "mes": "2025-11",
-      "media_bc_am": 1.986,
-      "media_bc_aa": 26.62,
-      "multiplo_da_media": 1.03,
-      "fonte_media": "https://motorshow.com.br/financiamento-carros-recorde-2025",
-      "nota_media": "média BC nov/2025: 26,61% a.a.",
-      "parcela_se_fosse_a_media": 1561.87,
-      "pago_acima_da_media_total_previsto": 1474.8,
-      "pago_acima_da_media_ate_ref": 270.38,
+      "media_bc_am": 2.01,
+      "media_bc_aa": 26.97,
+      "multiplo_da_media": 1.02,
+      "fonte_media": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25471/dados?formato=json&dataInicial=01/11/2025&dataFinal=30/09/2026",
+      "nota_media": "BC/SGS série 25471 (2025-11, % a.m.)",
+      "parcela_se_fosse_a_media": 1571.06,
+      "pago_acima_da_media_total_previsto": 923.4,
+      "pago_acima_da_media_ate_ref": 169.29,
       "data_referencia": "2026-11-10",
       "aviso": "Diferença em relação à média de mercado é informativa. Não é veredito jurídico de abusividade."
     }

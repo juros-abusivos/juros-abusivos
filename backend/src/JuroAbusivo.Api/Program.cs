@@ -171,6 +171,12 @@ api.MapPost("/cartao/analisar", (PedidoAnaliseCartao p, AnalisadorCartao analisa
         ? Results.BadRequest(new { titulo = "Faturas inválidas", erros })
         : Results.Ok(analisador.Analisar(p.Emissor, p.Faturas)));
 
+// E5 — detector de golpe
+api.MapPost("/golpe/analisar", (PedidoAnaliseGolpe p) =>
+    string.IsNullOrWhiteSpace(p.Mensagem)
+        ? Results.BadRequest(new { erro = "Informe a mensagem que você recebeu." })
+        : Results.Ok(AnalisadorGolpe.Analisar(p.Mensagem)));
+
 app.Run();
 
 static List<string> ErrosFaturas(PedidoAnaliseCartao p)
@@ -196,5 +202,6 @@ static IResult ModalidadeInvalida(string valor) =>
 
 public sealed record PedidoAnalise(ContratoExtraido Contrato, DateOnly? DataReferencia);
 public sealed record PedidoDesenrola(DividaParaDesenrola Divida, double RendaMensal, DateOnly? Hoje);
+public sealed record PedidoAnaliseGolpe(string? Mensagem);
 
 public partial class Program; // para testes de integração (WebApplicationFactory)
