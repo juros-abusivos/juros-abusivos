@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { api, NOME_MODALIDADE, type TaxaInstituicao } from '../../api'
 import { ListaSinais, Passos } from '../../componentes/comuns'
-import { ComposicaoTotal, FaixaBancos } from '../../componentes/graficos'
+import { ComposicaoTotal, FaixaBancos, ParcelaVsMedia } from '../../componentes/graficos'
 import { useEstado } from '../../estado'
 import { brl, mesExtenso, pct, vezes } from '../../formato'
 
@@ -66,6 +66,13 @@ export function ResultadoContrato() {
           )}
         </div>
       </section>
+
+      {m && (
+        <section className="secao">
+          <h2>Sua parcela × parcela na média</h2>
+          <ParcelaVsMedia sua={c.valor_parcela} media={m.parcela_se_fosse_media} mes={mesExtenso(m.mes)} />
+        </section>
+      )}
 
       {m && (
         <section className="secao">

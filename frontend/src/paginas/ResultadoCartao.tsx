@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ListaSinais, Passos, Simulado } from '../componentes/comuns'
+import { ListaSinais, Passos } from '../componentes/comuns'
 import { BarrasCusto, ColunasFaturas } from '../componentes/graficos'
 import { useEstado } from '../estado'
 import { brl, mesExtenso, pct } from '../formato'
@@ -26,7 +26,6 @@ export function ResultadoCartao() {
   return (
     <div className="coluna">
       <Passos atual={2} nomes={['Envie as faturas', 'Confira', 'Entenda']} />
-      <Simulado simulado={a.simulado} />
 
       <section className="recibo" aria-labelledby="recibo-titulo">
         <p className="recibo__origem">Cartão {a.emissor}, {fs.length} faturas de {mesExtenso(fs[0].mes)} a {mesExtenso(fs[fs.length - 1].mes)}</p>

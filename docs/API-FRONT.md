@@ -1,12 +1,6 @@
 # API usada pelo frontend
 
-O frontend chama tudo por `frontend/src/api/index.ts`. Desde 24/11, **todos os grupos vão para o backend por padrão**. `VITE_APIS_REAIS` não é mais necessária e é ignorada.
-
-Os grupos `cartao`, `documentos`, `superendividamento` e `golpe` ainda têm um mock no navegador (`frontend/src/api/mocks/`), com lógica próxima da real, para mexer na tela sem depender do backend. Com ele, a tela mostra "Resultado simulado":
-
-```bash
-VITE_APIS_MOCK=cartao npm run dev          # força o mock de um grupo (ou VITE_APIS_MOCK=todas)
-```
+O frontend chama tudo por `frontend/src/api/index.ts`, sempre no backend. Os mocks do navegador (`frontend/src/api/mocks/`) e a variável `VITE_APIS_REAIS` foram removidos em 28/11/2026, quando todos os grupos passaram a existir na API.
 
 Contratos, saídas, mercado e mapa não têm mock: sempre precisam da API.
 
@@ -29,13 +23,13 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 | POST | `/api/cartao/analisar` | Cartão (resultado) |
 | POST | `/api/superendividamento/plano` | Plano de superendividamento |
 | POST | `/api/golpe/analisar` | É golpe? |
-| POST | `/api/documentos` | Documento pronto |
+| POST | `/api/documentos` | Documento pronto (seguro, tarifas, SAC, Consumidor.gov.br, cartão, plano) |
 
-> Cartão: o grupo inteiro existe desde 18/11. `exemplos` e `analisar` batem com o mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
+> Cartão: o grupo inteiro existe desde 18/11. `exemplos` e `analisar` batem com o antigo mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
 
 > Correção feita em 14/11: `media` e `ranking` não aceitavam a modalidade em snake_case na query (o binder de query string ignora o conversor JSON e respondia 500). Agora o parse é manual e uma modalidade desconhecida responde 400.
 
-## Contrato de cada grupo
+## Grupos que nasceram como mock no navegador (todos implementados)
 
 ### Grupo `cartao` — espaço E3
 
@@ -70,14 +64,14 @@ Regras (as mesmas do mock):
 
 ### Grupo `documentos` — espaço E4
 
-**POST `/api/documentos`** `PedidoDocumento` → `Documento` · **implementado** (`Core/Saidas/Documentos.cs`, testes em `DocumentosTests`)
+**POST `/api/documentos`** `PedidoDocumento` → `Documento` · **implementado** (`Core/Saidas/Documentos.cs`)
 
-Faltando o que o tipo precisa (tabela abaixo), responde 400 com `{ titulo, erros[] }`. Além da tabela, o backend recusa: `estorno_tarifa` sem sinal de tarifa com valor, `reclamacao_sac` sem sinal de cálculo e `contestacao_cartao` com o teto não ultrapassado. Diferenças em relação ao mock:
-- Dois sinais da mesma tarifa (`avaliacao_sem_laudo` e `avaliacao_em_zero_km`) viram um item só, e o total do estorno não soma a tarifa duas vezes.
-- O cancelamento do seguro só diz "sem termo separado e sem opção de recusa" quando o contrato não tem termo apartado, que é o mesmo critério do sinal `seguro_sem_opcao`.
-- No plano, a dívida `fora_do_plano` aparece no anexo como "Fora do plano (garantia real)", com a parcela atual mantida.
-- Sinais de cálculo pelo prefixo, como diz a tabela (`cet_*`, `iof_*`, `capitalizacao_*`, `margem_*`, mais `taxa_efetiva_divergente` e `acima_teto_inss`).
-- O plano não pede resposta em 10 dias, porque vai ao Procon ou à Defensoria, para uma audiência.
+Regras que os testes conferem (`DocumentosApiTests` e `DocumentosTests`):
+- Nenhum texto diz "abusivo" nem "ilegal"; quem escreve ao banco ou ao emissor pede resposta em 10 dias; toda orientação lembra de continuar pagando. O plano vai ao Procon ou à Defensoria, para audiência, e por isso não pede prazo de resposta.
+- Um item por tarifa no estorno: dois sinais sobre a mesma tarifa (`avaliacao_sem_laudo` e `avaliacao_em_zero_km`) viram um item só, e o total não soma a tarifa duas vezes.
+- O cancelamento do seguro só diz "sem termo de adesão separado" quando o contrato não tem termo apartado, o mesmo critério do sinal `seguro_sem_opcao`.
+- No plano viável, o valor proposto é a soma das parcelas (saldo ÷ prazo), igual à observação "As parcelas somam…"; no inviável, é o disponível.
+- Cada dado pessoal tem o seu marcador (`[seu CPF]`, `[protocolo do SAC]`…): a tela vira cada marcador num campo e troca todas as ocorrências.
 
 ```json
 { "tipo": "cancelamento_seguro", "contrato": {...}, "analise": {...}, "cartao": null, "plano": null }
@@ -92,7 +86,14 @@ Faltando o que o tipo precisa (tabela abaixo), responde 400 com `{ titulo, erros
 | `contestacao_cartao` | análise de cartão | `teto_rotativo_ultrapassado` |
 | `plano_superendividamento` | plano | depois de montar o plano |
 
-Regras de redação: o documento é do próprio consumidor, não é petição. Nunca diz "abusivo" nem "ilegal". Cita a norma. Pede resposta em 10 dias. Lembra de continuar pagando. Deixa entre colchetes os campos pessoais (`[seu nome completo]`, `[seu CPF]`): a tela os grifa e o usuário preenche antes de baixar o PDF. O PDF é gerado pelo navegador (`window.print` com CSS de impressão), então o backend só precisa devolver o texto.
+Regras de redação: o documento é do próprio consumidor, não é petição. Nunca diz "abusivo" nem "ilegal". Cita a norma. Pede resposta em 10 dias. Lembra de continuar pagando. Deixa entre colchetes os campos pessoais (`[seu nome completo]`, `[seu CPF]`, `[seu telefone e e-mail]`, `[protocolo do SAC]`, `[protocolo da Ouvidoria]`): a tela cria um campo de formulário para cada marcador distinto e troca todas as ocorrências pelo valor digitado. O texto do documento é só leitura. Por isso, **dois dados diferentes nunca podem usar o mesmo marcador**. Um marcador novo vira, sozinho, um campo de texto com o próprio nome como rótulo; para ter rótulo, dica ou máscara, cadastre-o em `CONHECIDOS` (`frontend/src/paginas/Documento.tsx`). O PDF é gerado pelo navegador (`window.print` com CSS de impressão), então o backend só precisa devolver o texto.
+
+Diferenças em relação ao mock, de propósito:
+- **400 quando falta o dado ou o motivo.** Além do que a tabela pede, o backend recusa `estorno_tarifa` sem sinal de tarifa com valor no contrato, `reclamacao_sac` sem sinal de cálculo e `contestacao_cartao` com o teto não ultrapassado. A resposta é `{ titulo, erros[] }`.
+- **Estorno soma cada tarifa uma vez**, mesmo que dois sinais apontem a mesma tarifa.
+- **Memória de cálculo** ganha a linha do IOF quando o cobrado passa do Decreto 6.306/2007.
+- **Plano:** as dívidas com `fora_do_plano` aparecem no anexo como "fora do plano" e num parágrafo com a base (CDC art. 104-A, § 1º), em vez de uma proposta nova.
+- **Contestação do cartão:** a orientação final pede para continuar pagando ao menos o mínimo da fatura.
 
 ### Grupo `superendividamento` — espaço E4
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { api, type ConjuntoFaturas, type FaturaExtraida } from '../api'
-import { Avisos, Carregando, Erro, Passos, Simulado, useChamada } from '../componentes/comuns'
+import { Avisos, Carregando, Erro, Passos, useChamada } from '../componentes/comuns'
 import { useEstado } from '../estado'
 import { brl, mesCurto } from '../formato'
 
@@ -10,7 +10,6 @@ export function Cartao() {
   const navegar = useNavigate()
   const { carregando, erro, rodar } = useChamada()
   const [exemplos, setExemplos] = useState<ConjuntoFaturas[]>([])
-  const [simulado, setSimulado] = useState(false)
   const atual = estado.cartao
 
   useEffect(() => {
@@ -23,7 +22,6 @@ export function Cartao() {
   const enviar = async (arquivos: File[]) => {
     const r = await rodar(() => api.extrairFaturas(arquivos))
     if (!r) return
-    setSimulado(!!r.simulado)
     const escaneada = 'Pelo menos uma fatura é escaneada e foi lida como imagem. Confira os valores com mais atenção.'
     usar(r.emissor, r.faturas, r.metodo === 'llm_imagem' ? [escaneada, ...r.avisos] : r.avisos)
   }
@@ -72,7 +70,6 @@ export function Cartao() {
       {atual && (
         <section className="secao">
           <h2>Confira as faturas de {atual.emissor}</h2>
-          <Simulado simulado={simulado} />
           <Avisos avisos={atual.avisos} />
           <div className="tabela-rolagem">
             <table>

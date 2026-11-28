@@ -22,11 +22,6 @@ export const NOME_MODALIDADE: Record<Modalidade, string> = {
   cheque_especial: 'Cheque especial',
 }
 
-/** Marca respostas geradas pelo mock do frontend (a tela mostra um aviso discreto). */
-export interface Simulavel {
-  simulado?: boolean
-}
-
 // ---------------------------------------------------------------- contrato (existe no backend)
 
 export interface Contrato {
@@ -125,12 +120,18 @@ export interface DividaDesenrola {
   dias_em_atraso: number
 }
 
+export interface SituacaoDesenrola {
+  aberto: boolean
+  prazo_adesao: string
+  verificado_em: string
+}
+
 export interface ResultadoElegibilidade {
   elegivel: boolean
   motivos: string[]
 }
 
-// ---------------------------------------------------------------- cartão (E3, existe no backend)
+// ---------------------------------------------------------------- cartão (E3)
 
 export interface FaturaExtraida {
   /** Mês de referência, "AAAA-MM". */
@@ -159,7 +160,7 @@ export interface ConjuntoFaturas {
   faturas: FaturaExtraida[]
 }
 
-export interface ResultadoExtracaoFaturas extends Simulavel {
+export interface ResultadoExtracaoFaturas {
   emissor: string
   faturas: FaturaExtraida[]
   avisos: string[]
@@ -179,7 +180,7 @@ export interface SaidaCartao {
   recomendada: boolean
 }
 
-export interface AnaliseCartao extends Simulavel {
+export interface AnaliseCartao {
   emissor: string
   saldo_atual: number
   teto: {
@@ -204,7 +205,7 @@ export interface AnaliseCartao extends Simulavel {
   sinais: Sinal[]
 }
 
-// ---------------------------------------------------------------- documentos (E4, existe no backend)
+// ---------------------------------------------------------------- documentos (E4)
 
 export type TipoDocumento =
   | 'cancelamento_seguro'
@@ -222,7 +223,7 @@ export interface PedidoDocumento {
   plano?: PlanoSuperendividamento | null
 }
 
-export interface Documento extends Simulavel {
+export interface Documento {
   tipo: TipoDocumento
   titulo: string
   destinatario: string
@@ -232,7 +233,7 @@ export interface Documento extends Simulavel {
   orientacoes: string[]
 }
 
-// ---------------------------------------------------------------- superendividamento (E4, existe no backend)
+// ---------------------------------------------------------------- superendividamento (E4)
 
 export interface DividaPlano {
   credor: string
@@ -248,7 +249,7 @@ export interface PedidoPlano {
   prazo_max_meses?: number
 }
 
-export interface PlanoSuperendividamento extends Simulavel {
+export interface PlanoSuperendividamento {
   renda_mensal: number
   despesas_essenciais: number
   minimo_existencial: number
@@ -264,7 +265,7 @@ export interface PlanoSuperendividamento extends Simulavel {
 
 // ---------------------------------------------------------------- detector de golpe (E5)
 
-export interface AnaliseGolpe extends Simulavel {
+export interface AnaliseGolpe {
   risco: 'alto' | 'medio' | 'baixo'
   alertas: { codigo: string; trecho: string; explicacao: string; gravidade: Gravidade }[]
   recomendacoes: string[]

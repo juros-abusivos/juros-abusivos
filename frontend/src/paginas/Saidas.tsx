@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { api, NOME_MODALIDADE, type Modalidade, type ResultadoElegibilidade } from '../api'
+import { api, NOME_MODALIDADE, type Modalidade, type ResultadoElegibilidade, type SituacaoDesenrola } from '../api'
 import { Carregando, Erro, useChamada } from '../componentes/comuns'
 import { NumInput } from '../componentes/NumInput'
 import { useEstado } from '../estado'
-import { brl, hojeIso } from '../formato'
+import { brl, data, hojeIso } from '../formato'
 
 const MODALIDADES_DESENROLA: Modalidade[] = ['cartao_rotativo', 'cartao_parcelado', 'cheque_especial', 'credito_pessoal_nao_consignado', 'aquisicao_veiculos', 'consignado_inss']
 
@@ -17,6 +17,11 @@ export function Saidas() {
   const [atraso, setAtraso] = useState<number | null>(120)
   const [renda, setRenda] = useState<number | null>(3000)
   const [resultado, setResultado] = useState<ResultadoElegibilidade | null>(null)
+  const [situacao, setSituacao] = useState<SituacaoDesenrola | null>(null)
+
+  useEffect(() => {
+    api.situacaoDesenrola().then(setSituacao).catch(() => setSituacao(null))
+  }, [])
 
   const verificar = async () => {
     const r = await rodar(() => api.desenrola({ modalidade, data_contratacao: dataContratacao, dias_em_atraso: atraso ?? 0 }, renda ?? 0, hojeIso()))
@@ -45,19 +50,22 @@ export function Saidas() {
       </section>
 
       <section className="secao" aria-labelledby="s-desenrola">
-        <h2 id="s-desenrola">Desenrola</h2>
-        <p>
-          <strong>Desenrola 2.0: encerrado.</strong> A adesão terminou em 31/08/2026, quando a medida provisória perdeu a validade. Abaixo você
-          ainda pode ver se a sua dívida se encaixava nas regras.
-        </p>
-        <p>
-          <strong>Desenrola 3.0: ainda sem inscrição para o consumidor.</strong> Criado em 25/09/2026 (MP 1.393), vale para dívidas de menos de
-          R$ 10 mil que naquela data tinham mais de 720 e menos de 1.645 dias de atraso. Primeiro o governo compra as dívidas dos credores; a renegociação com as pessoas está prevista
-          para fevereiro de 2027 e depende do Congresso. Desconfie de quem cobrar para inscrever você.{' '}
-          <a href="https://www12.senado.leg.br/noticias/materias/2026/09/28/desenrola-brasil-3-0-ja-esta-em-vigor-veja-como-funciona" target="_blank" rel="noreferrer">
-            Como funciona (Senado)
-          </a>
-        </p>
+        <h2 id="s-desenrola">Desenrola 2.0</h2>
+        {situacao && !situacao.aberto ? (
+          <div className="painel">
+            <p>
+              <strong>A adesão terminou em {data(situacao.prazo_adesao)}.</strong> O programa dava desconto para dívidas antigas em atraso de quem
+              ganha até 5 salários mínimos. Até {data(situacao.verificado_em)}, não houve nova prorrogação.
+            </p>
+            <p>
+              Se a sua dívida se encaixava, ainda vale procurar o credor: muitos mantêm ofertas de renegociação. Para dívidas que não cabem mais na
+              renda, o plano de superendividamento logo abaixo é o caminho.
+            </p>
+            <p className="apoio">Desconfie de quem cobra para "inscrever" você no Desenrola: a adesão sempre foi gratuita.</p>
+          </div>
+        ) : (
+        <>
+        <p>Desconto para dívidas antigas em atraso de quem ganha até 5 salários mínimos. Veja se a sua dívida se encaixa.</p>
         <div className="painel">
           <div className="grade">
             <label>Tipo de dívida
@@ -91,6 +99,16 @@ export function Saidas() {
             </div>
           )}
         </div>
+        </>
+        )}
+        <p style={{ marginTop: 16 }}>
+          <strong>E o Desenrola 3.0?</strong> Criado em 25/09/2026 (MP 1.393), vale para dívidas de menos de R$ 10 mil que naquela data tinham
+          mais de 720 e menos de 1.645 dias de atraso. Ainda não há inscrição para o consumidor: primeiro o governo compra as dívidas dos credores, e a
+          renegociação com as pessoas está prevista para fevereiro de 2027, se o Congresso aprovar a medida.{' '}
+          <a href="https://www12.senado.leg.br/noticias/materias/2026/09/28/desenrola-brasil-3-0-ja-esta-em-vigor-veja-como-funciona" target="_blank" rel="noreferrer">
+            Como funciona (Senado)
+          </a>
+        </p>
       </section>
 
       <section className="secao" aria-labelledby="s-super">

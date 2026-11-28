@@ -1,9 +1,6 @@
 using JuroAbusivo.Core.Modelos;
-using static JuroAbusivo.Core.Formato;
 
 namespace JuroAbusivo.Core.Saidas;
-
-// Espaço E4 — documento pronto. Formato igual a Documento e PedidoDocumento em frontend/src/api/tipos.ts.
 
 public enum TipoDocumento
 {
@@ -15,7 +12,6 @@ public enum TipoDocumento
     PlanoSuperendividamento,
 }
 
-/// <summary>O que a tela já tem em mãos: o contrato e a análise, a análise do cartão ou o plano.</summary>
 public sealed record PedidoDocumento(
     TipoDocumento Tipo,
     ContratoExtraido? Contrato = null,
@@ -23,11 +19,10 @@ public sealed record PedidoDocumento(
     AnaliseCartao? Cartao = null,
     PlanoSuperendividamento? Plano = null);
 
-/// <param name="Linhas">Pares [rótulo, valor]; no JSON, uma lista de listas de duas strings.</param>
+/// <param name="Linhas">Pares [rótulo, valor]; no JSON, um array de dois elementos (como em tipos.ts).</param>
 public sealed record AnexoDocumento(string Titulo, IReadOnlyList<string[]> Linhas);
 
-/// <param name="Paragrafos">Corpo do documento. Campos pessoais ficam entre colchetes ([seu CPF]) e a tela os grifa.</param>
-/// <param name="Orientacoes">Como e onde enviar. Não entram no PDF.</param>
+/// <summary>Formato de Documento em frontend/src/api/tipos.ts. O PDF é gerado pelo navegador (window.print).</summary>
 public sealed record Documento(
     TipoDocumento Tipo,
     string Titulo,
@@ -38,19 +33,18 @@ public sealed record Documento(
     IReadOnlyList<string> Orientacoes);
 
 /// <summary>
-/// Monta o texto dos documentos que o próprio consumidor envia: pedido ao SAC e à Ouvidoria, reclamação no
-/// Consumidor.gov.br, contestação do cartão e proposta de plano da Lei 14.181. O PDF é gerado pelo navegador.
-/// Regras de redação (testadas em DocumentosTests): não é petição; nunca diz "abusivo" nem "ilegal"; cita a norma;
-/// pede resposta em 10 dias; lembra de continuar pagando; deixa os campos pessoais entre colchetes.
-/// Todo número vem do contrato, da análise ou do plano, já calculados por código.
+/// E4 — documento pronto para o consumidor enviar ao SAC, à Ouvidoria, ao Consumidor.gov.br ou ao Procon.
+/// Regras de redação: o documento é do próprio consumidor, não é petição; nunca diz "abusivo" nem "ilegal";
+/// cita a norma; pede resposta em 10 dias; lembra de continuar pagando; deixa entre colchetes os campos
+/// pessoais. A tela transforma cada marcador distinto ("[seu CPF]") num campo de formulário e substitui
+/// todas as ocorrências; por isso dois dados diferentes nunca podem usar o mesmo marcador. Os números vêm do contrato e da análise; nada é calculado aqui
+/// além de somas de valores já impressos.
 /// </summary>
 public static class Documentos
 {
-    public const string Nome = "[seu nome completo]";
-    public const string Cpf = "[seu CPF]";
-    public const string Contato = "[seu telefone e e-mail]";
-
-    private const string PrazoResposta = "Peço resposta por escrito em até 10 dias.";
+    private const string NomeCliente = "[seu nome completo]";
+    private const string Cpf = "[seu CPF]";
+    private const string Contato = "[seu telefone e e-mail]";
 
     private static readonly string[] OrientacoesBanco =
     [
@@ -60,7 +54,7 @@ public static class Documentos
         "Continue pagando as parcelas enquanto a reclamação estiver em andamento.",
     ];
 
-    private static readonly Dictionary<string, string> NomeTarifa = new()
+    private static readonly Dictionary<string, string> NomesTarifa = new()
     {
         [TiposTarifa.Cadastro] = "tarifa de cadastro",
         [TiposTarifa.Avaliacao] = "tarifa de avaliação do bem",
@@ -69,7 +63,7 @@ public static class Documentos
         [TiposTarifa.Assistencia] = "assistência 24h",
     };
 
-    /// <summary>Sinal da análise → tarifa que ele questiona. Dois sinais da mesma tarifa viram um item só.</summary>
+    /// <summary>Sinal de tarifa → chave da tarifa no contrato.</summary>
     public static readonly IReadOnlyDictionary<string, string> TarifaPorSinal = new Dictionary<string, string>
     {
         ["avaliacao_sem_laudo"] = TiposTarifa.Avaliacao,
@@ -79,48 +73,33 @@ public static class Documentos
         ["servico_acessorio_embutido"] = TiposTarifa.Assistencia,
     };
 
-    /// <summary>Sinais de cálculo: os que pedem a revisão da conta ao banco (docs/API-FRONT.md).</summary>
-    public static bool EhSinalDeCalculo(string codigo) =>
-        codigo.StartsWith("cet_", StringComparison.Ordinal) || codigo == "taxa_efetiva_divergente"
-        || codigo.StartsWith("iof_", StringComparison.Ordinal) || codigo.StartsWith("capitalizacao_", StringComparison.Ordinal)
-        || codigo == "acima_teto_inss" || codigo.StartsWith("margem_", StringComparison.Ordinal);
+    public static readonly IReadOnlyList<string> SinaisDeCalculo =
+    [
+        "cet_declarado_menor_que_real", "taxa_efetiva_divergente", "iof_acima_do_legal",
+        "capitalizacao_nao_pactuada", "acima_teto_inss", "margem_consignavel_excedida",
+    ];
 
-    /// <summary>O que falta no pedido para montar o documento. Lista vazia = dá para gerar.</summary>
+    /// <summary>O que falta no pedido para gerar o documento. Lista vazia = pode gerar.</summary>
     public static IReadOnlyList<string> Validar(PedidoDocumento p)
     {
-        var erros = new List<string>();
-        void Precisa(bool ok, string o) { if (!ok) erros.Add($"Para gerar este documento é preciso {o}."); }
-        switch (p.Tipo)
+        string? falta = p.Tipo switch
         {
-            case TipoDocumento.CancelamentoSeguro:
-                Precisa(p.Contrato?.Seguro is { Premio: > 0 }, "um contrato com seguro");
-                break;
-            case TipoDocumento.EstornoTarifa:
-                Precisa(p.Contrato is not null && p.Analise is not null, "um contrato analisado");
-                if (p.Contrato is not null && p.Analise is not null && TarifasQuestionadas(p.Contrato, p.Analise).Count == 0)
-                    erros.Add("A análise não apontou nenhuma tarifa para pedir o estorno.");
-                break;
-            case TipoDocumento.ReclamacaoSac:
-                Precisa(p.Contrato is not null && p.Analise is not null, "um contrato analisado");
-                if (p.Analise is not null && !p.Analise.Sinais.Any(s => EhSinalDeCalculo(s.Codigo)))
-                    erros.Add("A análise não apontou divergência de cálculo para pedir a revisão.");
-                break;
-            case TipoDocumento.ReclamacaoConsumidorGov:
-                Precisa(p.Contrato is not null, "um contrato");
-                break;
-            case TipoDocumento.ContestacaoCartao:
-                Precisa(p.Cartao is not null, "uma análise de cartão");
-                if (p.Cartao is { Teto.Ultrapassou: false })
-                    erros.Add("Os encargos deste cartão não passaram do teto de 100%: não há o que contestar.");
-                break;
-            case TipoDocumento.PlanoSuperendividamento:
-                Precisa(p.Plano is not null, "um plano montado");
-                break;
-            default:
-                erros.Add($"Tipo de documento desconhecido: {p.Tipo}.");
-                break;
-        }
-        return erros;
+            TipoDocumento.CancelamentoSeguro when p.Contrato?.Seguro is not { Premio: > 0 } => "um contrato com seguro",
+            TipoDocumento.EstornoTarifa or TipoDocumento.ReclamacaoSac when p.Contrato is null || p.Analise is null => "um contrato analisado",
+            TipoDocumento.ReclamacaoConsumidorGov when p.Contrato is null => "um contrato",
+            TipoDocumento.ContestacaoCartao when p.Cartao is null => "uma análise de cartão",
+            TipoDocumento.PlanoSuperendividamento when p.Plano is null => "um plano montado",
+            _ => null,
+        };
+        if (falta is not null) return [$"Para gerar este documento é preciso {falta}."];
+
+        if (p.Tipo == TipoDocumento.EstornoTarifa && SinaisTarifa(p).Count == 0)
+            return ["A análise não aponta nenhuma tarifa para pedir estorno."];
+        if (p.Tipo == TipoDocumento.ReclamacaoSac && Filtrar(p, SinaisDeCalculo).Count == 0)
+            return ["A análise não aponta nenhuma divergência de cálculo para reclamar."];
+        if (p.Tipo == TipoDocumento.ContestacaoCartao && p.Cartao is { Teto.Ultrapassou: false })
+            return ["Os encargos do cartão não passam do teto de 100% do valor original."];
+        return [];
     }
 
     public static Documento Gerar(PedidoDocumento p)
@@ -128,51 +107,57 @@ public static class Documentos
         if (Validar(p) is { Count: > 0 } erros) throw new ArgumentException(string.Join(" ", erros), nameof(p));
         return p.Tipo switch
         {
-            TipoDocumento.CancelamentoSeguro => CancelamentoSeguro(p.Contrato!, p.Analise),
-            TipoDocumento.EstornoTarifa => EstornoTarifa(p.Contrato!, p.Analise!),
-            TipoDocumento.ReclamacaoSac => ReclamacaoSac(p.Contrato!, p.Analise!),
-            TipoDocumento.ReclamacaoConsumidorGov => ConsumidorGov(p.Contrato!, p.Analise),
-            TipoDocumento.ContestacaoCartao => ContestacaoCartao(p.Cartao!),
-            TipoDocumento.PlanoSuperendividamento => Plano(p.Plano!),
-            _ => throw new ArgumentOutOfRangeException(nameof(p)),
+            TipoDocumento.CancelamentoSeguro => CancelamentoSeguro(p),
+            TipoDocumento.EstornoTarifa => EstornoTarifa(p),
+            TipoDocumento.ReclamacaoSac => ReclamacaoSac(p),
+            TipoDocumento.ReclamacaoConsumidorGov => ConsumidorGov(p),
+            TipoDocumento.ContestacaoCartao => ContestacaoCartao(p),
+            TipoDocumento.PlanoSuperendividamento => Plano(p),
+            _ => throw new ArgumentOutOfRangeException(nameof(p), p.Tipo, "Tipo de documento desconhecido."),
         };
     }
 
-    // ---------------------------------------------------------------- contrato
+    // ---------------------------------------------------------------- tipos
 
-    private static Documento CancelamentoSeguro(ContratoExtraido c, ResultadoAnalise? a)
+    private static Documento CancelamentoSeguro(PedidoDocumento p)
     {
-        var seg = c.Seguro!;
-        // Mesmo critério do sinal seguro_sem_opcao: sem termo apartado, não houve escolha.
-        var comoFoi = seg.TermoApartado ? ""
+        var c = p.Contrato!;
+        var s = c.Seguro!;
+        var seguradora = string.IsNullOrWhiteSpace(s.Seguradora) ? "" : $", com a {s.Seguradora}";
+        // Mesmo critério do sinal seguro_sem_opcao: só afirma que não houve escolha quando não há termo apartado.
+        var comoFoi = s.TermoApartado ? ""
             : " A contratação consta na própria cédula, sem termo de adesão separado e sem a opção de recusar ou de escolher outra seguradora.";
-
-        return new(TipoDocumento.CancelamentoSeguro,
+        return new Documento(
+            p.Tipo,
             "Pedido de cancelamento do seguro prestamista e devolução do prêmio",
             $"SAC e Ouvidoria de {c.Instituicao.Nome}",
             "SAC do banco; depois Ouvidoria",
             [
                 Identificacao(c),
-                $"O contrato inclui um seguro prestamista de {Brl(seg.Premio)}{(seg.Seguradora is null ? "" : $", com a {seg.Seguradora}")}, embutido no valor financiado.{comoFoi}",
+                $"O contrato inclui um seguro prestamista de {Formato.Brl(s.Premio)}{seguradora}, embutido no valor financiado.{comoFoi}",
                 "Pelo entendimento do Superior Tribunal de Justiça no Tema 972, o consumidor não pode ser compelido a contratar seguro com a instituição financeira ou com seguradora por ela indicada. O artigo 39, inciso I, do Código de Defesa do Consumidor também veda condicionar o fornecimento de um produto à compra de outro.",
-                $"Por isso, solicito: (1) o cancelamento do seguro; (2) a devolução de {Brl(seg.Premio)}, com a correção e os juros que incidiram sobre esse valor por ele ter sido financiado; e (3) o recálculo das parcelas restantes sem o prêmio.",
-                $"{PrazoResposta} Contato: {Contato}.",
+                $"Por isso, solicito: (1) o cancelamento do seguro; (2) a devolução de {Formato.Brl(s.Premio)}, com a correção e os juros que incidiram sobre esse valor por ele ter sido financiado; e (3) o recálculo das parcelas restantes sem o prêmio.",
+                PedidoResposta(),
             ],
-            AnexoCalculo(c, a),
+            AnexoCalculo(p),
             OrientacoesBanco);
     }
 
-    private static Documento EstornoTarifa(ContratoExtraido c, ResultadoAnalise a)
+    private static Documento EstornoTarifa(PedidoDocumento p)
     {
-        var tarifas = TarifasQuestionadas(c, a);
-        var itens = tarifas.Select((t, k) =>
+        var c = p.Contrato!;
+        var sinais = SinaisTarifa(p);
+        // Um item por tarifa: dois sinais sobre a mesma tarifa (sem laudo e em carro 0 km) viram um item só.
+        var itens = sinais.GroupBy(s => TarifaPorSinal[s.Codigo]).Select((g, k) =>
         {
-            var motivos = string.Join(" ", t.Sinais.Select(s => $"{s.Explicacao} ({s.Base})"));
-            return $"{k + 1}. {Maiuscula(NomeTarifa[t.Chave])} de {Brl(t.Valor)}: {motivos}";
+            var motivos = string.Join(" ", g.Select(s => $"{s.Explicacao} ({s.Base})"));
+            var texto = $"{NomesTarifa[g.Key]} de {Formato.Brl(c.Tarifas.GetValueOrDefault(g.Key))}: {motivos}";
+            return $"{k + 1}. {char.ToUpperInvariant(texto[0])}{texto[1..]}";
         });
-        var total = tarifas.Sum(t => t.Valor);
-
-        return new(TipoDocumento.EstornoTarifa,
+        // Dois sinais podem apontar a mesma tarifa: soma cada tarifa uma vez só.
+        var total = sinais.Select(s => TarifaPorSinal[s.Codigo]).Distinct().Sum(t => c.Tarifas.GetValueOrDefault(t));
+        return new Documento(
+            p.Tipo,
             "Pedido de estorno de tarifas e encargos",
             $"SAC e Ouvidoria de {c.Instituicao.Nome}",
             "SAC do banco; depois Ouvidoria",
@@ -180,17 +165,19 @@ public static class Documentos
                 Identificacao(c),
                 "Ao revisar o contrato, identifiquei as seguintes cobranças que peço que sejam reavaliadas:",
                 .. itens,
-                $"Solicito o estorno de {Brl(total)}, com a correção e os juros que incidiram por esses valores terem sido financiados, e o recálculo das parcelas restantes. Caso a instituição entenda que alguma cobrança é devida, peço que envie o comprovante do serviço prestado (por exemplo, o laudo de avaliação).",
-                $"{PrazoResposta} Contato: {Contato}.",
+                $"Solicito o estorno de {Formato.Brl(total)}, com a correção e os juros que incidiram por esses valores terem sido financiados, e o recálculo das parcelas restantes. Caso a instituição entenda que alguma cobrança é devida, peço que envie o comprovante do serviço prestado (por exemplo, o laudo de avaliação).",
+                PedidoResposta(),
             ],
-            AnexoCalculo(c, a),
+            AnexoCalculo(p),
             OrientacoesBanco);
     }
 
-    private static Documento ReclamacaoSac(ContratoExtraido c, ResultadoAnalise a)
+    private static Documento ReclamacaoSac(PedidoDocumento p)
     {
-        var sinais = a.Sinais.Where(s => EhSinalDeCalculo(s.Codigo)).ToList();
-        return new(TipoDocumento.ReclamacaoSac,
+        var c = p.Contrato!;
+        var sinais = Filtrar(p, SinaisDeCalculo);
+        return new Documento(
+            p.Tipo,
             "Pedido de esclarecimento e revisão do cálculo do contrato",
             $"SAC e Ouvidoria de {c.Instituicao.Nome}",
             "SAC do banco; depois Ouvidoria",
@@ -199,30 +186,33 @@ public static class Documentos
                 "Recalculei o contrato a partir dos valores impressos e encontrei as divergências abaixo:",
                 .. sinais.Select((s, k) => $"{k + 1}. {s.Explicacao} ({s.Base})"),
                 "Solicito a planilha de cálculo completa do contrato, com a demonstração do Custo Efetivo Total, e a correção dos valores que estiverem em desacordo com o contratado e com as normas citadas, com a devolução do que foi pago a mais.",
-                $"{PrazoResposta} Contato: {Contato}.",
+                PedidoResposta(),
             ],
-            AnexoCalculo(c, a),
+            AnexoCalculo(p),
             OrientacoesBanco);
     }
 
-    private static Documento ConsumidorGov(ContratoExtraido c, ResultadoAnalise? a)
+    private static Documento ConsumidorGov(PedidoDocumento p)
     {
-        var calculo = a is null ? ""
-            : $" Recalculando com os valores do próprio contrato, a taxa efetiva é {Pct(a.Calculo.TaxaEfetivaAm)} ao mês e o CET é {Pct(a.Calculo.CetRealAa)} ao ano{(c.CetAaDeclarado is { } cet ? $", contra {Pct(cet)} declarados" : "")}.";
-        // A comparação com a média do BC fica no anexo: a média é referência, não teto (REsp 1.061.530/STJ).
+        var c = p.Contrato!;
+        var a = p.Analise;
+        var taxa = a is null ? "—" : Formato.Pct(a.Calculo.TaxaEfetivaAm);
+        var cet = a is null ? "—" : Formato.Pct(a.Calculo.CetRealAa);
+        var declarado = c.CetAaDeclarado is { } d ? $", contra {Formato.Pct(d)} declarados" : "";
+        // Sinais de taxa de mercado (ex.: acima da média) não entram: a média é referência, não teto.
         var sinais = (a?.Sinais ?? []).Where(s => !s.Codigo.StartsWith("taxa_", StringComparison.Ordinal) || s.Codigo == "taxa_efetiva_divergente");
-
-        return new(TipoDocumento.ReclamacaoConsumidorGov,
+        return new Documento(
+            p.Tipo,
             "Reclamação para o Consumidor.gov.br",
             c.Instituicao.Nome,
-            "consumidor.gov.br (a empresa deve responder em até 10 dias)",
+            "consumidor.gov.br (empresa deve responder em até 10 dias)",
             [
-                $"Relato: contrato de {Minuscula(c.Modalidade.Nome())} de {Data(c.DataEmissao)}, {c.NumeroParcelas} parcelas de {Brl(c.ValorParcela)}.{calculo}",
+                $"Relato: contrato de {Minuscula(c.Modalidade.Nome())} de {Formato.Data(c.DataEmissao)}, {c.NumeroParcelas} parcelas de {Formato.Brl(c.ValorParcela)}. Recalculando com os valores do próprio contrato, a taxa efetiva é {taxa} ao mês e o CET é {cet} ao ano{declarado}.",
                 .. sinais.Select(s => $"• {s.Explicacao}"),
-                "Já procurei o SAC (protocolo [número]) e a Ouvidoria (protocolo [número]) sem solução.",
+                "Já procurei o SAC (protocolo [protocolo do SAC]) e a Ouvidoria (protocolo [protocolo da Ouvidoria]) sem solução.",
                 "Pedido: correção do contrato, cancelamento das cobranças indicadas e devolução dos valores pagos a mais, com o recálculo das parcelas restantes.",
             ],
-            AnexoCalculo(c, a),
+            AnexoCalculo(p),
             [
                 "Antes, passe pelo SAC e pela Ouvidoria do banco: o Consumidor.gov.br pede os protocolos.",
                 "No site, escolha a empresa, o assunto \"Crédito Consignado / Pessoal / Financiamento\" e cole o relato e o pedido.",
@@ -231,63 +221,70 @@ public static class Documentos
             ]);
     }
 
-    // ---------------------------------------------------------------- cartão
-
-    private static Documento ContestacaoCartao(AnaliseCartao a)
+    private static Documento ContestacaoCartao(PedidoDocumento p)
     {
+        var a = p.Cartao!;
         var t = a.Teto;
-        return new(TipoDocumento.ContestacaoCartao,
+        var desde = t.DesdeMes is { Length: 7 } m ? Formato.MesExtenso(m) : "—";
+        return new Documento(
+            p.Tipo,
             "Contestação de encargos do cartão acima do teto legal",
             $"SAC e Ouvidoria de {a.Emissor}",
             "SAC do emissor do cartão; depois Ouvidoria",
             [
-                $"Eu, {Nome}, CPF {Cpf}, sou titular de cartão de crédito emitido por {a.Emissor}.",
-                $"Desde {(t.DesdeMes is null ? "[mês em que o saldo entrou no rotativo]" : MesExtenso(t.DesdeMes))}, um saldo de {Brl(t.ValorOriginal)} está no crédito rotativo. Somando as faturas desde então, foram cobrados {Brl(t.EncargosCobrados)} em juros, IOF e encargos de atraso.",
-                $"A Lei 14.690/2023 e a Resolução CMN 5.112/2023 limitam os juros e encargos do rotativo e do parcelamento da fatura a 100% do valor original da dívida. O valor cobrado passa esse limite em {Brl(t.Excedente)}.",
-                $"Solicito: (1) o estorno de {Brl(t.Excedente)}; (2) que nenhum novo encargo seja lançado sobre este saldo; e (3) uma proposta de parcelamento do saldo restante sem novos juros.",
-                $"{PrazoResposta} Contato: {Contato}.",
+                $"Eu, {NomeCliente}, CPF {Cpf}, sou titular de cartão de crédito emitido por {a.Emissor}.",
+                $"Desde {desde}, um saldo de {Formato.Brl(t.ValorOriginal)} está no crédito rotativo. Somando as faturas desde então, foram cobrados {Formato.Brl(t.EncargosCobrados)} em juros, IOF e encargos de atraso.",
+                $"A Lei 14.690/2023 e a Resolução CMN 5.112/2023 limitam os juros e encargos do rotativo e do parcelamento da fatura a 100% do valor original da dívida. O valor cobrado passa esse limite em {Formato.Brl(t.Excedente)}.",
+                $"Solicito: (1) o estorno de {Formato.Brl(t.Excedente)}; (2) que nenhum novo encargo seja lançado sobre este saldo; e (3) uma proposta de parcelamento do saldo restante sem novos juros.",
+                PedidoResposta(),
             ],
-            new("Anexo: encargos acima do teto",
+            new AnexoDocumento("Anexo: encargos do cartão",
             [
-                ["Valor original no rotativo", Brl(t.ValorOriginal)],
-                ["Encargos cobrados desde então", Brl(t.EncargosCobrados)],
-                ["Limite legal (100% do valor original)", Brl(t.Limite)],
-                ["Cobrado acima do limite", Brl(t.Excedente)],
+                ["Valor original no rotativo", Formato.Brl(t.ValorOriginal)],
+                ["Encargos cobrados desde então", Formato.Brl(t.EncargosCobrados)],
+                ["Limite legal (100% do valor original)", Formato.Brl(t.Limite)],
+                ["Cobrado acima do limite", Formato.Brl(t.Excedente)],
             ]),
             [
                 "Envie pelo SAC do emissor do cartão (telefone, chat ou e-mail) e anote o número de protocolo.",
-                .. OrientacoesBanco.Skip(1),
+                .. OrientacoesBanco.Skip(1).SkipLast(1),
+                "Continue pagando ao menos o mínimo da fatura enquanto a contestação estiver em andamento.",
             ]);
     }
 
-    // ---------------------------------------------------------------- superendividamento
-
-    private static Documento Plano(PlanoSuperendividamento pl)
+    private static Documento Plano(PedidoDocumento p)
     {
-        var noPlano = pl.Propostas.Where(x => !x.ForaDoPlano).ToList();
-        // Viável, cada credor recebe saldo ÷ prazo, que pode ser menos que o disponível: o valor proposto é a soma das parcelas.
-        var mensal = pl.Viavel ? Math.Round(noPlano.Sum(x => x.ParcelaProposta), 2) : pl.DisponivelMensal;
-        string[] proposta = noPlano.Count == 0 ? []
-            : [$"Proponho destinar {Brl(mensal)} por mês ao pagamento das dívidas, preservando o mínimo existencial, em até {pl.PrazoMeses} meses, divididos entre os credores conforme a tabela anexa."];
+        var pl = p.Plano!;
+        var noPlano = pl.Propostas.Where(d => !d.ForaDoPlano).ToList();
+        var fora = pl.Propostas.Where(d => d.ForaDoPlano).ToList();
+        // Viável, cada credor recebe saldo ÷ prazo, que pode ser menos que o disponível: propõe a soma das parcelas,
+        // para bater com a observação "As parcelas somam..." do próprio plano.
+        var mensal = pl.Viavel ? Math.Round(noPlano.Sum(d => d.ParcelaProposta), 2) : pl.DisponivelMensal;
+        var paragrafos = new List<string>
+        {
+            $"Eu, {NomeCliente}, CPF {Cpf}, peço a abertura do procedimento de repactuação de dívidas previsto na Lei 14.181/2021 (Lei do Superendividamento), com audiência de conciliação com todos os credores listados abaixo.",
+            $"Minha renda mensal é de {Formato.Brl(pl.RendaMensal)} e minhas despesas essenciais (moradia, alimentação, saúde, transporte) somam {Formato.Brl(pl.DespesasEssenciais)}. Hoje as parcelas das dívidas somam {Formato.Brl(pl.ParcelasAtuaisTotal)}, {Formato.Pct(pl.ComprometimentoAtualPct, 0)} da renda, o que não permite pagar as contas básicas.",
+            $"Proponho destinar {Formato.Brl(mensal)} por mês ao pagamento das dívidas, preservando o mínimo existencial, em até {pl.PrazoMeses} meses, divididos entre os credores conforme a tabela anexa.",
+        };
+        if (fora.Count > 0)
+            paragrafos.Add($"Ficam fora da repactuação, e seguem com a parcela atual, as dívidas com garantia real (CDC, art. 104-A, § 1º): {string.Join("; ", fora.Select(d => $"{d.Credor} ({d.Modalidade.Nome()})"))}.");
+        paragrafos.AddRange(pl.Observacoes);
+        paragrafos.Add($"Contato: {Contato}.");
 
-        return new(TipoDocumento.PlanoSuperendividamento,
+        return new Documento(
+            p.Tipo,
             "Proposta de plano de pagamento (Lei 14.181/2021)",
             "Procon, Defensoria Pública ou CEJUSC da sua cidade",
             "Audiência de conciliação com todos os credores",
-            [
-                $"Eu, {Nome}, CPF {Cpf}, peço a abertura do procedimento de repactuação de dívidas previsto na Lei 14.181/2021 (Lei do Superendividamento), com audiência de conciliação com todos os credores listados abaixo.",
-                $"Minha renda mensal é de {Brl(pl.RendaMensal)} e minhas despesas essenciais (moradia, alimentação, saúde, transporte) somam {Brl(pl.DespesasEssenciais)}. Hoje as parcelas das dívidas somam {Brl(pl.ParcelasAtuaisTotal)}, {Pct(pl.ComprometimentoAtualPct, 0)} da renda, o que não permite pagar as contas básicas.",
-                .. proposta,
-                .. pl.Observacoes,
-                $"Contato: {Contato}.",
-            ],
-            new("Anexo: proposta por credor", pl.Propostas.Select(d => new[]
-            {
-                $"{d.Credor}, {Minuscula(d.Modalidade.Nome())}, saldo {Brl(d.Saldo)}",
-                d.ForaDoPlano
-                    ? $"Fora do plano (garantia real): mantém {Brl(d.ParcelaAtual)}/mês"
-                    : $"{Brl(d.ParcelaProposta)}/mês em {d.PrazoMeses} meses (hoje {Brl(d.ParcelaAtual)})",
-            }).ToList()),
+            paragrafos,
+            new AnexoDocumento("Anexo: proposta por credor",
+                [.. noPlano.Concat(fora).Select(d => new[]
+                {
+                    $"{d.Credor} ({d.Modalidade.Nome()}), saldo {Formato.Brl(d.Saldo)}",
+                    d.ForaDoPlano
+                        ? $"fora do plano: segue com {Formato.Brl(d.ParcelaAtual)}/mês"
+                        : $"{Formato.Brl(d.ParcelaProposta)}/mês em {d.PrazoMeses} meses (hoje {Formato.Brl(d.ParcelaAtual)})",
+                })]),
             [
                 "Leve este documento, RG, CPF, comprovante de renda, comprovantes das despesas essenciais e os contratos ou extratos de cada dívida.",
                 "Para ter a lista completa das suas dívidas, baixe o Registrato no site do Banco Central (é grátis, pelo gov.br).",
@@ -296,46 +293,49 @@ public static class Documentos
             ]);
     }
 
-    // ---------------------------------------------------------------- comuns
+    // ---------------------------------------------------------------- partes comuns
 
     private static string Identificacao(ContratoExtraido c) =>
-        $"Eu, {Nome}, CPF {Cpf}, sou titular do contrato de {Minuscula(c.Modalidade.Nome())} firmado com {c.Instituicao.Nome} em {Data(c.DataEmissao)}, no valor total de {Brl(c.ValorTotalFinanciado)}, em {c.NumeroParcelas} parcelas de {Brl(c.ValorParcela)}.";
+        $"Eu, {NomeCliente}, CPF {Cpf}, sou titular do contrato de {Minuscula(c.Modalidade.Nome())} firmado com {c.Instituicao.Nome} em {Formato.Data(c.DataEmissao)}, no valor total de {Formato.Brl(c.ValorTotalFinanciado)}, em {c.NumeroParcelas} parcelas de {Formato.Brl(c.ValorParcela)}.";
 
-    private static AnexoDocumento? AnexoCalculo(ContratoExtraido c, ResultadoAnalise? a)
+    /// <summary>"Consignado INSS" → "consignado INSS": só a primeira letra, para não estragar siglas.</summary>
+    private static string Minuscula(string s) => s.Length == 0 ? s : char.ToLowerInvariant(s[0]) + s[1..];
+
+    private static string PedidoResposta() => $"Peço resposta por escrito em até 10 dias. Contato: {Contato}.";
+
+    private static List<Sinal> Filtrar(PedidoDocumento p, IEnumerable<string> codigos)
     {
-        if (a is null) return null;
+        var set = codigos.ToHashSet();
+        return [.. (p.Analise?.Sinais ?? []).Where(s => set.Contains(s.Codigo))];
+    }
+
+    private static List<Sinal> SinaisTarifa(PedidoDocumento p) =>
+        Filtrar(p, TarifaPorSinal.Keys).Where(s => p.Contrato!.Tarifas.GetValueOrDefault(TarifaPorSinal[s.Codigo]) > 0).ToList();
+
+    /// <summary>Memória de cálculo: valores do contrato e do recálculo, para o banco conferir.</summary>
+    private static AnexoDocumento? AnexoCalculo(PedidoDocumento p)
+    {
+        if (p.Contrato is not { } c || p.Analise is not { } a) return null;
         var linhas = new List<string[]>
         {
             new[] { "Instituição", c.Instituicao.Nome },
             new[] { "Modalidade", c.Modalidade.Nome() },
-            new[] { "Data de emissão", Data(c.DataEmissao) },
-            new[] { "Valor liberado", Brl(c.ValorLiberado) },
-            new[] { "Valor total financiado", Brl(c.ValorTotalFinanciado) },
-            new[] { "Parcelas", $"{c.NumeroParcelas} × {Brl(c.ValorParcela)}" },
-            new[] { "Taxa de juros declarada", c.TaxaJurosAmDeclarada is { } tj ? $"{Pct(tj)} ao mês" : "não informada" },
-            new[] { "Taxa efetiva recalculada", $"{Pct(a.Calculo.TaxaEfetivaAm)} ao mês" },
-            new[] { "CET declarado", c.CetAaDeclarado is { } cet ? $"{Pct(cet)} ao ano" : "não informado" },
-            new[] { "CET recalculado (Res. CMN 3.517/2007)", $"{Pct(a.Calculo.CetRealAa)} ao ano" },
+            new[] { "Data de emissão", Formato.Data(c.DataEmissao) },
+            new[] { "Valor liberado", Formato.Brl(c.ValorLiberado) },
+            new[] { "Valor total financiado", Formato.Brl(c.ValorTotalFinanciado) },
+            new[] { "Parcelas", $"{c.NumeroParcelas} × {Formato.Brl(c.ValorParcela)}" },
+            new[] { "Taxa de juros declarada", c.TaxaJurosAmDeclarada is { } t ? $"{Formato.Pct(t)} ao mês" : "não informada" },
+            new[] { "Taxa efetiva recalculada", $"{Formato.Pct(a.Calculo.TaxaEfetivaAm)} ao mês" },
+            new[] { "CET declarado", c.CetAaDeclarado is { } cet ? $"{Formato.Pct(cet)} ao ano" : "não informado" },
+            new[] { "CET recalculado (Res. CMN 3.517/2007)", $"{Formato.Pct(a.Calculo.CetRealAa)} ao ano" },
         };
+        if (a.Calculo.IofCobrado > a.Calculo.IofCorreto + 0.01)
+            linhas.Add(["IOF cobrado / IOF pelo Decreto 6.306/2007", $"{Formato.Brl(a.Calculo.IofCobrado)} / {Formato.Brl(a.Calculo.IofCorreto)}"]);
         if (a.Mercado is { } m)
         {
-            linhas.Add([$"Taxa média do Banco Central ({MesExtenso(m.Mes)})", $"{Pct(m.MediaAm)} ao mês"]);
-            linhas.Add(["Pago acima da média até o fim do contrato", Brl(m.PagoAcimaDaMediaTotalPrevisto)]);
+            linhas.Add([$"Taxa média do Banco Central ({Formato.MesExtenso(m.Mes)})", $"{Formato.Pct(m.MediaAm)} ao mês"]);
+            linhas.Add(["Pago acima da média até o fim do contrato", Formato.Brl(m.PagoAcimaDaMediaTotalPrevisto)]);
         }
-        return new("Anexo: memória de cálculo", linhas);
+        return new AnexoDocumento("Anexo: memória de cálculo", linhas);
     }
-
-    private sealed record TarifaQuestionada(string Chave, double Valor, IReadOnlyList<Sinal> Sinais);
-
-    private static List<TarifaQuestionada> TarifasQuestionadas(ContratoExtraido c, ResultadoAnalise a) =>
-        a.Sinais.Where(s => TarifaPorSinal.ContainsKey(s.Codigo))
-            .GroupBy(s => TarifaPorSinal[s.Codigo])
-            .Select(g => new TarifaQuestionada(g.Key, c.Tarifas.GetValueOrDefault(g.Key), g.ToList()))
-            .Where(t => t.Valor > 0)
-            .ToList();
-
-    private static string Maiuscula(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
-
-    /// <summary>"Consignado INSS" → "consignado INSS": só a primeira letra, para não estragar siglas.</summary>
-    private static string Minuscula(string s) => s.Length == 0 ? s : char.ToLowerInvariant(s[0]) + s[1..];
 }

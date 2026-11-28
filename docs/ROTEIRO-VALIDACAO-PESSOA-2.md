@@ -36,13 +36,12 @@ Para confirmar que a API subiu, abra http://localhost:5080/api/saude no navegado
 ```powershell
 cd frontend
 npm install
-$env:VITE_APIS_REAIS = "cartao,superendividamento"
 npm run dev
 ```
 
 Abra http://localhost:5173.
 
-**Para saber se a tela está usando o backend:** o aviso "Resultado simulado" **não** pode aparecer. Se aparecer, a variável não pegou: pare o `npm run dev`, defina a variável de novo no mesmo terminal e rode outra vez.
+O front sempre usa o backend (os mocks do navegador foram removidos em 28/11). Se a API não estiver rodando, a tela mostra "A API não respondeu".
 
 ## 3. Cartão (`/cartao`, tela "Cartão sem armadilha")
 
@@ -77,7 +76,7 @@ No modo padrão (`Extracao:Modo = gabarito`), o upload só reconhece os PDFs sin
 | Plano inviável | Mude o saldo de uma dívida para 200.000 | Prazo de 60 meses, com a observação "cobre X% do saldo total" |
 | Renda não cobre | Mude as despesas para 5.000 | Disponível de R$ 0,00 e orientação para procurar a Defensoria |
 
-**Comparar com o mock:** rode o front com `$env:VITE_APIS_MOCK = "cartao,superendividamento"` (desde 24/11 tudo vai para a API por padrão). No primeiro teste, o mock mostra parcelas maiores, que somam R$ 26.100 para uma dívida de R$ 25.600. É a diferença intencional descrita no PR.
+**Diferença em relação ao antigo mock:** o mock do navegador (removido em 28/11) mostrava parcelas maiores, que somavam R$ 26.100 para uma dívida de R$ 25.600. O backend corrige isso, como descrito no PR.
 
 **O que observar:**
 - A dívida de veículo aparece sem rótulo de "fora do plano" (DT-07). Hoje só a observação explica.

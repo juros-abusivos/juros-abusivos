@@ -5,10 +5,12 @@ namespace JuroAbusivo.Core.Saidas;
 /// <summary>
 /// Regras do Desenrola 2.0 (MP 1.355/2026). Valores em appsettings ("Desenrola") porque a MP pode
 /// ser prorrogada ou convertida em lei com outros números.
-/// Conferido em 24/11/2026 na ficha do Congresso: a MP 1.355 perdeu a eficácia em 31/08/2026, sem virar lei
-/// (congressonacional.leg.br/materias/medidas-provisorias/-/mpv/173846). O produto diz "prazo encerrado".
-/// O Desenrola 3.0 (MP 1.393/2026, vigente até 04/03/2027) tem outras regras e ainda não tem adesão do consumidor
-/// (repasse previsto para fev/2027): não reaproveite estas regras para ele. A tela de Saídas só informa.
+/// Situação: a adesão de pessoas físicas foi prorrogada até 31/08/2026, data em que a MP perdeu a validade.
+/// Em 28/11/2026 não havia notícia de nova prorrogação: o produto diz "adesão encerrada" e mostra outras saídas.
+/// Se o governo reabrir, basta mudar Desenrola:PrazoAdesao e Desenrola:VerificadoEm no appsettings.
+/// Fontes (conferidas em 24/11/2026): MP 1.355 sem eficácia desde 31/08/2026, sem virar lei
+/// (congressonacional.leg.br/materias/medidas-provisorias/-/mpv/173846). O Desenrola 3.0 (MP 1.393/2026, vigente até
+/// 04/03/2027) tem outras regras e ainda não tem adesão do consumidor: não reaproveite estas regras para ele.
 /// </summary>
 public sealed record RegrasDesenrola
 {
@@ -20,7 +22,13 @@ public sealed record RegrasDesenrola
     public double SalarioMinimo { get; init; } = 1621.00;
     public double RendaMaximaEmSalarios { get; init; } = 5;
     public DateOnly PrazoAdesao { get; init; } = new(2026, 8, 31);
+
+    /// <summary>Última vez que alguém conferiu o prazo nas fontes oficiais. A tela mostra essa data.</summary>
+    public DateOnly VerificadoEm { get; init; } = new(2026, 11, 28);
 }
+
+/// <summary>Se a adesão está aberta hoje. A tela usa para não oferecer um programa encerrado.</summary>
+public sealed record SituacaoDesenrola(bool Aberto, DateOnly PrazoAdesao, DateOnly VerificadoEm);
 
 public sealed record DividaParaDesenrola(Modalidade Modalidade, DateOnly DataContratacao, int DiasEmAtraso);
 
@@ -28,6 +36,12 @@ public sealed record ResultadoElegibilidade(bool Elegivel, IReadOnlyList<string>
 
 public static class Desenrola
 {
+    public static SituacaoDesenrola Situacao(DateOnly hoje, RegrasDesenrola? regras = null)
+    {
+        var r = regras ?? new RegrasDesenrola();
+        return new SituacaoDesenrola(hoje <= r.PrazoAdesao, r.PrazoAdesao, r.VerificadoEm);
+    }
+
     public static ResultadoElegibilidade Verificar(DividaParaDesenrola d, double rendaMensal, DateOnly hoje, RegrasDesenrola? regras = null)
     {
         var r = regras ?? new RegrasDesenrola();

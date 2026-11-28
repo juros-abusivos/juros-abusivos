@@ -90,6 +90,21 @@ public class DocumentosTests
     }
 
     [Fact]
+    public async Task Seguro_com_termo_apartado_nao_afirma_que_faltou_o_termo()
+    {
+        var (c, a) = await Analisar("CTR-002");
+        var d = Documentos.Gerar(new(TipoDocumento.CancelamentoSeguro, c with { Seguro = c.Seguro! with { TermoApartado = true } }, a));
+        Assert.DoesNotContain("sem termo de adesão separado", string.Join(' ', d.Paragrafos));
+    }
+
+    [Fact]
+    public async Task Consignado_mantem_a_sigla_em_maiusculas()
+    {
+        var (c, a) = await Analisar("CTR-003");
+        Assert.Contains("contrato de consignado INSS", Documentos.Gerar(new(TipoDocumento.ReclamacaoConsumidorGov, c, a)).Paragrafos[0]);
+    }
+
+    [Fact]
     public async Task Cancelamento_do_seguro_da_CTR_002_cita_o_premio_e_o_Tema_972()
     {
         var (c, a) = await Analisar("CTR-002");
@@ -100,8 +115,8 @@ public class DocumentosTests
         Assert.Contains(Formato.Brl(c.Seguro!.Premio), texto);
         Assert.Contains(c.Instituicao.Nome, d.Destinatario);
         Assert.Contains("Tema 972", texto);
-        Assert.Contains(Documentos.Nome, d.Paragrafos[0]);
-        Assert.Contains(Documentos.Cpf, d.Paragrafos[0]);
+        Assert.Contains("[seu nome completo]", d.Paragrafos[0]);
+        Assert.Contains("[seu CPF]", d.Paragrafos[0]);
         Assert.Contains(d.Anexo!.Linhas, l => l[0].StartsWith("CET recalculado") && l[1] == $"{Formato.Pct(a.Calculo.CetRealAa)} ao ano");
     }
 
@@ -155,7 +170,7 @@ public class DocumentosTests
         var plano = Superendividamento.Montar(PlanoComVeiculo);
         var d = Documentos.Gerar(new(TipoDocumento.PlanoSuperendividamento, Plano: plano));
         var veiculo = d.Anexo!.Linhas.Single(l => l[0].StartsWith("Banco Fictício Gama"));
-        Assert.Equal("Fora do plano (garantia real): mantém R$ 300,00/mês", veiculo[1]);
+        Assert.Equal("fora do plano: segue com R$ 300,00/mês", veiculo[1]);
         Assert.Equal(3, d.Anexo.Linhas.Count);
         // Viável: propõe a soma das parcelas (saldo ÷ prazo), não o disponível inteiro, para bater com a observação do plano.
         var soma = plano.Propostas.Where(x => !x.ForaDoPlano).Sum(x => x.ParcelaProposta);
@@ -177,7 +192,7 @@ public class DocumentosTests
 
         var semExcedente = AnalisesCartao().First(x => x.Teto.Ultrapassou);
         semExcedente = semExcedente with { Teto = semExcedente.Teto with { Ultrapassou = false, Excedente = 0 } };
-        Assert.Contains("não passaram do teto", Documentos.Validar(new(TipoDocumento.ContestacaoCartao, Cartao: semExcedente)).Single());
+        Assert.Contains("do teto de 100%", Documentos.Validar(new(TipoDocumento.ContestacaoCartao, Cartao: semExcedente)).Single());
 
         Assert.Throws<ArgumentException>(() => Documentos.Gerar(new(TipoDocumento.ReclamacaoConsumidorGov)));
     }

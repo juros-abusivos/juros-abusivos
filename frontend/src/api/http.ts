@@ -46,24 +46,3 @@ export const post = <T>(url: string, body: unknown) =>
   chamar<T>(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
 export const postForm = <T>(url: string, fd: FormData) => chamar<T>(url, { method: 'POST', body: fd })
-
-// ---------------------------------------------------------------- mocks
-
-/**
- * Todos os endpoints existem no backend. Estes grupos também têm um mock no navegador, para mexer na tela sem
- * depender da API. Só liga quando pedido:
- *   VITE_APIS_MOCK=cartao,golpe npm run dev    (ou VITE_APIS_MOCK=todas)
- */
-export type GrupoMock = 'cartao' | 'documentos' | 'superendividamento' | 'golpe'
-
-const mocks = new Set(
-  String(import.meta.env.VITE_APIS_MOCK ?? '')
-    .split(',')
-    .map(s => s.trim())
-    .filter(Boolean),
-)
-
-export const usaMock = (grupo: GrupoMock) => mocks.has('todas') || mocks.has(grupo)
-
-/** Latência artificial para a tela de carregamento aparecer como apareceria de verdade. */
-export const esperar = (ms = 450) => new Promise(r => setTimeout(r, ms))

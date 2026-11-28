@@ -137,6 +137,18 @@ public class ApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
         Assert.Contains(r["motivos"]!.AsArray(), m => m!.GetValue<string>().Contains("prazo de adesão"));
     }
 
+    [Theory]
+    [InlineData("2026-08-31", true)]
+    [InlineData("2026-09-01", false)]
+    public async Task Situacao_do_desenrola_segue_o_prazo_de_adesao(string hoje, bool aberto)
+    {
+        var (status, r) = await Get($"/api/saidas/desenrola?hoje={hoje}");
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(aberto, r!["aberto"]!.GetValue<bool>());
+        Assert.Equal("2026-08-31", r["prazo_adesao"]!.GetValue<string>());
+        Assert.NotNull(r["verificado_em"]);
+    }
+
     // ---------- mercado (semente local; o BC fica desligado no teste) ----------
 
     [Fact]

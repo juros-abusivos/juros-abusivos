@@ -91,7 +91,7 @@ Pendente: levar ao time.
 
 ## DT-02 · No caso FAT-001, toda saída do cartão custa mais que ficar no rotativo
 
-**Registrado em:** 18/11/2026 · **Onde:** `Core/Analise/AnalisadorCartao.cs` (regra herdada do mock `frontend/src/api/mocks/cartao.ts`).
+**Registrado em:** 18/11/2026 · **Onde:** `Core/Analise/AnalisadorCartao.cs` (regra herdada do antigo mock do navegador, removido em 28/11).
 
 **O problema.** No FAT-001 (rotativo-longo), o teto de 100% já foi atingido. A referência "continuar no rotativo" então não soma novos juros e custa só o saldo: R$ 3.868,74. As saídas são Price em 12 meses sobre esse saldo e ficam todas mais caras:
 
