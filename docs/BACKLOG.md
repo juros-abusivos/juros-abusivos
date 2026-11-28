@@ -54,7 +54,7 @@ Prioridade: **P0** a demo não existe sem isso · **P1** o que diferencia no jú
 | # | P | Tarefa | Pronto quando |
 |---|---|---|---|
 | 4-1 | P0 | **Verificar a situação do Desenrola 2.0** (houve prorrogação depois de 31/08/2026?) e ajustar `Desenrola:PrazoAdesao` | A tela diz a verdade sobre o programa |
-| 4-2 | P0 | **Documento pronto:** pedido de cancelamento do seguro e estorno para SAC e ouvidoria, e texto para o Consumidor.gov.br, com o cálculo anexado (PDF) | CTR-002 → PDF baixável em 1 clique |
+| 4-2 | P0 | **Documento pronto:** pedido de cancelamento do seguro e estorno para SAC e ouvidoria, e texto para o Consumidor.gov.br, com o cálculo anexado (PDF) | CTR-002 → PDF baixável em 1 clique. **Backend feito em 28/11:** `POST /api/documentos` gera os 6 tipos (`Core/Saidas/Documentos.cs`, testes em `DocumentosApiTests`); o PDF sai do navegador. Mocks do navegador removidos: todas as telas usam a API |
 | 4-3 | P0 | Polir o frontend: estados de carregamento, mobile, gráfico "sua parcela × parcela na média" | Demo fluida no celular |
 | 4-4 | P1 | Plano de superendividamento em PDF (usa 2-4) para levar ao Procon ou à Defensoria | Família fictícia com 4 dívidas → PDF |
 | 4-5 | P1 | E5 — detector de golpe da revisional: regras sobre a mensagem colada (pagamento antecipado, "pare de pagar", promessa de resultado) | 3 mensagens de exemplo → alertas |

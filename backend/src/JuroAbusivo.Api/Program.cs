@@ -143,6 +143,12 @@ api.MapPost("/superendividamento/plano", (PedidoPlano p) =>
         ? Results.BadRequest(new { titulo = "Dados do plano inválidos", erros })
         : Results.Ok(Superendividamento.Montar(p, regrasSuperendividamento)));
 
+// E4 — documento pronto (SAC, Ouvidoria, Consumidor.gov.br, Procon). O PDF sai do navegador (window.print).
+api.MapPost("/documentos", (PedidoDocumento p) =>
+    Documentos.Validar(p) is { Count: > 0 } erros
+        ? Results.BadRequest(new { titulo = "Não foi possível gerar o documento", erros })
+        : Results.Ok(Documentos.Gerar(p)));
+
 // E3 — cartão de crédito
 api.MapGet("/cartao/exemplos", () =>
 {
