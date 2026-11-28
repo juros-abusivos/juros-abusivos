@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { api, NOME_MODALIDADE, type Modalidade, type ResultadoElegibilidade } from '../api'
+import { api, NOME_MODALIDADE, type Modalidade, type ResultadoElegibilidade, type SituacaoDesenrola } from '../api'
 import { Carregando, Erro, useChamada } from '../componentes/comuns'
 import { NumInput } from '../componentes/NumInput'
 import { useEstado } from '../estado'
-import { brl, hojeIso } from '../formato'
+import { brl, data, hojeIso } from '../formato'
 
 const MODALIDADES_DESENROLA: Modalidade[] = ['cartao_rotativo', 'cartao_parcelado', 'cheque_especial', 'credito_pessoal_nao_consignado', 'aquisicao_veiculos', 'consignado_inss']
 
@@ -17,6 +17,11 @@ export function Saidas() {
   const [atraso, setAtraso] = useState<number | null>(120)
   const [renda, setRenda] = useState<number | null>(3000)
   const [resultado, setResultado] = useState<ResultadoElegibilidade | null>(null)
+  const [situacao, setSituacao] = useState<SituacaoDesenrola | null>(null)
+
+  useEffect(() => {
+    api.situacaoDesenrola().then(setSituacao).catch(() => setSituacao(null))
+  }, [])
 
   const verificar = async () => {
     const r = await rodar(() => api.desenrola({ modalidade, data_contratacao: dataContratacao, dias_em_atraso: atraso ?? 0 }, renda ?? 0, hojeIso()))
@@ -46,6 +51,20 @@ export function Saidas() {
 
       <section className="secao" aria-labelledby="s-desenrola">
         <h2 id="s-desenrola">Desenrola 2.0</h2>
+        {situacao && !situacao.aberto ? (
+          <div className="painel">
+            <p>
+              <strong>A adesão terminou em {data(situacao.prazo_adesao)}.</strong> O programa dava desconto para dívidas antigas em atraso de quem
+              ganha até 5 salários mínimos. Até {data(situacao.verificado_em)}, não houve nova prorrogação.
+            </p>
+            <p>
+              Se a sua dívida se encaixava, ainda vale procurar o credor: muitos mantêm ofertas de renegociação. Para dívidas que não cabem mais na
+              renda, o plano de superendividamento logo abaixo é o caminho.
+            </p>
+            <p className="apoio">Desconfie de quem cobra para "inscrever" você no Desenrola: a adesão sempre foi gratuita.</p>
+          </div>
+        ) : (
+        <>
         <p>Desconto para dívidas antigas em atraso de quem ganha até 5 salários mínimos. Veja se a sua dívida se encaixa.</p>
         <div className="painel">
           <div className="grade">
@@ -80,6 +99,8 @@ export function Saidas() {
             </div>
           )}
         </div>
+        </>
+        )}
       </section>
 
       <section className="secao" aria-labelledby="s-super">

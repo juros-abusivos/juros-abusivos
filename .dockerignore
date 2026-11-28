@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.git/
+.github/
+.vs/
+.vscode/
+dados/cache/
+dados/extracao/
+dados/sinteticos/pdf/
+dados/sinteticos/gerador/
+dados/sinteticos/faturas/pdf/
+**/*.local.json
+.env
+dados/sinteticos/pdf_escaneado/

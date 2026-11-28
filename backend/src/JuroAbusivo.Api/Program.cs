@@ -67,6 +67,15 @@ builder.Services.AddSingleton<IExtratorFaturas>(sp => modoExtracao == "llm"
 
 var app = builder.Build();
 app.UseCors();
+
+// Produção: o front compilado (frontend/dist) vai para wwwroot e é servido pela própria API,
+// na mesma origem; assim não há CORS nem segunda hospedagem. Em dev, wwwroot não existe e o Vite serve o front.
+var servirFront = Directory.Exists(Path.Combine(raiz, "wwwroot"));
+if (servirFront)
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+}
 app.UseExceptionHandler();
 
 // ContratoInvalidoException → 400 com a lista de erros
@@ -106,6 +115,9 @@ api.MapPost("/saidas/portabilidade", async (PedidoAnalise p, AnalisadorContrato 
     return Results.Ok(Portabilidade.Simular(p.Contrato, analise.Calculo.TaxaEfetivaAm, ranking, hoje));
 });
 
+api.MapGet("/saidas/desenrola", (DateOnly? hoje) =>
+    Desenrola.Situacao(hoje ?? DateOnly.FromDateTime(DateTime.Today), regrasDesenrola));
+
 api.MapPost("/saidas/desenrola", (PedidoDesenrola p) =>
     Results.Ok(Desenrola.Verificar(p.Divida, p.RendaMensal, p.Hoje ?? DateOnly.FromDateTime(DateTime.Today), regrasDesenrola)));
 
@@ -142,6 +154,12 @@ api.MapPost("/superendividamento/plano", (PedidoPlano p) =>
     Superendividamento.Validar(p, regrasSuperendividamento) is { Count: > 0 } erros
         ? Results.BadRequest(new { titulo = "Dados do plano inválidos", erros })
         : Results.Ok(Superendividamento.Montar(p, regrasSuperendividamento)));
+
+// E4 — documento pronto (SAC, Ouvidoria, Consumidor.gov.br, Procon). O PDF sai do navegador (window.print).
+api.MapPost("/documentos", (PedidoDocumento p) =>
+    Documentos.Validar(p) is { Count: > 0 } erros
+        ? Results.BadRequest(new { titulo = "Não foi possível gerar o documento", erros })
+        : Results.Ok(Documentos.Gerar(p)));
 
 // E3 — cartão de crédito
 api.MapGet("/cartao/exemplos", () =>
@@ -187,6 +205,11 @@ api.MapPost("/golpe/analisar", (PedidoAnaliseGolpe p) =>
     string.IsNullOrWhiteSpace(p.Mensagem)
         ? Results.BadRequest(new { erro = "Informe a mensagem que você recebeu." })
         : Results.Ok(AnalisadorGolpe.Analisar(p.Mensagem)));
+
+// Rotas do front (BrowserRouter): qualquer caminho fora de /api devolve o index.html.
+// Rota de API inexistente continua 404 em JSON (a rota /api/... é mais específica que o fallback geral).
+api.MapFallback(() => Results.NotFound(new { erro = "Rota da API não encontrada." }));
+if (servirFront) app.MapFallbackToFile("index.html");
 
 app.Run();
 

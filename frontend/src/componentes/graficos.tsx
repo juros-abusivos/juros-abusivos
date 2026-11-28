@@ -220,6 +220,51 @@ export function BarrasCusto({ barras, referencia }: { barras: BarraCusto[]; refe
   )
 }
 
+// ---------------------------------------------------------------- sua parcela × parcela na média
+
+/** Duas barras com rótulo direto e a diferença por mês em destaque. */
+export function ParcelaVsMedia({ sua, media, mes }: { sua: number; media: number; mes: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const L = useLargura(ref)
+  const rotulo = Math.min(170, Math.round(L * 0.34))
+  const valorW = 92
+  const alt = 34
+  const gap = 14
+  const max = Math.max(sua, media)
+  const w = (v: number) => Math.max(4, (v / max) * (L - rotulo - valorW))
+  const dif = sua - media
+  const barras = [
+    { nome: 'Sua parcela', valor: sua, cor: dif > 0 ? COR.acima : COR.saida },
+    { nome: `Na taxa média (${mes})`, valor: media, cor: COR.custo },
+  ]
+  const H = barras.length * (alt + gap) - gap + 4
+  return (
+    <figure className="grafico" ref={ref} style={{ margin: 0 }}>
+      <svg
+        viewBox={`0 0 ${L} ${H}`}
+        role="img"
+        aria-label={`Sua parcela: ${brl(sua)}. Na taxa média: ${brl(media)}. ${dif > 0 ? `${brl(dif)} a mais por mês` : 'na média ou abaixo'}.`}
+      >
+        {barras.map((b, i) => {
+          const y = i * (alt + gap)
+          return (
+            <g key={b.nome}>
+              <text x={0} y={y + alt / 2 + 5} className={i === 0 ? 'rotulo-forte' : undefined}>{b.nome}</text>
+              <rect x={rotulo} y={y} width={w(b.valor)} height={alt} rx={4} fill={b.cor} />
+              <text x={rotulo + w(b.valor) + 8} y={y + alt / 2 + 5} className="rotulo-forte">{brl(b.valor)}</text>
+            </g>
+          )
+        })}
+      </svg>
+      <figcaption className="apoio" style={{ marginTop: 8 }}>
+        {dif > 0.005
+          ? <><strong style={{ color: COR.acima }}>{brl(dif)} a mais por mês</strong> do que na taxa média do Banco Central.</>
+          : <>Sua parcela está na média do mercado ou abaixo dela.</>}
+      </figcaption>
+    </figure>
+  )
+}
+
 // ---------------------------------------------------------------- colunas por fatura
 
 export function ColunasFaturas({ meses }: { meses: { mes: string; valor: number; caro: boolean }[] }) {

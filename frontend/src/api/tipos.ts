@@ -1,6 +1,5 @@
 // Tipos da API. Espelham os records C# (JSON em snake_case via Json.Opcoes no backend).
-// Os blocos marcados "MOCK" ainda não existem no backend: são o contrato que o backend deve implementar
-// (ver docs/API-FRONT.md).
+// O contrato de cada endpoint está em docs/API-FRONT.md.
 
 export type Modalidade =
   | 'credito_pessoal_nao_consignado'
@@ -21,11 +20,6 @@ export const NOME_MODALIDADE: Record<Modalidade, string> = {
   cartao_rotativo: 'Rotativo do cartão',
   cartao_parcelado: 'Parcelamento da fatura',
   cheque_especial: 'Cheque especial',
-}
-
-/** Marca respostas geradas pelo mock do frontend (a tela mostra um aviso discreto). */
-export interface Simulavel {
-  simulado?: boolean
 }
 
 // ---------------------------------------------------------------- contrato (existe no backend)
@@ -126,12 +120,18 @@ export interface DividaDesenrola {
   dias_em_atraso: number
 }
 
+export interface SituacaoDesenrola {
+  aberto: boolean
+  prazo_adesao: string
+  verificado_em: string
+}
+
 export interface ResultadoElegibilidade {
   elegivel: boolean
   motivos: string[]
 }
 
-// ---------------------------------------------------------------- MOCK: cartão (E3)
+// ---------------------------------------------------------------- cartão (E3)
 
 export interface FaturaExtraida {
   /** Mês de referência, "AAAA-MM". */
@@ -160,7 +160,7 @@ export interface ConjuntoFaturas {
   faturas: FaturaExtraida[]
 }
 
-export interface ResultadoExtracaoFaturas extends Simulavel {
+export interface ResultadoExtracaoFaturas {
   emissor: string
   faturas: FaturaExtraida[]
   avisos: string[]
@@ -178,7 +178,7 @@ export interface SaidaCartao {
   recomendada: boolean
 }
 
-export interface AnaliseCartao extends Simulavel {
+export interface AnaliseCartao {
   emissor: string
   saldo_atual: number
   teto: {
@@ -203,7 +203,7 @@ export interface AnaliseCartao extends Simulavel {
   sinais: Sinal[]
 }
 
-// ---------------------------------------------------------------- MOCK: documentos (E4)
+// ---------------------------------------------------------------- documentos (E4)
 
 export type TipoDocumento =
   | 'cancelamento_seguro'
@@ -221,7 +221,7 @@ export interface PedidoDocumento {
   plano?: PlanoSuperendividamento | null
 }
 
-export interface Documento extends Simulavel {
+export interface Documento {
   tipo: TipoDocumento
   titulo: string
   destinatario: string
@@ -231,7 +231,7 @@ export interface Documento extends Simulavel {
   orientacoes: string[]
 }
 
-// ---------------------------------------------------------------- MOCK: superendividamento (E4)
+// ---------------------------------------------------------------- superendividamento (E4)
 
 export interface DividaPlano {
   credor: string
@@ -247,7 +247,7 @@ export interface PedidoPlano {
   prazo_max_meses?: number
 }
 
-export interface PlanoSuperendividamento extends Simulavel {
+export interface PlanoSuperendividamento {
   renda_mensal: number
   despesas_essenciais: number
   minimo_existencial: number
@@ -260,9 +260,9 @@ export interface PlanoSuperendividamento extends Simulavel {
   observacoes: string[]
 }
 
-// ---------------------------------------------------------------- MOCK: detector de golpe (E5)
+// ---------------------------------------------------------------- detector de golpe (E5)
 
-export interface AnaliseGolpe extends Simulavel {
+export interface AnaliseGolpe {
   risco: 'alto' | 'medio' | 'baixo'
   alertas: { codigo: string; trecho: string; explicacao: string; gravidade: Gravidade }[]
   recomendacoes: string[]

@@ -24,13 +24,20 @@ npm run dev
 
 Abra http://localhost:5173. Em **Meu contrato**, escolha "Carro usado em financeira" (CTR-002): é o fluxo da demo, com seguro embutido, CET escondido e o documento de cancelamento pronto.
 
-### Frontend e mocks
+### Frontend
 
-O Mapa do Juro consulta a API diretamente e combina taxas da Olinda com o índice trimestral de reclamações do Banco Central. As telas que usam respostas simuladas exibem o aviso "Resultado simulado". O contrato de cada API está em `docs/API-FRONT.md`. Para ativar os demais grupos já integrados ao backend, use:
+Todas as telas chamam a API: não há mais respostas simuladas no navegador. O Mapa do Juro combina taxas da Olinda com o índice trimestral de reclamações do Banco Central. O contrato de cada endpoint está em `docs/API-FRONT.md`.
+
+### Deploy (uma imagem só)
+
+O `Dockerfile` da raiz compila o front e o coloca em `wwwroot`, e a API serve tudo na mesma origem: as rotas do front, `/api/*` e os dados sintéticos e de mercado. Não precisa de CORS nem de uma segunda hospedagem.
 
 ```bash
-VITE_APIS_REAIS=cartao,documentos npm run dev    # ou VITE_APIS_REAIS=todas
+docker build -t juro-abusivo .
+docker run -p 8080:8080 juro-abusivo        # http://localhost:8080
 ```
+
+No Render: **New → Blueprint** apontando para este repositório. O `render.yaml` cria o serviço Docker com health check em `/api/saude`. O plano gratuito dorme depois de 15 minutos sem acesso: abra a URL alguns minutos antes da demo. Por padrão a extração fica em `Extracao:Modo = gabarito` (upload com `CTR-xxx` no nome). Para ler qualquer PDF, troque para `llm` e cadastre `JURO_LLM_API_KEY` como segredo no painel, nunca no git. As variáveis estão comentadas no `render.yaml`.
 
 ### Testes e avaliação
 
@@ -118,11 +125,11 @@ backend/
   src/JuroAbusivo.Api          Minimal API
   tools/JuroAbusivo.Avaliacao  Roda o motor nos 30 contratos e compara com o gabarito
   tests/JuroAbusivo.Testes     xUnit
-frontend/src/api               Cliente da API: real.ts (endpoints existentes) + mocks/ (os que faltam)
+frontend/src/api               Cliente da API (index.ts, real.ts) e tipos espelhando os records C#
 frontend/src/paginas           Uma tela por rota; componentes/graficos.tsx tem os gráficos em SVG
 dados/sinteticos/              30 CCBs fictícias (PDF, 5 escaneadas, gabarito JSON/CSV, gerador Python)
 dados/mercado/                 Ranking oficial da Olinda por instituição e período para demo offline
-docs/                          Arquitetura, backlog por pessoa e API-FRONT.md (contrato dos mocks)
+docs/                          Arquitetura, backlog por pessoa e API-FRONT.md (contrato da API com o front)
 ```
 
 ## Endpoints
@@ -132,7 +139,12 @@ docs/                          Arquitetura, backlog por pessoa e API-FRONT.md (c
 | POST | `/api/extrair` | multipart `arquivo` (PDF) → campos extraídos + avisos |
 | POST | `/api/analisar` | `{ contrato, data_referencia? }` → custo real, régua de mercado, sinais |
 | POST | `/api/saidas/portabilidade` | `{ contrato }` → saldo devedor e ofertas mais baratas (simulação) |
+| GET | `/api/saidas/desenrola` | Situação do programa: `{ aberto, prazo_adesao, verificado_em }` |
 | POST | `/api/saidas/desenrola` | `{ divida, renda_mensal }` → elegível ou motivos |
+| POST | `/api/documentos` | `{ tipo, contrato?, analise?, cartao?, plano? }` → texto do documento pronto |
+| GET/POST | `/api/cartao/exemplos`, `/api/cartao/extrair`, `/api/cartao/analisar` | Faturas do cartão: exemplos, extração e análise do teto |
+| POST | `/api/superendividamento/plano` | Plano de pagamento da Lei 14.181 |
+| POST | `/api/golpe/analisar` | `{ mensagem }` → alertas de golpe da revisional |
 | GET | `/api/mercado/media?modalidade=&ano=&mes=` | Média da modalidade no mês |
 | GET | `/api/mercado/ranking?modalidade=&ano=&mes=` | Taxa por instituição |
 | GET | `/api/mapa?modalidade=&ano=&mes=` | Taxas e índice de reclamações por instituição |
@@ -142,11 +154,10 @@ JSON em `snake_case`, com enums como `"aquisicao_veiculos"`.
 
 ## Pendências conhecidas (ver `docs/BACKLOG.md`)
 
-- **Médias do SGS.** A série 20749 (veículos, % a.a.) está configurada. As demais modalidades usam as referências locais até a integração das séries mensais.
 - **Médias do SGS.** A API usa as séries mensais oficiais de oito modalidades. A semente guarda os meses dos contratos da demo e setembro de 2026, último mês publicado na consulta de 23/11/2026. Para meses mais recentes sem publicação, a resposta identifica o mês da média usada como aproximação.
-- **Desenrola 2.0:** a adesão estava prorrogada até 31/08/2026. Confirmar se houve nova prorrogação. Se não houve, a regra já responde "prazo encerrado".
+- **Desenrola 2.0:** a adesão de pessoas físicas terminou em 31/08/2026 e, até 28/11/2026, não houve nova prorrogação. A tela de saídas diz que o programa encerrou e aponta outras saídas. Se reabrir, mude `Desenrola:PrazoAdesao` e `Desenrola:VerificadoEm`.
 - **Cobertura do ranking offline.** O arquivo em `dados/mercado` contém o primeiro período com início em cada mês disponível da demo para cinco modalidades de pessoa física. A cobertura inclui novembro de 2025 e os meses de junho a outubro de 2026. A consulta à Olinda em 23/11/2026 retornou uma lista vazia para novembro de 2026.
-- **Extração real e OCR** ainda não foram medidos. É o item P1 do backlog.
+- **Extração de faturas** ainda não foi medida com um LLM de verdade (DT-03). A de contratos e a dos escaneados já foram (`docs/avaliacao-extracao.md`, `docs/avaliacao-escaneados.md`).
 
 ## Limites (não negociáveis)
 

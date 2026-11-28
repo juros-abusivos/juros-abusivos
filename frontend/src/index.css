@@ -222,7 +222,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---------------------------------------------------------------- mensagens */
 
-.aviso, .erro, .simulado, .avisos {
+.aviso, .erro, .avisos {
   border-radius: var(--raio-campo);
   padding: 12px 16px;
   margin: 0 0 16px;
@@ -232,7 +232,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .erro { background: var(--carimbo-fundo); color: var(--carimbo); border-left: 4px solid var(--carimbo); white-space: pre-wrap; }
 .avisos { background: var(--grifo-suave); border-left: 4px solid #d9b300; padding-left: 32px; }
 .avisos li + li { margin-top: 4px; }
-.simulado { background: var(--nevoa); color: var(--grafite); border-left: 4px solid var(--linha-forte); }
 .carregando { color: var(--grafite); font-size: var(--t-2); display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
 .carregando::before {
   content: '';
@@ -413,20 +412,22 @@ details.dados summary { cursor: pointer; color: var(--grafite); }
 }
 .documento h1 { font-size: var(--t-5); margin-bottom: 4px; }
 .documento .para { color: var(--grafite); margin-bottom: 28px; font-size: var(--t-2); }
-.documento [contenteditable] { outline: none; border-radius: 2px; }
-.documento [contenteditable]:hover { background: #fbfbf2; }
-.documento [contenteditable]:focus { background: var(--grifo-suave); }
 .documento table { margin-top: 8px; }
 .documento td:first-child { color: var(--grafite); width: 55%; }
 .campo-pessoal { background: var(--grifo-suave); }
+.campo-preenchido { border-bottom: 2px solid var(--grifo); }
+.dados-documento { margin-bottom: 20px; }
+.campo-erro { color: var(--carimbo); }
+input[aria-invalid="true"] { border-color: var(--carimbo); }
 @media (max-width: 640px) { .documento { padding: 28px 20px; } }
 
 @media print {
   body { background: #fff; }
-  .topo, .rodape, .nao-imprimir, .simulado { display: none !important; }
+  .topo, .rodape, .nao-imprimir { display: none !important; }
   .conteudo { padding: 0; max-width: none; }
   .documento { border: 0; box-shadow: none; padding: 0; max-width: none; }
-  .documento [contenteditable]:hover, .documento [contenteditable]:focus, .campo-pessoal { background: none; }
+  .campo-pessoal { background: none; }
+  .campo-preenchido { border-bottom: 0; }
 }
 
 @media (max-width: 640px) {

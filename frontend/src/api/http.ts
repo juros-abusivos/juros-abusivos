@@ -40,24 +40,3 @@ export const post = <T>(url: string, body: unknown) =>
   chamar<T>(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
 export const postForm = <T>(url: string, fd: FormData) => chamar<T>(url, { method: 'POST', body: fd })
-
-// ---------------------------------------------------------------- mocks
-
-/**
- * Grupos de endpoints que ainda não existem no backend.
- * Para trocar um grupo pelo backend real quando ele ficar pronto:
- *   VITE_APIS_REAIS=cartao,documentos npm run dev
- */
-export type GrupoMock = 'cartao' | 'documentos' | 'superendividamento' | 'golpe'
-
-const reais = new Set(
-  String(import.meta.env.VITE_APIS_REAIS ?? '')
-    .split(',')
-    .map(s => s.trim())
-    .filter(Boolean),
-)
-
-export const usaMock = (grupo: GrupoMock) => !reais.has(grupo) && !reais.has('todas')
-
-/** Latência artificial para a tela de carregamento aparecer como apareceria de verdade. */
-export const esperar = (ms = 450) => new Promise(r => setTimeout(r, ms))

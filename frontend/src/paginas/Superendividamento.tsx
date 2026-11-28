@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { api, NOME_MODALIDADE, type DividaPlano, type Modalidade } from '../api'
-import { Carregando, Erro, Simulado, useChamada } from '../componentes/comuns'
+import { Carregando, Erro, useChamada } from '../componentes/comuns'
 import { NumInput } from '../componentes/NumInput'
 import { useEstado } from '../estado'
 import { brl, pct } from '../formato'
@@ -80,7 +80,6 @@ export function Superendividamento() {
 
       {plano && (
         <section className="secao" aria-live="polite">
-          <Simulado simulado={plano.simulado} />
           <section className="recibo">
             <p className="recibo__origem">Renda de {brl(plano.renda_mensal)}, despesas essenciais de {brl(plano.despesas_essenciais)}</p>
             <div className="recibo__linha">

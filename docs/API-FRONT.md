@@ -1,13 +1,6 @@
 # API usada pelo frontend
 
-O frontend chama tudo por `frontend/src/api/index.ts`. Os endpoints que já existem no backend vão direto para ele. Os que ainda não existem rodam como **mock no navegador** (`frontend/src/api/mocks/`), com lógica próxima da real, e a tela mostra "Resultado simulado".
-
-Quando o backend implementar um grupo, ligue-o assim:
-
-```bash
-VITE_APIS_REAIS=cartao,documentos npm run dev     # só esses grupos vão para o backend
-VITE_APIS_REAIS=todas npm run dev                 # nenhum mock
-```
+O frontend chama tudo por `frontend/src/api/index.ts`, sempre no backend. Os mocks do navegador (`frontend/src/api/mocks/`) e a variável `VITE_APIS_REAIS` foram removidos em 28/11/2026, quando todos os grupos passaram a existir na API.
 
 Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidades como `aquisicao_veiculos`.
 
@@ -28,12 +21,13 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 | POST | `/api/cartao/analisar` | Cartão (resultado) |
 | POST | `/api/superendividamento/plano` | Plano de superendividamento |
 | POST | `/api/golpe/analisar` | É golpe? |
+| POST | `/api/documentos` | Documento pronto (seguro, tarifas, SAC, Consumidor.gov.br, cartão, plano) |
 
-> Cartão: o grupo inteiro existe desde 18/11 e já pode usar `VITE_APIS_REAIS=cartao`. `exemplos` e `analisar` batem com o mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
+> Cartão: o grupo inteiro existe desde 18/11. `exemplos` e `analisar` batem com o antigo mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
 
 > Correção feita em 14/11: `media` e `ranking` não aceitavam a modalidade em snake_case na query (o binder de query string ignora o conversor JSON e respondia 500). Agora o parse é manual e uma modalidade desconhecida responde 400.
 
-## A implementar (hoje mockados)
+## Grupos que nasceram como mock no navegador (todos implementados)
 
 ### Grupo `cartao` — espaço E3
 
@@ -68,7 +62,7 @@ Regras (as mesmas do mock):
 
 ### Grupo `documentos` — espaço E4
 
-**POST `/api/documentos`** `PedidoDocumento` → `Documento`
+**POST `/api/documentos`** `PedidoDocumento` → `Documento` · **implementado** (`Core/Saidas/Documentos.cs`)
 
 ```json
 { "tipo": "cancelamento_seguro", "contrato": {...}, "analise": {...}, "cartao": null, "plano": null }
@@ -83,7 +77,14 @@ Regras (as mesmas do mock):
 | `contestacao_cartao` | análise de cartão | `teto_rotativo_ultrapassado` |
 | `plano_superendividamento` | plano | depois de montar o plano |
 
-Regras de redação: o documento é do próprio consumidor, não é petição. Nunca diz "abusivo" nem "ilegal". Cita a norma. Pede resposta em 10 dias. Lembra de continuar pagando. Deixa entre colchetes os campos pessoais (`[seu nome completo]`, `[seu CPF]`): a tela os grifa e o usuário preenche antes de baixar o PDF. O PDF é gerado pelo navegador (`window.print` com CSS de impressão), então o backend só precisa devolver o texto.
+Regras de redação: o documento é do próprio consumidor, não é petição. Nunca diz "abusivo" nem "ilegal". Cita a norma. Pede resposta em 10 dias. Lembra de continuar pagando. Deixa entre colchetes os campos pessoais (`[seu nome completo]`, `[seu CPF]`, `[seu telefone e e-mail]`, `[protocolo do SAC]`, `[protocolo da Ouvidoria]`): a tela cria um campo de formulário para cada marcador distinto e troca todas as ocorrências pelo valor digitado. O texto do documento é só leitura. Por isso, **dois dados diferentes nunca podem usar o mesmo marcador**. Um marcador novo vira, sozinho, um campo de texto com o próprio nome como rótulo; para ter rótulo, dica ou máscara, cadastre-o em `CONHECIDOS` (`frontend/src/paginas/Documento.tsx`). O PDF é gerado pelo navegador (`window.print` com CSS de impressão), então o backend só precisa devolver o texto.
+
+Diferenças em relação ao mock, de propósito:
+- **400 quando falta o dado ou o motivo.** Além do que a tabela pede, o backend recusa `estorno_tarifa` sem sinal de tarifa com valor no contrato, `reclamacao_sac` sem sinal de cálculo e `contestacao_cartao` com o teto não ultrapassado. A resposta é `{ titulo, erros[] }`.
+- **Estorno soma cada tarifa uma vez**, mesmo que dois sinais apontem a mesma tarifa.
+- **Memória de cálculo** ganha a linha do IOF quando o cobrado passa do Decreto 6.306/2007.
+- **Plano:** as dívidas com `fora_do_plano` aparecem no anexo como "fora do plano" e num parágrafo com a base (CDC art. 104-A, § 1º), em vez de uma proposta nova.
+- **Contestação do cartão:** a orientação final pede para continuar pagando ao menos o mínimo da fatura.
 
 ### Grupo `superendividamento` — espaço E4
 
@@ -111,7 +112,7 @@ Dados inválidos (renda ou despesas negativas, nenhuma dívida, credor vazio, sa
 
 As regras detectam pagamento antecipado, "pare de pagar", promessa de resultado, contato a partir de processo, urgência, canal informal e advogado sem número da OAB. O risco é `alto` com pelo menos dois alertas de gravidade alta, ou um alto e pelo menos três alertas no total. Nos demais casos, é `medio` quando há alertas e `baixo` quando a lista está vazia. Cada alerta traz o primeiro trecho que disparou a regra para a tela grifar.
 
-Mensagem ausente ou em branco retorna 400 com `{ erro }`. Para usar a API no frontend local, rode `VITE_APIS_REAIS=golpe npm run dev`.
+Mensagem ausente ou em branco retorna 400 com `{ erro }`.
 
 ### Grupo `mapa` — espaço E6
 
