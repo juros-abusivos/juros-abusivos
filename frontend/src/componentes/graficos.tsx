@@ -2,7 +2,7 @@
 // recebido #C29A4A · custo na média #4E73B0 · acima da média #B42318 — passa CVD e normal-vision;
 // o ocre fica abaixo de 3:1 de contraste, por isso todo gráfico tem rótulo direto e tabela.
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { brl, brlCurto, mesCurto, pct } from '../formato'
+import { brl, brlCurto, mesCurto, pct, periodo as formatarPeriodo } from '../formato'
 
 export const COR = {
   recebido: '#C29A4A',
@@ -161,7 +161,7 @@ export function FaixaBancos({ taxas, sua, media, periodo }: { taxas: { nome: str
         </g>
       </svg>
       {elemento}
-      <small>Cada ponto é uma instituição ({periodo}). Taxa ao mês.</small>
+      <small>Cada ponto é uma instituição ({formatarPeriodo(periodo)}). Taxa ao mês.</small>
       <details className="dados">
         <summary>Ver em tabela</summary>
         <table>
@@ -273,7 +273,7 @@ export function Dispersao({ pontos, media }: { pontos: { nome: string; x: number
   const { ref, mostrar, esconder, elemento } = useDica()
   const L = useLargura(ref)
   const H = L < 500 ? 300 : 360
-  const m = { e: 52, d: 16, t: 16, b: 44 }
+  const m = { e: 68, d: 16, t: 16, b: 44 }
   const mx = marcas(Math.max(media ?? 0, ...pontos.map(p => p.x)) || 1, 6)
   const my = marcas(Math.max(...pontos.map(p => p.y)) || 1, 4)
   const sx = (v: number) => m.e + (v / mx.fim) * (L - m.e - m.d)

@@ -133,8 +133,10 @@ export function ResultadoContrato() {
             </div>
             <small>Simulação. A portabilidade é pedida no banco de destino, que faz a própria análise de crédito. Nada foi enviado.</small>
           </>
-        ) : (
+        ) : portab ? (
           <p>Não encontramos instituição com taxa menor para a portabilidade deste contrato.</p>
+        ) : (
+          <p>Não conseguimos simular a portabilidade agora. Volte em "Corrigir algum valor" e analise de novo.</p>
         )}
         <div className="acoes">
           {sinais.length > 0 && <Link className="botao" to="/documento?tipo=reclamacao_consumidor_gov">Montar reclamação para o Consumidor.gov.br</Link>}

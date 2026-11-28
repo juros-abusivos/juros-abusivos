@@ -5,8 +5,10 @@ namespace JuroAbusivo.Core.Saidas;
 /// <summary>
 /// Regras do Desenrola 2.0 (MP 1.355/2026). Valores em appsettings ("Desenrola") porque a MP pode
 /// ser prorrogada ou convertida em lei com outros números.
-/// ATENÇÃO: a pesquisa de 10/11/2026 registra adesão prorrogada até 31/08/2026. Confirmar se houve nova
-/// prorrogação antes da demo; se não houve, o produto deve dizer "programa encerrado" e mostrar outras saídas.
+/// Conferido em 24/11/2026 na ficha do Congresso: a MP 1.355 perdeu a eficácia em 31/08/2026, sem virar lei
+/// (congressonacional.leg.br/materias/medidas-provisorias/-/mpv/173846). O produto diz "prazo encerrado".
+/// O Desenrola 3.0 (MP 1.393/2026, vigente até 04/03/2027) tem outras regras e ainda não tem adesão do consumidor
+/// (repasse previsto para fev/2027): não reaproveite estas regras para ele. A tela de Saídas só informa.
 /// </summary>
 public sealed record RegrasDesenrola
 {

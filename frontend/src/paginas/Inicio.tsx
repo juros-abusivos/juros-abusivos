@@ -62,7 +62,7 @@ export function Inicio() {
           </div>
 
           <div className="consulta__resposta" aria-live="polite">
-            {falhou && <p className="apoio">Não conseguimos buscar a média agora. Confira se a API está rodando.</p>}
+            {falhou && <p className="apoio">Não conseguimos buscar a média agora. Tente de novo em instantes.</p>}
             {multiplo != null && media && (
               <>
                 <p className={`consulta__numero ${multiplo >= 1.5 ? 'consulta__numero--alto' : multiplo <= 1 ? 'consulta__numero--ok' : ''}`}>

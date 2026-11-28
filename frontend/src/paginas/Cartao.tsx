@@ -24,7 +24,8 @@ export function Cartao() {
     const r = await rodar(() => api.extrairFaturas(arquivos))
     if (!r) return
     setSimulado(!!r.simulado)
-    usar(r.emissor, r.faturas, r.avisos)
+    const escaneada = 'Pelo menos uma fatura é escaneada e foi lida como imagem. Confira os valores com mais atenção.'
+    usar(r.emissor, r.faturas, r.metodo === 'llm_imagem' ? [escaneada, ...r.avisos] : r.avisos)
   }
 
   const analisar = async () => {

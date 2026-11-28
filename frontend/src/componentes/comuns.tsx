@@ -4,7 +4,7 @@ import type { Gravidade, Sinal } from '../api'
 
 export function Simulado({ simulado }: { simulado?: boolean }) {
   if (!simulado) return null
-  return <p className="simulado">Resultado simulado no navegador: esta parte da API ainda está em construção.</p>
+  return <p className="simulado">Resultado simulado no navegador (mock ligado por VITE_APIS_MOCK).</p>
 }
 
 export function Erro({ erro }: { erro: string | null }) {

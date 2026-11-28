@@ -1,7 +1,6 @@
 // Ponto único de acesso à API. As telas importam só daqui.
-// Endpoints que já existem → real.ts. Os demais → mocks/, até o backend implementar
-// (o contrato de cada um está em docs/API-FRONT.md). Para usar o backend real num grupo:
-//   VITE_APIS_REAIS=cartao,documentos npm run dev      (ou VITE_APIS_REAIS=todas)
+// Tudo vai para o backend (contrato de cada endpoint em docs/API-FRONT.md). Alguns grupos têm mock, só sob pedido:
+//   VITE_APIS_MOCK=cartao,golpe npm run dev    (ou VITE_APIS_MOCK=todas)
 import { get, post, postForm, usaMock } from './http'
 import * as cartao from './mocks/cartao'
 import * as docs from './mocks/documentos'

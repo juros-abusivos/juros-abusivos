@@ -1,6 +1,5 @@
 // Tipos da API. Espelham os records C# (JSON em snake_case via Json.Opcoes no backend).
-// Os blocos marcados "MOCK" ainda não existem no backend: são o contrato que o backend deve implementar
-// (ver docs/API-FRONT.md).
+// O contrato de cada endpoint está em docs/API-FRONT.md.
 
 export type Modalidade =
   | 'credito_pessoal_nao_consignado'
@@ -131,7 +130,7 @@ export interface ResultadoElegibilidade {
   motivos: string[]
 }
 
-// ---------------------------------------------------------------- MOCK: cartão (E3)
+// ---------------------------------------------------------------- cartão (E3, existe no backend)
 
 export interface FaturaExtraida {
   /** Mês de referência, "AAAA-MM". */
@@ -164,6 +163,8 @@ export interface ResultadoExtracaoFaturas extends Simulavel {
   emissor: string
   faturas: FaturaExtraida[]
   avisos: string[]
+  /** Como as faturas foram lidas: "llm", "llm_imagem" (PDF escaneado) ou "gabarito". */
+  metodo?: string
 }
 
 export interface SaidaCartao {
@@ -203,7 +204,7 @@ export interface AnaliseCartao extends Simulavel {
   sinais: Sinal[]
 }
 
-// ---------------------------------------------------------------- MOCK: documentos (E4)
+// ---------------------------------------------------------------- documentos (E4, existe no backend)
 
 export type TipoDocumento =
   | 'cancelamento_seguro'
@@ -231,7 +232,7 @@ export interface Documento extends Simulavel {
   orientacoes: string[]
 }
 
-// ---------------------------------------------------------------- MOCK: superendividamento (E4)
+// ---------------------------------------------------------------- superendividamento (E4, existe no backend)
 
 export interface DividaPlano {
   credor: string
@@ -256,11 +257,12 @@ export interface PlanoSuperendividamento extends Simulavel {
   comprometimento_atual_pct: number
   prazo_meses: number
   viavel: boolean
-  propostas: { credor: string; modalidade: Modalidade; saldo: number; parcela_atual: number; parcela_proposta: number; prazo_meses: number }[]
+  /** fora_do_plano: dívida com garantia real (veículo), que a lei deixa fora da repactuação; mantém a parcela atual. */
+  propostas: { credor: string; modalidade: Modalidade; saldo: number; parcela_atual: number; parcela_proposta: number; prazo_meses: number; fora_do_plano?: boolean }[]
   observacoes: string[]
 }
 
-// ---------------------------------------------------------------- MOCK: detector de golpe (E5)
+// ---------------------------------------------------------------- detector de golpe (E5)
 
 export interface AnaliseGolpe extends Simulavel {
   risco: 'alto' | 'medio' | 'baixo'

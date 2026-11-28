@@ -45,8 +45,19 @@ export function Saidas() {
       </section>
 
       <section className="secao" aria-labelledby="s-desenrola">
-        <h2 id="s-desenrola">Desenrola 2.0</h2>
-        <p>Desconto para dívidas antigas em atraso de quem ganha até 5 salários mínimos. Veja se a sua dívida se encaixa.</p>
+        <h2 id="s-desenrola">Desenrola</h2>
+        <p>
+          <strong>Desenrola 2.0: encerrado.</strong> A adesão terminou em 31/08/2026, quando a medida provisória perdeu a validade. Abaixo você
+          ainda pode ver se a sua dívida se encaixava nas regras.
+        </p>
+        <p>
+          <strong>Desenrola 3.0: ainda sem inscrição para o consumidor.</strong> Criado em 25/09/2026 (MP 1.393), vale para dívidas de menos de
+          R$ 10 mil que naquela data tinham mais de 720 e menos de 1.645 dias de atraso. Primeiro o governo compra as dívidas dos credores; a renegociação com as pessoas está prevista
+          para fevereiro de 2027 e depende do Congresso. Desconfie de quem cobrar para inscrever você.{' '}
+          <a href="https://www12.senado.leg.br/noticias/materias/2026/09/28/desenrola-brasil-3-0-ja-esta-em-vigor-veja-como-funciona" target="_blank" rel="noreferrer">
+            Como funciona (Senado)
+          </a>
+        </p>
         <div className="painel">
           <div className="grade">
             <label>Tipo de dívida
@@ -70,10 +81,10 @@ export function Saidas() {
           {resultado && (
             <div aria-live="polite" style={{ marginTop: 16 }}>
               {resultado.elegivel ? (
-                <p><strong>A dívida se encaixa nas regras do programa.</strong> Procure o credor ou a plataforma oficial do Desenrola para ver a oferta.</p>
+                <p><strong>A dívida se encaixa nas regras do Desenrola 2.0.</strong> Procure o credor ou a plataforma oficial do Desenrola para ver a oferta.</p>
               ) : (
                 <>
-                  <p><strong>Esta dívida não se encaixa no Desenrola:</strong></p>
+                  <p><strong>Esta dívida não pode entrar no Desenrola 2.0:</strong></p>
                   <ul>{resultado.motivos.map(m => <li key={m}>{m}</li>)}</ul>
                 </>
               )}
