@@ -53,12 +53,12 @@ Prioridade: **P0** a demo não existe sem isso · **P1** o que diferencia no jú
 
 | # | P | Tarefa | Pronto quando |
 |---|---|---|---|
-| 4-1 | P0 | **Verificar a situação do Desenrola 2.0** (houve prorrogação depois de 31/08/2026?) e ajustar `Desenrola:PrazoAdesao` | A tela diz a verdade sobre o programa |
+| 4-1 | P0 | **Verificar a situação do Desenrola 2.0** (houve prorrogação depois de 31/08/2026?) e ajustar `Desenrola:PrazoAdesao` | A tela diz a verdade sobre o programa. **Feito em 28/11:** não houve prorrogação depois de 31/08/2026 (MP perdeu a validade). `GET /api/saidas/desenrola` informa a situação, e a tela de saídas mostra "adesão encerrada" no lugar do formulário. Rever `Desenrola:PrazoAdesao` se o governo reabrir |
 | 4-2 | P0 | **Documento pronto:** pedido de cancelamento do seguro e estorno para SAC e ouvidoria, e texto para o Consumidor.gov.br, com o cálculo anexado (PDF) | CTR-002 → PDF baixável em 1 clique. **Backend feito em 28/11:** `POST /api/documentos` gera os 6 tipos (`Core/Saidas/Documentos.cs`, testes em `DocumentosApiTests`); o PDF sai do navegador. Mocks do navegador removidos: todas as telas usam a API |
-| 4-3 | P0 | Polir o frontend: estados de carregamento, mobile, gráfico "sua parcela × parcela na média" | Demo fluida no celular |
+| 4-3 | P0 | Polir o frontend: estados de carregamento, mobile, gráfico "sua parcela × parcela na média" | Demo fluida no celular. **Feito em 28/11:** gráfico "Sua parcela × parcela na média" no resultado; tabelas já rolam no celular e as telas já têm carregamento. Falta conferir num celular de verdade |
 | 4-4 | P1 | Plano de superendividamento em PDF (usa 2-4) para levar ao Procon ou à Defensoria | Família fictícia com 4 dívidas → PDF |
 | 4-5 | P1 | E5 — detector de golpe da revisional: regras sobre a mensagem colada (pagamento antecipado, "pare de pagar", promessa de resultado) | 3 mensagens de exemplo → alertas |
-| 4-6 | P0 | Deploy (Azure App Service ou Render para a API + Vercel ou Static Web Apps para o front) e vídeo da demo | URL pública estável até 28/11 |
+| 4-6 | P0 | Deploy (Azure App Service ou Render para a API + Vercel ou Static Web Apps para o front) e vídeo da demo | URL pública estável até 28/11. **Preparado em 28/11:** `Dockerfile` (a API serve o front) e `render.yaml`, testados localmente com o build de produção. Falta criar o serviço na conta do time e gravar o vídeo |
 | 4-7 | P0 | Pitch: problema (183 mil queixas/ano sobre cálculo de juros) → demo da CTR-002 → métricas da avaliação → "o banco vai mostrar em 2027; a gente mostra hoje" | Ensaiado 3 vezes |
 
 ## Calendário sugerido

@@ -120,6 +120,12 @@ export interface DividaDesenrola {
   dias_em_atraso: number
 }
 
+export interface SituacaoDesenrola {
+  aberto: boolean
+  prazo_adesao: string
+  verificado_em: string
+}
+
 export interface ResultadoElegibilidade {
   elegivel: boolean
   motivos: string[]

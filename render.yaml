@@ -1,0 +1,26 @@
+# Blueprint do Render (render.com → New → Blueprint → aponte para este repositório).
+# Um serviço web Docker: a API serve o front e os dados. Plano gratuito dorme após 15 min sem acesso;
+# abra a URL uns minutos antes da demo.
+services:
+  - type: web
+    name: juro-abusivo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/saude
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      # Extração: "gabarito" (upload com CTR-xxx/FAT-xxx no nome, sem LLM) ou "llm" (lê qualquer PDF).
+      - key: Extracao__Modo
+        value: gabarito
+      # Para o modo llm com Claude, descomente e cadastre a chave como segredo no painel (nunca no git):
+      # - key: Llm__Provedor
+      #   value: anthropic
+      # - key: Llm__BaseUrl
+      #   value: https://api.anthropic.com/
+      # - key: Llm__Modelo
+      #   value: claude-haiku-5-5
+      # - key: JURO_LLM_API_KEY
+      #   sync: false

@@ -5,8 +5,9 @@ namespace JuroAbusivo.Core.Saidas;
 /// <summary>
 /// Regras do Desenrola 2.0 (MP 1.355/2026). Valores em appsettings ("Desenrola") porque a MP pode
 /// ser prorrogada ou convertida em lei com outros números.
-/// ATENÇÃO: a pesquisa de 10/11/2026 registra adesão prorrogada até 31/08/2026. Confirmar se houve nova
-/// prorrogação antes da demo; se não houve, o produto deve dizer "programa encerrado" e mostrar outras saídas.
+/// Situação: a adesão de pessoas físicas foi prorrogada até 31/08/2026, data em que a MP perdeu a validade.
+/// Em 28/11/2026 não havia notícia de nova prorrogação: o produto diz "adesão encerrada" e mostra outras saídas.
+/// Se o governo reabrir, basta mudar Desenrola:PrazoAdesao e Desenrola:VerificadoEm no appsettings.
 /// </summary>
 public sealed record RegrasDesenrola
 {
@@ -18,7 +19,13 @@ public sealed record RegrasDesenrola
     public double SalarioMinimo { get; init; } = 1621.00;
     public double RendaMaximaEmSalarios { get; init; } = 5;
     public DateOnly PrazoAdesao { get; init; } = new(2026, 8, 31);
+
+    /// <summary>Última vez que alguém conferiu o prazo nas fontes oficiais. A tela mostra essa data.</summary>
+    public DateOnly VerificadoEm { get; init; } = new(2026, 11, 28);
 }
+
+/// <summary>Se a adesão está aberta hoje. A tela usa para não oferecer um programa encerrado.</summary>
+public sealed record SituacaoDesenrola(bool Aberto, DateOnly PrazoAdesao, DateOnly VerificadoEm);
 
 public sealed record DividaParaDesenrola(Modalidade Modalidade, DateOnly DataContratacao, int DiasEmAtraso);
 
@@ -26,6 +33,12 @@ public sealed record ResultadoElegibilidade(bool Elegivel, IReadOnlyList<string>
 
 public static class Desenrola
 {
+    public static SituacaoDesenrola Situacao(DateOnly hoje, RegrasDesenrola? regras = null)
+    {
+        var r = regras ?? new RegrasDesenrola();
+        return new SituacaoDesenrola(hoje <= r.PrazoAdesao, r.PrazoAdesao, r.VerificadoEm);
+    }
+
     public static ResultadoElegibilidade Verificar(DividaParaDesenrola d, double rendaMensal, DateOnly hoje, RegrasDesenrola? regras = null)
     {
         var r = regras ?? new RegrasDesenrola();

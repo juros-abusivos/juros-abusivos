@@ -67,6 +67,15 @@ builder.Services.AddSingleton<IExtratorFaturas>(sp => modoExtracao == "llm"
 
 var app = builder.Build();
 app.UseCors();
+
+// Produção: o front compilado (frontend/dist) vai para wwwroot e é servido pela própria API,
+// na mesma origem; assim não há CORS nem segunda hospedagem. Em dev, wwwroot não existe e o Vite serve o front.
+var servirFront = Directory.Exists(Path.Combine(raiz, "wwwroot"));
+if (servirFront)
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+}
 app.UseExceptionHandler();
 
 // ContratoInvalidoException → 400 com a lista de erros
@@ -105,6 +114,9 @@ api.MapPost("/saidas/portabilidade", async (PedidoAnalise p, AnalisadorContrato 
     var ranking = await mercado.TaxasPorInstituicaoAsync(p.Contrato.Modalidade, hoje.Year, hoje.Month, ct);
     return Results.Ok(Portabilidade.Simular(p.Contrato, analise.Calculo.TaxaEfetivaAm, ranking, hoje));
 });
+
+api.MapGet("/saidas/desenrola", (DateOnly? hoje) =>
+    Desenrola.Situacao(hoje ?? DateOnly.FromDateTime(DateTime.Today), regrasDesenrola));
 
 api.MapPost("/saidas/desenrola", (PedidoDesenrola p) =>
     Results.Ok(Desenrola.Verificar(p.Divida, p.RendaMensal, p.Hoje ?? DateOnly.FromDateTime(DateTime.Today), regrasDesenrola)));
@@ -193,6 +205,11 @@ api.MapPost("/golpe/analisar", (PedidoAnaliseGolpe p) =>
     string.IsNullOrWhiteSpace(p.Mensagem)
         ? Results.BadRequest(new { erro = "Informe a mensagem que você recebeu." })
         : Results.Ok(AnalisadorGolpe.Analisar(p.Mensagem)));
+
+// Rotas do front (BrowserRouter): qualquer caminho fora de /api devolve o index.html.
+// Rota de API inexistente continua 404 em JSON (a rota /api/... é mais específica que o fallback geral).
+api.MapFallback(() => Results.NotFound(new { erro = "Rota da API não encontrada." }));
+if (servirFront) app.MapFallbackToFile("index.html");
 
 app.Run();
 

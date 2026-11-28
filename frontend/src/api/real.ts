@@ -8,6 +8,7 @@ import type {
   ResultadoElegibilidade,
   ResultadoExtracao,
   SimulacaoPortabilidade,
+  SituacaoDesenrola,
   TaxaInstituicao,
   TaxaMedia,
 } from './tipos'
@@ -30,6 +31,7 @@ export const real = {
   portabilidade: (contrato: Contrato, dataReferencia?: string) =>
     post<SimulacaoPortabilidade>('/api/saidas/portabilidade', { contrato, data_referencia: dataReferencia }),
 
+  situacaoDesenrola: () => get<SituacaoDesenrola>('/api/saidas/desenrola'),
   desenrola: (divida: DividaDesenrola, rendaMensal: number, hoje?: string) =>
     post<ResultadoElegibilidade>('/api/saidas/desenrola', { divida, renda_mensal: rendaMensal, hoje }),
 
