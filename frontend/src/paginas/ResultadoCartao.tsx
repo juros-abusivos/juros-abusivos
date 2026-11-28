@@ -94,6 +94,21 @@ export function ResultadoCartao() {
             Para quitar o saldo de {brl(a.saldo_atual)} em {referencia.prazo_meses} meses. A linha tracejada é o que você pagaria se nada
             mudasse. {referencia.observacao}
           </p>
+          {/* Sem saída que economize, não há recomendação (DT-02): a mensagem vem antes do gráfico, não depois. */}
+          {!melhor && (
+            <p className="painel">
+              {teto.ultrapassou ? (
+                <>
+                  <strong>Trocar de dívida não compensa agora.</strong> Com o teto atingido, nenhum encargo novo pode ser cobrado: quitar o saldo
+                  de {brl(a.saldo_atual)} sai mais barato que qualquer opção abaixo. O caminho é{' '}
+                  <Link to="/documento?tipo=contestacao_cartao">contestar os {brl(teto.excedente)} cobrados a mais</Link> e pedir o
+                  parcelamento do saldo sem juros.
+                </>
+              ) : (
+                <><strong>Nenhuma das opções abaixo sai mais barata</strong> do que continuar como está.</>
+              )}
+            </p>
+          )}
           <BarrasCusto
             barras={saidas.map(s => ({ nome: s.nome, valor: s.custo_total, destaque: s.recomendada, detalhe: `${pct(s.taxa_am)} a.m., ${s.prazo_meses}x de ${brl(s.parcela)}` }))}
             referencia={{ nome: referencia.nome, valor: referencia.custo_total }}
@@ -114,12 +129,6 @@ export function ResultadoCartao() {
               </tbody>
             </table>
           </div>
-          {teto.ultrapassou && (
-            <p className="apoio">
-              Com o teto atingido, nenhuma troca sai mais barata que quitar o saldo sem novos encargos. O caminho é contestar o excedente e pedir o
-              parcelamento sem juros.
-            </p>
-          )}
         </section>
       )}
 

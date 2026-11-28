@@ -206,9 +206,10 @@ export async function analisarCartao(emissor: string, faturas: FaturaExtraida[])
     saidas.push(opcao('credito_pessoal', 'Crédito pessoal (média do mercado)', TAXAS.pessoal, 'Taxa média do mercado; seu banco pode cobrar mais ou menos.'))
     saidas.push(opcao('portabilidade', 'Crédito pessoal em banco mais barato', TAXAS.pessoalBarato, 'Taxa de um banco entre os 25% mais baratos que atendem perfis como o seu.'))
     saidas.push(opcao('consignado_clt', 'Consignado CLT', TAXAS.consignadoClt, 'Só para quem tem carteira assinada. A parcela é descontada do salário.'))
-    const candidatas = saidas.filter(s => s.codigo !== 'consignado_clt')
-    const melhor = candidatas.reduce((a, b) => (b.custo_total < a.custo_total ? b : a))
-    melhor.recomendada = true
+    // Mesma regra do backend: só recomenda se economizar (DT-02).
+    const candidatas = saidas.filter(s => s.codigo !== 'consignado_clt' && s.economia > 0)
+    const melhor = candidatas.reduce<SaidaCartao | null>((a, b) => (a === null || b.custo_total < a.custo_total ? b : a), null)
+    if (melhor) melhor.recomendada = true
     saidas.sort((a, b) => a.custo_total - b.custo_total)
   }
 

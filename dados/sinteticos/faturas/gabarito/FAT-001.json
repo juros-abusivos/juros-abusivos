@@ -197,7 +197,7 @@
           "parcela": 417.02,
           "custo_total": 5004.24,
           "economia": -1135.5,
-          "recomendada": true
+          "recomendada": false
         },
         {
           "codigo": "credito_pessoal",

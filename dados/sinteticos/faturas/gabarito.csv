@@ -1,4 +1,4 @@
 codigo,id,emissor,n_faturas,primeiro_mes,ultimo_mes,saldo_atual,valor_original,encargos_cobrados,excedente,teto_ultrapassado,padrao_vulnerabilidade,faturas_com_credito_caro,saida_recomendada,sinais
-FAT-001,rotativo-longo,Banco Fictício Alfa,8,2026-03,2026-10,3868.74,2800.0,3687.59,887.59,True,True,6,portabilidade,teto_rotativo_ultrapassado;padrao_vulnerabilidade
+FAT-001,rotativo-longo,Banco Fictício Alfa,8,2026-03,2026-10,3868.74,2800.0,3687.59,887.59,True,True,6,,teto_rotativo_ultrapassado;padrao_vulnerabilidade
 FAT-002,tres-em-seis,Banco Digital Fictício Zeta,6,2026-05,2026-10,611.41,600.0,302.41,0.0,False,True,4,portabilidade,padrao_vulnerabilidade
 FAT-003,parcelou,Cooperativa Fictícia Gama,6,2026-05,2026-10,2107.95,0.0,0.0,0.0,False,False,1,portabilidade,
