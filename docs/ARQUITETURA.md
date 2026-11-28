@@ -47,7 +47,7 @@ O `ContratoExtraido` (em `Core/Modelos/Contrato.cs`) é o centro do sistema. Ele
 Para adicionar um campo:
 1. Adicione o campo ao record.
 2. Adicione-o ao exemplo em `Extracao/Prompt.cs`.
-3. Adicione-o a `frontend/src/api.ts`.
+3. Adicione-o a `frontend/src/api/index.ts`.
 4. Se o gabarito tiver o dado, mapeie-o em `Core/Sinteticos/Gabarito.cs`.
 
 ## LGPD

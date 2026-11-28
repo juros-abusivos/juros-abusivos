@@ -77,7 +77,7 @@ No modo padrão (`Extracao:Modo = gabarito`), o upload só reconhece os PDFs sin
 | Plano inviável | Mude o saldo de uma dívida para 200.000 | Prazo de 60 meses, com a observação "cobre X% do saldo total" |
 | Renda não cobre | Mude as despesas para 5.000 | Disponível de R$ 0,00 e orientação para procurar a Defensoria |
 
-**Comparar com o mock:** rode o front **sem** a variável `VITE_APIS_REAIS`. No primeiro teste, o mock mostra parcelas maiores, que somam R$ 26.100 para uma dívida de R$ 25.600. É a diferença intencional descrita no PR.
+**Comparar com o mock:** rode o front com `$env:VITE_APIS_MOCK = "cartao,superendividamento"` (desde 24/11 tudo vai para a API por padrão). No primeiro teste, o mock mostra parcelas maiores, que somam R$ 26.100 para uma dívida de R$ 25.600. É a diferença intencional descrita no PR.
 
 **O que observar:**
 - A dívida de veículo aparece sem rótulo de "fora do plano" (DT-07). Hoje só a observação explica.

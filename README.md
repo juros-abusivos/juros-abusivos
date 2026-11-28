@@ -9,7 +9,7 @@ O usuário envia o contrato de crédito. O app lê o documento, recalcula o cust
 
 ## Rodando
 
-Pré-requisitos: .NET 10 SDK (LTS, suporte até nov/2028) e Node 20+. A versão do SDK fica fixada em `backend/global.json`.
+Pré-requisitos: .NET 10 SDK (LTS, suporte até nov/2028) e Node 20.19+ ou 22.12+ (exigência do Vite 8; com Node 22.9 o `npm install` pula o binário do rolldown e o build falha com "Cannot find native binding"). A versão do SDK fica fixada em `backend/global.json`.
 
 ```bash
 # API em http://localhost:5080
@@ -26,10 +26,13 @@ Abra http://localhost:5173. Em **Meu contrato**, escolha "Carro usado em finance
 
 ### Frontend e mocks
 
-O Mapa do Juro consulta a API diretamente e combina taxas da Olinda com o índice trimestral de reclamações do Banco Central. As telas que usam respostas simuladas exibem o aviso "Resultado simulado". O contrato de cada API está em `docs/API-FRONT.md`. Para ativar os demais grupos já integrados ao backend, use:
+O front cobre todas as telas: Início, Meu contrato, Cartão, Saídas, Plano de superendividamento, É golpe?, Mapa do Juro e Documento pronto. Todas usam a API. O Mapa do Juro combina taxas da Olinda com o índice trimestral de reclamações do Banco Central. O contrato de cada API está em `docs/API-FRONT.md`.
+
+Cartão, documentos, superendividamento e golpe ainda têm um mock no navegador, para mexer na tela sem depender do backend. Com o mock ligado, a tela avisa "Resultado simulado". Contratos, mercado e mapa sempre precisam da API.
 
 ```bash
-VITE_APIS_REAIS=cartao,documentos npm run dev    # ou VITE_APIS_REAIS=todas
+npm run dev                                    # tudo na API
+VITE_APIS_MOCK=cartao,golpe npm run dev        # força o mock de alguns grupos (ou VITE_APIS_MOCK=todas)
 ```
 
 ### Testes e avaliação
@@ -144,7 +147,7 @@ JSON em `snake_case`, com enums como `"aquisicao_veiculos"`.
 
 - **Médias do SGS.** A série 20749 (veículos, % a.a.) está configurada. As demais modalidades usam as referências locais até a integração das séries mensais.
 - **Médias do SGS.** A API usa as séries mensais oficiais de oito modalidades. A semente guarda os meses dos contratos da demo e setembro de 2026, último mês publicado na consulta de 23/11/2026. Para meses mais recentes sem publicação, a resposta identifica o mês da média usada como aproximação.
-- **Desenrola 2.0:** a adesão estava prorrogada até 31/08/2026. Confirmar se houve nova prorrogação. Se não houve, a regra já responde "prazo encerrado".
+- **Desenrola:** o 2.0 acabou em 31/08/2026 (a MP 1.355 perdeu a eficácia). O 3.0 (MP 1.393, até 04/03/2027) ainda não tem adesão do consumidor; a tela de Saídas só informa. Conferido em 24/11 nas páginas do Congresso e do Senado; conferir de novo antes da final.
 - **Cobertura do ranking offline.** O arquivo em `dados/mercado` contém o primeiro período com início em cada mês disponível da demo para cinco modalidades de pessoa física. A cobertura inclui novembro de 2025 e os meses de junho a outubro de 2026. A consulta à Olinda em 23/11/2026 retornou uma lista vazia para novembro de 2026.
 - **Extração real e OCR** ainda não foram medidos. É o item P1 do backlog.
 

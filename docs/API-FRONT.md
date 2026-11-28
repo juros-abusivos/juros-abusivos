@@ -1,13 +1,14 @@
 # API usada pelo frontend
 
-O frontend chama tudo por `frontend/src/api/index.ts`. Os endpoints que já existem no backend vão direto para ele. Os que ainda não existem rodam como **mock no navegador** (`frontend/src/api/mocks/`), com lógica próxima da real, e a tela mostra "Resultado simulado".
+O frontend chama tudo por `frontend/src/api/index.ts`. Desde 24/11, **todos os grupos vão para o backend por padrão**. `VITE_APIS_REAIS` não é mais necessária e é ignorada.
 
-Quando o backend implementar um grupo, ligue-o assim:
+Os grupos `cartao`, `documentos`, `superendividamento` e `golpe` ainda têm um mock no navegador (`frontend/src/api/mocks/`), com lógica próxima da real, para mexer na tela sem depender do backend. Com ele, a tela mostra "Resultado simulado":
 
 ```bash
-VITE_APIS_REAIS=cartao,documentos npm run dev     # só esses grupos vão para o backend
-VITE_APIS_REAIS=todas npm run dev                 # nenhum mock
+VITE_APIS_MOCK=cartao npm run dev          # força o mock de um grupo (ou VITE_APIS_MOCK=todas)
 ```
+
+Contratos, saídas, mercado e mapa não têm mock: sempre precisam da API.
 
 Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidades como `aquisicao_veiculos`.
 
@@ -28,12 +29,13 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 | POST | `/api/cartao/analisar` | Cartão (resultado) |
 | POST | `/api/superendividamento/plano` | Plano de superendividamento |
 | POST | `/api/golpe/analisar` | É golpe? |
+| POST | `/api/documentos` | Documento pronto |
 
-> Cartão: o grupo inteiro existe desde 18/11 e já pode usar `VITE_APIS_REAIS=cartao`. `exemplos` e `analisar` batem com o mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
+> Cartão: o grupo inteiro existe desde 18/11. `exemplos` e `analisar` batem com o mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
 
 > Correção feita em 14/11: `media` e `ranking` não aceitavam a modalidade em snake_case na query (o binder de query string ignora o conversor JSON e respondia 500). Agora o parse é manual e uma modalidade desconhecida responde 400.
 
-## A implementar (hoje mockados)
+## Contrato de cada grupo
 
 ### Grupo `cartao` — espaço E3
 
@@ -63,12 +65,19 @@ Regras (as mesmas do mock):
 | `vulnerabilidade` | faturas, entre as últimas 6, com `saldo_rotativo > 0` ou parcelamento contratado nela (`numero == 1`); padrão se ≥ 3 (Res. BCB 602) |
 | `saldo_atual` | rotativo da última fatura + valor presente das parcelas restantes do parcelamento |
 | `referencia` | "continuar como está": rotativo por 12 meses com juros limitados pela folga do teto, ou as parcelas restantes do parcelamento |
-| `saidas` | Price no mesmo prazo, com as taxas médias de set/2026 (parcelamento 9,37%, pessoal 6,42%, pessoal barato 4,20%, consignado CLT 3,75%); `recomendada` = mais barata, sem contar o consignado CLT (exige carteira assinada) |
+| `saidas` | Price no mesmo prazo, com as taxas médias de set/2026 (parcelamento 9,37%, pessoal 6,42%, pessoal barato 4,20%, consignado CLT 3,75%); `recomendada` = mais barata, sem contar o consignado CLT (exige carteira assinada), **e só se economizar** (`economia > 0`). Se nenhuma economizar, nenhuma é recomendada: é o caso do teto já atingido (FAT-001), em que a tela manda contestar o excedente |
 | `sinais` | `teto_rotativo_ultrapassado` (alta), `padrao_vulnerabilidade` (média) |
 
 ### Grupo `documentos` — espaço E4
 
-**POST `/api/documentos`** `PedidoDocumento` → `Documento`
+**POST `/api/documentos`** `PedidoDocumento` → `Documento` · **implementado** (`Core/Saidas/Documentos.cs`, testes em `DocumentosTests`)
+
+Faltando o que o tipo precisa (tabela abaixo), responde 400 com `{ titulo, erros[] }`. Além da tabela, o backend recusa: `estorno_tarifa` sem sinal de tarifa com valor, `reclamacao_sac` sem sinal de cálculo e `contestacao_cartao` com o teto não ultrapassado. Diferenças em relação ao mock:
+- Dois sinais da mesma tarifa (`avaliacao_sem_laudo` e `avaliacao_em_zero_km`) viram um item só, e o total do estorno não soma a tarifa duas vezes.
+- O cancelamento do seguro só diz "sem termo separado e sem opção de recusa" quando o contrato não tem termo apartado, que é o mesmo critério do sinal `seguro_sem_opcao`.
+- No plano, a dívida `fora_do_plano` aparece no anexo como "Fora do plano (garantia real)", com a parcela atual mantida.
+- Sinais de cálculo pelo prefixo, como diz a tabela (`cet_*`, `iof_*`, `capitalizacao_*`, `margem_*`, mais `taxa_efetiva_divergente` e `acima_teto_inss`).
+- O plano não pede resposta em 10 dias, porque vai ao Procon ou à Defensoria, para uma audiência.
 
 ```json
 { "tipo": "cancelamento_seguro", "contrato": {...}, "analise": {...}, "cartao": null, "plano": null }
@@ -111,7 +120,7 @@ Dados inválidos (renda ou despesas negativas, nenhuma dívida, credor vazio, sa
 
 As regras detectam pagamento antecipado, "pare de pagar", promessa de resultado, contato a partir de processo, urgência, canal informal e advogado sem número da OAB. O risco é `alto` com pelo menos dois alertas de gravidade alta, ou um alto e pelo menos três alertas no total. Nos demais casos, é `medio` quando há alertas e `baixo` quando a lista está vazia. Cada alerta traz o primeiro trecho que disparou a regra para a tela grifar.
 
-Mensagem ausente ou em branco retorna 400 com `{ erro }`. Para usar a API no frontend local, rode `VITE_APIS_REAIS=golpe npm run dev`.
+Mensagem ausente ou em branco retorna 400 com `{ erro }`.
 
 ### Grupo `mapa` — espaço E6
 
