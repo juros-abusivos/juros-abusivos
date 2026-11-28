@@ -358,4 +358,32 @@ public class ApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
         Assert.Equal(HttpStatusCode.BadRequest, status);
         Assert.Contains(r!["erros"]!.AsArray(), m => m!.GetValue<string>().Contains(trechoDoErro));
     }
+
+    // ---------- documentos (E4) ----------
+
+    [Fact]
+    public async Task Documento_da_ctr002_sai_com_o_que_a_tela_da_resultado_manda()
+    {
+        // Como o front faz: exemplo → analisar → documentos, reenviando contrato e análise como vieram.
+        var contrato = await ContratoCtr002();
+        var (_, analise) = await Post("/api/analisar", new JsonObject { ["contrato"] = contrato.DeepClone() }.ToJsonString());
+        var pedido = new JsonObject { ["tipo"] = "cancelamento_seguro", ["contrato"] = contrato.DeepClone(), ["analise"] = analise!.DeepClone(), ["cartao"] = null, ["plano"] = null };
+
+        var (status, r) = await Post("/api/documentos", pedido.ToJsonString());
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("cancelamento_seguro", r!["tipo"]!.GetValue<string>());
+        Assert.StartsWith("Eu, [seu nome completo], CPF [seu CPF]", r["paragrafos"]![0]!.GetValue<string>());
+        Assert.All(r["anexo"]!["linhas"]!.AsArray(), l => Assert.Equal(2, l!.AsArray().Count));
+        Assert.Contains(r["orientacoes"]!.AsArray(), o => o!.GetValue<string>().StartsWith("Continue pagando"));
+        Assert.Null(r["simulado"]);
+    }
+
+    [Fact]
+    public async Task Documento_sem_os_dados_necessarios_e_400_com_o_motivo()
+    {
+        var (status, r) = await Post("/api/documentos", """{ "tipo": "contestacao_cartao" }""");
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Contains(r!["erros"]!.AsArray(), m => m!.GetValue<string>().Contains("uma análise de cartão"));
+    }
 }

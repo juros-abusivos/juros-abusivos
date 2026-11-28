@@ -143,6 +143,12 @@ api.MapPost("/superendividamento/plano", (PedidoPlano p) =>
         ? Results.BadRequest(new { titulo = "Dados do plano inválidos", erros })
         : Results.Ok(Superendividamento.Montar(p, regrasSuperendividamento)));
 
+// E4 — documento pronto (o texto; o PDF é gerado pelo navegador)
+api.MapPost("/documentos", (PedidoDocumento p) =>
+    Documentos.Validar(p) is { Count: > 0 } erros
+        ? Results.BadRequest(new { titulo = "Não dá para gerar este documento", erros })
+        : Results.Ok(Documentos.Gerar(p)));
+
 // E3 — cartão de crédito
 api.MapGet("/cartao/exemplos", () =>
 {

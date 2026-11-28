@@ -7,6 +7,22 @@ import { data, hojeIso } from '../formato'
 
 const TIPOS: TipoDocumento[] = ['cancelamento_seguro', 'estorno_tarifa', 'reclamacao_sac', 'reclamacao_consumidor_gov', 'contestacao_cartao', 'plano_superendividamento']
 
+/** Para onde voltar quando o documento não pôde ser montado (padrão: resultado do contrato). */
+const VOLTAR: Partial<Record<TipoDocumento, string>> = {
+  contestacao_cartao: '/cartao/resultado',
+  plano_superendividamento: '/saidas/superendividamento',
+}
+
+const DO_CONTRATO = 'Cálculo feito pelo Juro Abusivo? a partir dos valores do próprio contrato e das taxas médias do Banco Central.'
+const RODAPE_ANEXO: Record<TipoDocumento, string> = {
+  cancelamento_seguro: DO_CONTRATO,
+  estorno_tarifa: DO_CONTRATO,
+  reclamacao_sac: DO_CONTRATO,
+  reclamacao_consumidor_gov: DO_CONTRATO,
+  contestacao_cartao: 'Cálculo feito pelo Juro Abusivo? a partir dos valores das próprias faturas.',
+  plano_superendividamento: 'Proposta calculada pelo Juro Abusivo? a partir da renda, das despesas e das dívidas informadas, sem novos juros.',
+}
+
 /** Destaca os campos que a pessoa precisa preencher, como [seu nome completo]. */
 function campos(texto: string): ReactNode[] {
   return texto.split(/(\[[^\]]+\])/g).map((p, i) => (p.startsWith('[') ? <span key={i} className="campo-pessoal">{p}</span> : p))
@@ -61,7 +77,7 @@ export function PaginaDocumento() {
         <p className="lead">Revise o texto, preencha os campos grifados e baixe em PDF. Você pode editar qualquer parágrafo clicando nele.</p>
         <Erro erro={erro} />
         {carregando && <Carregando texto="Montando o documento…" />}
-        {erro && <Link className="botao botao--secundario" to="/contrato">Voltar à análise</Link>}
+        {erro && <Link className="botao botao--secundario" to={VOLTAR[tipo] ?? '/contrato/resultado'}>Voltar à análise</Link>}
         {doc && <Simulado simulado={doc.simulado} />}
       </div>
 
@@ -90,7 +106,7 @@ export function PaginaDocumento() {
                     {doc.anexo.linhas.map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}
                   </tbody>
                 </table>
-                <small>Cálculo feito pelo Juro Abusivo? a partir dos valores do próprio contrato e das taxas médias do Banco Central.</small>
+                <small>{RODAPE_ANEXO[doc.tipo]}</small>
               </section>
             )}
           </article>
