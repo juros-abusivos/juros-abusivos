@@ -262,7 +262,7 @@ public static class Documentos
         var mensal = pl.Viavel ? Math.Round(noPlano.Sum(d => d.ParcelaProposta), 2) : pl.DisponivelMensal;
         var paragrafos = new List<string>
         {
-            $"Eu, {NomeCliente}, CPF {Cpf}, peço a abertura do procedimento de repactuação de dívidas previsto na Lei 14.181/2021 (Lei do Superendividamento), com audiência de conciliação com todos os credores listados abaixo.",
+            $"Eu, {NomeCliente}, CPF {Cpf}, peço a abertura do procedimento de repactuação de dívidas previsto nos artigos 104-A a 104-C do Código de Defesa do Consumidor, incluídos pela Lei 14.181/2021 (Lei do Superendividamento), com audiência de conciliação com todos os credores listados abaixo e plano de pagamento de até 5 anos que preserve o mínimo existencial.",
             $"Minha renda mensal é de {Formato.Brl(pl.RendaMensal)} e minhas despesas essenciais (moradia, alimentação, saúde, transporte) somam {Formato.Brl(pl.DespesasEssenciais)}. Hoje as parcelas das dívidas somam {Formato.Brl(pl.ParcelasAtuaisTotal)}, {Formato.Pct(pl.ComprometimentoAtualPct, 0)} da renda, o que não permite pagar as contas básicas.",
             $"Proponho destinar {Formato.Brl(mensal)} por mês ao pagamento das dívidas, preservando o mínimo existencial, em até {pl.PrazoMeses} meses, divididos entre os credores conforme a tabela anexa.",
         };
@@ -287,9 +287,10 @@ public static class Documentos
                 })]),
             [
                 "Leve este documento, RG, CPF, comprovante de renda, comprovantes das despesas essenciais e os contratos ou extratos de cada dívida.",
-                "Para ter a lista completa das suas dívidas, baixe o Registrato no site do Banco Central (é grátis, pelo gov.br).",
-                "O credor que faltar à audiência sem justificativa pode ficar sujeito ao plano.",
+                "Para ter a lista completa das suas dívidas, gere o relatório de Empréstimos e Financiamentos (SCR) no Registrato do Banco Central: bcb.gov.br/cidadaniafinanceira/registrato. É grátis e usa a sua conta gov.br (nível prata ou ouro).",
+                "O credor que faltar à audiência sem justificativa tem a cobrança suspensa e os juros de atraso interrompidos. Se o valor da dívida for certo e conhecido, ele fica sujeito ao plano e só recebe depois dos credores presentes (CDC, art. 104-A, § 2º).",
                 "Continue pagando o que conseguir enquanto o procedimento estiver em andamento.",
+                "Base legal: Lei 14.181/2021, que incluiu os artigos 104-A a 104-C no CDC (planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm), e Decreto 11.150/2022, com o mínimo existencial de R$ 600 dado pelo Decreto 11.567/2023 (planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D11150.htm).",
             ]);
     }
 

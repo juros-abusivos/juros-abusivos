@@ -119,9 +119,29 @@ Dados inválidos (renda ou despesas negativas, nenhuma dívida, credor vazio, sa
 
 **POST `/api/golpe/analisar`** `{ mensagem }` → `AnaliseGolpe` · **implementado**
 
-As regras detectam pagamento antecipado, "pare de pagar", promessa de resultado, contato a partir de processo, urgência, canal informal e advogado sem número da OAB. O risco é `alto` com pelo menos dois alertas de gravidade alta, ou um alto e pelo menos três alertas no total. Nos demais casos, é `medio` quando há alertas e `baixo` quando a lista está vazia. Cada alerta traz o primeiro trecho que disparou a regra para a tela grifar.
+Só regras determinísticas (`Core/Analise/AnalisadorGolpe.cs`), sem LLM: a mensagem não sai do servidor e nenhum texto consegue "convencer" a análise. As expressões usam `NonBacktracking`, então não há risco de ReDoS.
 
-Mensagem ausente ou em branco retorna 400 com `{ erro }`.
+| Sinal (`codigo`) | Gravidade |
+|---|---|
+| `pagamento_antecipado` (taxa, custas, honorários ou caução para "liberar") | alta |
+| `pare_de_pagar` | alta |
+| `promessa_resultado` (garantia, "pela metade", "aprovado mesmo negativado") | alta |
+| `dados_sensiveis` (senha, código do SMS, CVV, selfie, foto de documento) | alta |
+| `acesso_remoto` (AnyDesk, instalar aplicativo, compartilhar a tela) | alta |
+| `pagamento_para_terceiro` (Pix para CPF ou celular, conta em nome de outra pessoa) | alta |
+| `pedido_de_sigilo` (não falar com o banco, "sem passar no banco", "de gaveta") | alta |
+| `repasse_de_bem` (ágio, repassar o carro financiado, assumir as parcelas) | alta |
+| `contato_por_processo`, `urgencia`, `link_suspeito`, `uso_de_nome_oficial` (Banco Central, Desenrola, Valores a Receber), `alarme_falso` (compra suspeita, cartão clonado), `sem_oab` | média |
+| `canal_informal` | baixa |
+
+- **Negação:** `pagamento_antecipado`, `dados_sensiveis` e `acesso_remoto` são ignorados logo depois de uma negação ("nunca informe sua senha", "não cobramos pagamento antecipado"), para avisos legítimos de banco não virarem alerta.
+- **Risco:** pontos por gravidade (alta 3, média 2, baixa 1). É `alto` com dois alertas de gravidade alta, ou um alto e pelo menos 5 pontos (alta + média já basta). Nos demais casos, é `medio` quando há alertas e `baixo` sem nenhum.
+- **`tipo`:** o golpe mais provável quando os sinais formam um padrão conhecido (`falsa_revisional`, `falso_emprestimo`, `limpa_nome`, `falsa_central`, `falso_orgao_oficial`, `golpe_do_agio`), com `nome` e `como_funciona`. `null` quando o risco é baixo ou não há padrão.
+- **Ações:** cada alerta traz `o_que_fazer`. `recomendacoes` reúne essas ações, das graves para as leves, sem repetir, seguidas das gerais. `se_ja_pagou` traz os passos para a vítima: MED do Pix, boletim de ocorrência, prints, bloqueio de cartões, OAB e Banco Central. Fica vazio quando o risco é baixo.
+- **Desenrola:** a mensagem que cita o programa depois de `Desenrola:PrazoAdesao` diz que a oferta é golpe.
+- Os caracteres invisíveis (largura zero, bidi) são removidos antes das regras. Cada alerta traz o primeiro trecho que disparou a regra, para a tela grifar.
+
+Mensagem ausente ou em branco retorna 400 com `{ erro }`, e acima de 10 mil caracteres também.
 
 ### Grupo `mapa` — espaço E6
 

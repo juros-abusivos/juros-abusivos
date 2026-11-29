@@ -7,6 +7,7 @@ import type {
   ResultadoAnalise,
   ResultadoElegibilidade,
   ResultadoExtracao,
+  Saude,
   SimulacaoPortabilidade,
   SituacaoDesenrola,
   TaxaInstituicao,
@@ -14,7 +15,7 @@ import type {
 } from './tipos'
 
 export const real = {
-  saude: () => get<{ ok: boolean; modo_extracao: string; usar_apis_bcb: boolean }>('/api/saude'),
+  saude: () => get<Saude>('/api/saude'),
 
   exemplos: () => get<string[]>('/api/exemplos'),
   exemplo: (id: string) => get<Contrato>(`/api/exemplos/${encodeURIComponent(id)}`),

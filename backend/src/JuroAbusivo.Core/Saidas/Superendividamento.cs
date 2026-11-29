@@ -5,20 +5,26 @@ using static JuroAbusivo.Core.Formato;
 namespace JuroAbusivo.Core.Saidas;
 
 /// <summary>
-/// Regras do plano de pagamento da Lei 14.181/2021 (superendividamento, CDC arts. 104-A e 104-B).
+/// Regras do plano de pagamento da Lei 14.181/2021 (superendividamento, CDC arts. 104-A a 104-C).
+/// Conferidas no texto oficial em 29/11/2026 (ver docs/DEBITO-TECNICO.md, DT-04):
+/// https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm
 /// Ficam em appsettings ("Superendividamento") porque o mínimo existencial é contestado e pode mudar por decreto.
 /// </summary>
 public sealed record RegrasSuperendividamento
 {
-    /// <summary>Decreto 11.567/2023: R$ 600. Valor contestado (ADPFs no STF); por isso configurável.</summary>
+    /// <summary>
+    /// Decreto 11.150/2022, art. 3º, com a redação do Decreto 11.567/2023: R$ 600. O valor é questionado no STF
+    /// (ADPFs 1005, 1006 e 1097) e o CMN pode atualizá-lo (art. 3º, §3º); por isso é configurável.
+    /// </summary>
     public double MinimoExistencial { get; init; } = 600;
 
-    /// <summary>CDC art. 104-A: plano com prazo máximo de 5 anos.</summary>
+    /// <summary>CDC art. 104-A, caput: plano com prazo máximo de 5 anos.</summary>
     public int PrazoMaximoMeses { get; init; } = 60;
 
     /// <summary>
-    /// CDC art. 104-A, §1º: dívidas de crédito com garantia real, financiamento imobiliário e crédito rural ficam
-    /// fora da repactuação. Financiamento de veículo tem alienação fiduciária (garantia real).
+    /// CDC art. 104-A, §1º (e Decreto 11.150/2022, art. 6º, parágrafo único, II): dívidas de crédito com garantia real,
+    /// de financiamento imobiliário e de crédito rural ficam fora da repactuação. O financiamento de veículo entra aqui
+    /// por ter alienação fiduciária. Isso é interpretação: a lei não cita o veículo nem a alienação fiduciária pelo nome.
     /// </summary>
     public Modalidade[] ModalidadesForaDoPlano { get; init; } = [Modalidade.AquisicaoVeiculos];
 }
@@ -124,15 +130,21 @@ public static class Superendividamento
             "Os valores propostos não incluem novos juros remuneratórios: a correção de cada dívida é negociada na audiência.",
         };
         if (viavel && prazo > 0)
-            observacoes.Add($"As parcelas somam {Brl(propostas.Where(x => !x.ForaDoPlano).Sum(x => x.ParcelaProposta))} por mês e quitam o saldo de {Brl(saldoPlano)} em {prazo} meses (a última parcela de cada credor ajusta os centavos). Pela lei, a primeira parcela pode vencer em até 180 dias da homologação do plano.");
+            observacoes.Add($"As parcelas somam {Brl(propostas.Where(x => !x.ForaDoPlano).Sum(x => x.ParcelaProposta))} por mês e quitam o saldo de {Brl(saldoPlano)} em {prazo} meses (a última parcela de cada credor ajusta os centavos).");
         if (!viavel && disponivel > 0)
             observacoes.Add($"Mesmo em {prazoMax} meses, a renda disponível cobre {Math.Round(disponivel * prazo / saldoPlano * 100)}% do saldo total. Proponho que o restante seja tratado na audiência, com redução de juros e encargos já cobrados.");
         if (disponivel <= 0 && saldoPlano > 0)
             observacoes.Add("A renda não cobre as despesas essenciais. Procure a Defensoria Pública para orientação antes da audiência.");
         foreach (var d in fora)
             observacoes.Add($"{d.Credor} ({d.Modalidade.Nome()}) fica fora do plano: dívida com garantia real não entra na repactuação (CDC art. 104-A, §1º). A parcela de {Brl(d.ParcelaAtual)} continua e já foi descontada do disponível.");
+        if (dentro.Any(d => d.Modalidade.EhConsignado()))
+            observacoes.Add("No consignado, a repactuação mantém a forma de pagamento contratada (Decreto 11.150/2022, art. 6º): a nova parcela continua descontada em folha ou no benefício.");
         if (dentro.Count == 0)
             observacoes.Add("Nenhuma das dívidas informadas entra na repactuação da Lei 14.181.");
+        // Se não houver acordo, o juiz pode impor um plano (CDC art. 104-B): credores recebem ao menos o principal corrigido
+        // por índice oficial, em até 5 anos, e a primeira parcela vence em até 180 dias da homologação (§4º).
+        if (dentro.Count > 0)
+            observacoes.Add("Se não houver acordo na audiência, o juiz pode impor um plano: nele, cada credor recebe ao menos o valor principal corrigido pela inflação, em até 5 anos, e a primeira parcela vence em até 180 dias da homologação (CDC, art. 104-B, § 4º).");
 
         return new PlanoSuperendividamento(
             p.RendaMensal,

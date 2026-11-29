@@ -51,8 +51,11 @@ public static class NormalizadorFatura
             return new(null, avisos, $"JSON inválido na resposta do LLM: {e.Message}");
         }
 
+        // Faixas plausíveis (segurança da saída): taxa ao mês até 100%, valores até R$ 10 milhões.
         double? Num(JsonNode? no, string campo) =>
-            NumeroOuNull(no, $"{arquivo}: {campo}", avisos) is { } n ? Math.Abs(n.GetValue<double>()) : null;
+            NumeroOuNull(no, $"{arquivo}: {campo}", avisos) is { } n
+                ? Seguranca.Faixa(Math.Abs(n.GetValue<double>()), 0, campo.Contains("taxa") ? 100 : 10_000_000, $"{arquivo}: {campo}", avisos)
+                : null;
         int? Inteiro(JsonNode? no, string campo) => Num(no, campo) is { } d ? (int)Math.Round(d) : null;
 
         var vencimento = DataOuNull(o["vencimento"], $"{arquivo}: vencimento", avisos)?.GetValue<string>();
@@ -110,7 +113,9 @@ public static class NormalizadorFatura
             TaxaParcelamentoAm = taxaParcelamento,
         };
 
-        var emissor = o["emissor"] is JsonValue ev && ev.TryGetValue<string>(out var nome) && !string.IsNullOrWhiteSpace(nome) ? nome.Trim() : null;
+        // Texto livre que volta do modelo: limpo e limitado (aparece na tela e na contestação enviada ao banco).
+        var emissor = o["emissor"] is JsonValue ev && ev.TryGetValue<string>(out var nome)
+            ? Seguranca.LimparTexto(nome, 120, $"{arquivo}: emissor", avisos) : null;
         return new(new FaturaLida(arquivo, emissor, fatura, conhecido,
             Num(o["pagamento_recebido_fatura_anterior"], "pagamento_recebido_fatura_anterior"),
             Num(o["saldo_rotativo_anterior"], "saldo_rotativo_anterior")), avisos, null);

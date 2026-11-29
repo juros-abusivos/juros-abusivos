@@ -12,7 +12,7 @@ public class GolpeApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
     [InlineData("Olá! Consta em nosso sistema um processo de busca e apreensão do seu veículo. Nosso escritório consegue reduzir sua parcela em 50% com 100% de garantia. Para liberar a revisão é só pagar a taxa de abertura de R$ 380 via PIX hoje. Chama no WhatsApp!",
         "alto", "pagamento_antecipado,promessa_resultado,contato_por_processo,urgencia,canal_informal,sem_oab")]
     [InlineData("Pare de pagar o banco agora! Com a nossa revisão de juros você quita seu financiamento pela metade. Últimas vagas desta semana.",
-        "medio", "pare_de_pagar,urgencia")]
+        "alto", "pare_de_pagar,promessa_resultado,urgencia")]
     [InlineData("Prezado cliente, sua proposta de portabilidade foi registrada sob o protocolo 2026110301. Acompanhe pelo aplicativo oficial do banco ou pelo SAC 0800 que consta no seu contrato.",
         "baixo", "")]
     [InlineData("Faça o pagamento antecipado hoje via WhatsApp.", "alto", "pagamento_antecipado,urgencia,canal_informal")]
@@ -38,7 +38,9 @@ public class GolpeApiTests(FabricaApi fabrica) : IClassFixture<FabricaApi>
             Assert.Contains(trecho, mensagem);
             Assert.Contains(alerta["gravidade"]!.GetValue<string>(), new[] { "baixa", "media", "alta" });
             Assert.False(string.IsNullOrWhiteSpace(alerta["explicacao"]!.GetValue<string>()));
+            Assert.False(string.IsNullOrWhiteSpace(alerta["o_que_fazer"]!.GetValue<string>()));
         });
+        Assert.Equal(risco == "baixo", resultado["se_ja_pagou"]!.AsArray().Count == 0);
     }
 
     [Theory]

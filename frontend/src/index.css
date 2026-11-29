@@ -218,6 +218,10 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 .soltar strong { font-family: var(--f-titulo); font-stretch: 80%; font-size: var(--t-4); }
 .soltar:hover, .soltar:focus-within { border-color: var(--tinta); background: #fbfbf9; }
+.soltar--bloqueado { opacity: 0.55; cursor: not-allowed; }
+.soltar--bloqueado:hover { border-color: var(--linha-forte); background: var(--superficie); }
+.consentimento { background: var(--grifo-suave); border-left: 4px solid #d9b300; padding: 16px 20px; margin-bottom: 16px; border-radius: var(--raio-campo); }
+.consentimento p { margin: 0 0 8px; }
 .soltar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------------------------------------------------------------- mensagens */

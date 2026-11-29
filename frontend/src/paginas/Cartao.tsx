@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { api, type ConjuntoFaturas, type FaturaExtraida } from '../api'
-import { Avisos, Carregando, Erro, Passos, useChamada } from '../componentes/comuns'
+import { Avisos, Carregando, Erro, Passos, useChamada, useConsentimentoIa } from '../componentes/comuns'
 import { useEstado } from '../estado'
 import { brl, mesCurto } from '../formato'
 
@@ -11,6 +11,7 @@ export function Cartao() {
   const { carregando, erro, rodar } = useChamada()
   const [exemplos, setExemplos] = useState<ConjuntoFaturas[]>([])
   const atual = estado.cartao
+  const ia = useConsentimentoIa('das faturas')
 
   useEffect(() => {
     api.exemplosFaturas().then(setExemplos).catch(() => setExemplos([]))
@@ -48,8 +49,9 @@ export function Cartao() {
 
       {!atual && (
         <>
-          <label className="soltar">
-            <input type="file" accept="application/pdf" multiple onChange={e => e.target.files?.length && enviar([...e.target.files])} disabled={carregando} />
+          {ia.aviso}
+          <label className={`soltar${ia.liberado ? '' : ' soltar--bloqueado'}`}>
+            <input type="file" accept="application/pdf" multiple onChange={e => e.target.files?.length && enviar([...e.target.files])} disabled={carregando || !ia.liberado} />
             <strong>Escolher as faturas em PDF</strong>
             <span className="apoio">Pode selecionar várias de uma vez. Os arquivos não são guardados.</span>
           </label>

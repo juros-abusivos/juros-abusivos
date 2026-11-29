@@ -272,8 +272,9 @@ public class ExtracaoFaturasPdfTests
 
         public Task<string> CompletarAsync(string sistema, string usuario, CancellationToken ct = default)
         {
-            var inicio = usuario.IndexOf("<<<", StringComparison.Ordinal);
-            var texto = usuario[(inicio + 3)..usuario.LastIndexOf(">>>", StringComparison.Ordinal)];
+            var abre = $"<{Seguranca.TagDocumento}>";
+            var inicio = usuario.IndexOf(abre, StringComparison.Ordinal) + abre.Length;
+            var texto = usuario[inicio..usuario.LastIndexOf($"</{Seguranca.TagDocumento}>", StringComparison.Ordinal)];
             if (FalharSeContem is not null && texto.Contains(FalharSeContem))
                 throw new HttpRequestException("LLM respondeu 503: indisponível");
 

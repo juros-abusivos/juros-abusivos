@@ -69,6 +69,9 @@ public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) 
             return new(new(null, ["O PDF não tem camada de texto (parece escaneado). Para ler PDFs escaneados, use o provedor Anthropic (Llm:Provedor = anthropic), que lê as páginas como imagem."], MetodoTexto, texto.Length),
                 texto, null, 0, relogio.Elapsed);
 
+        var h = Seguranca.Higienizar(texto);
+        texto = h.Texto;
+        if (h.Suspeito) avisos.Add(Seguranca.AvisoInstrucoes);
         if (texto.Length > MaxCaracteres)
         {
             avisos.Add($"Texto truncado em {MaxCaracteres} caracteres.");
@@ -96,14 +99,27 @@ public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) 
         string? resposta = null;
         RespostaNormalizada? r = null;
         var tentativa = 0;
-        while (tentativa < Math.Max(1, Tentativas))
+        var sinalizou = false;
+        try
         {
-            tentativa++;
-            resposta = await perguntar(tentativa == 1 ? null : r?.Erro);
-            r = NormalizadorResposta.Normalizar(resposta);
-            if (r.Contrato is not null) break;
+            while (tentativa < Math.Max(1, Tentativas))
+            {
+                tentativa++;
+                resposta = Seguranca.ConferirResposta(await perguntar(tentativa == 1 ? null : r?.Erro));
+                sinalizou |= Seguranca.ModeloSinalizou(resposta);
+                r = NormalizadorResposta.Normalizar(resposta);
+                if (r.Contrato is not null) break;
+            }
+        }
+        catch (Exception e) when (e is HttpRequestException or InvalidOperationException)
+        {
+            return new(new(null, [.. avisos, $"Não foi possível ler o contrato agora ({e.Message}). Tente de novo ou use um contrato de exemplo."], metodo, texto.Length),
+                texto, resposta, tentativa, relogio.Elapsed);
         }
 
+        // O aviso de instruções vai primeiro: é o que o usuário mais precisa ver na conferência.
+        if (sinalizou && !avisos.Contains(Seguranca.AvisoInstrucoes)) avisos.Insert(0, Seguranca.AvisoInstrucoes);
+        else if (avisos.Remove(Seguranca.AvisoInstrucoes)) avisos.Insert(0, Seguranca.AvisoInstrucoes);
         avisos.AddRange(r!.Avisos);
         if (r.Contrato is null)
             return new(new(null, [.. avisos, r.Erro ?? "Não foi possível ler o contrato."], metodo, texto.Length), texto, resposta, tentativa, relogio.Elapsed);
