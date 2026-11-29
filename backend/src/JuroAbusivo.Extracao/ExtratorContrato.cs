@@ -149,13 +149,20 @@ public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) 
 /// </summary>
 public sealed class ExtratorGabarito(string pastaGabarito) : IExtratorContrato
 {
+    /// <summary>Dita na tela: o modo gabarito não lê o PDF, e isso não pode parecer leitura (demo pública).</summary>
+    public const string MensagemSemLeitura =
+        "Nesta versão pública, a leitura automática de PDF está desligada. Só os contratos de exemplo podem ser enviados " +
+        "(arquivos com CTR-001 a CTR-030 no nome). Use um dos exemplos abaixo.";
+
     public Task<ResultadoExtracao> ExtrairAsync(Stream arquivo, string nomeArquivo, CancellationToken ct = default)
     {
         var m = System.Text.RegularExpressions.Regex.Match(nomeArquivo, @"CTR-\d{3}");
         var caminho = Path.Combine(pastaGabarito, m.Value + ".json");
         if (!m.Success || !File.Exists(caminho))
-            return Task.FromResult(new ResultadoExtracao(null, ["Modo gabarito: o nome do arquivo precisa conter CTR-001 a CTR-030."], "gabarito", 0));
+            return Task.FromResult(new ResultadoExtracao(null, [MensagemSemLeitura], "gabarito", 0));
         var caso = Gabarito.Carregar(File.ReadAllText(caminho));
-        return Task.FromResult(new ResultadoExtracao(caso.Contrato, ["Extração simulada a partir do gabarito (modo de desenvolvimento)."], "gabarito", 0));
+        return Task.FromResult(new ResultadoExtracao(caso.Contrato,
+            [$"Versão de demonstração: estes são os valores do contrato de exemplo {m.Value}, carregados pelo nome do arquivo. O PDF não foi lido."],
+            "gabarito", 0));
     }
 }

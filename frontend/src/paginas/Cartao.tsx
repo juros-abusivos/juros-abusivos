@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { api, type ConjuntoFaturas, type FaturaExtraida } from '../api'
-import { Avisos, Carregando, Erro, Passos, useChamada, useConsentimentoIa } from '../componentes/comuns'
+import { Avisos, Carregando, Erro, Passos, useChamada, useLeituraPdf } from '../componentes/comuns'
 import { useEstado } from '../estado'
 import { brl, mesCurto } from '../formato'
 
@@ -11,7 +11,7 @@ export function Cartao() {
   const { carregando, erro, rodar } = useChamada()
   const [exemplos, setExemplos] = useState<ConjuntoFaturas[]>([])
   const atual = estado.cartao
-  const ia = useConsentimentoIa('das faturas')
+  const ia = useLeituraPdf('das faturas')
 
   useEffect(() => {
     api.exemplosFaturas().then(setExemplos).catch(() => setExemplos([]))
@@ -40,12 +40,12 @@ export function Cartao() {
       <Passos atual={atual ? 1 : 0} nomes={['Envie as faturas', 'Confira', 'Entenda']} />
       <h1>Cartão sem armadilha</h1>
       <p className="lead">
-        Envie as faturas dos últimos 6 meses. A gente verifica se os juros do rotativo passaram do teto legal e mostra o jeito mais
-        barato de sair.
+        {ia.demonstracao ? 'Escolha um conjunto de faturas de exemplo.' : 'Envie as faturas dos últimos 6 meses.'} A gente verifica se os
+        juros do rotativo passaram do teto legal e mostra o jeito mais barato de sair.
       </p>
 
       <Erro erro={erro} />
-      {carregando && <Carregando texto="Lendo as faturas…" />}
+      {carregando && <Carregando texto={ia.demonstracao ? 'Carregando o exemplo…' : 'Lendo as faturas…'} />}
 
       {!atual && (
         <>
