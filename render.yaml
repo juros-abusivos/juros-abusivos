@@ -12,15 +12,22 @@ services:
     envVars:
       - key: PORT
         value: "8080"
-      # Extração: "gabarito" (upload com CTR-xxx/FAT-xxx no nome, sem LLM) ou "llm" (lê qualquer PDF).
+      # Extração: "llm" lê qualquer PDF com o Claude; "gabarito" não lê o PDF (só os exemplos CTR-xxx/FAT-xxx, sem custo).
+      # Para voltar ao gabarito (por exemplo, se a cota da chave acabar), troque o valor e faça o sync do Blueprint.
       - key: Extracao__Modo
-        value: gabarito
-      # Para o modo llm com Claude, descomente e cadastre a chave como segredo no painel (nunca no git):
-      # - key: Llm__Provedor
-      #   value: anthropic
-      # - key: Llm__BaseUrl
-      #   value: https://api.anthropic.com/
-      # - key: Llm__Modelo
-      #   value: claude-haiku-5-5
-      # - key: JURO_LLM_API_KEY
-      #   sync: false
+        value: llm
+      - key: Llm__Provedor
+        value: anthropic
+      - key: Llm__BaseUrl
+        value: https://api.anthropic.com/
+      - key: Llm__Modelo
+        value: claude-haiku-5-5
+      # A chave NUNCA vai para o git: com sync: false, o Render pede o valor no painel ao sincronizar o Blueprint.
+      - key: JURO_LLM_API_KEY
+        sync: false
+      # A URL é pública e cada PDF gasta da chave: limite por IP e teto diário (ver backend/src/JuroAbusivo.Api/LimiteLeitura.cs).
+      # Defina também um limite de gasto na Console da Anthropic (Settings → Limits).
+      - key: LimiteLeitura__PorIpPorHora
+        value: "10"
+      - key: LimiteLeitura__PorDia
+        value: "300"

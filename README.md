@@ -37,7 +37,7 @@ docker build -t juro-abusivo .
 docker run -p 8080:8080 juro-abusivo        # http://localhost:8080
 ```
 
-No Render: **New → Blueprint** apontando para este repositório. O `render.yaml` cria o serviço Docker com health check em `/api/saude`. O plano gratuito dorme depois de 15 minutos sem acesso: abra a URL alguns minutos antes da demo. Por padrão a extração fica em `Extracao:Modo = gabarito` (upload com `CTR-xxx` no nome). Para ler qualquer PDF, troque para `llm` e cadastre `JURO_LLM_API_KEY` como segredo no painel, nunca no git. As variáveis estão comentadas no `render.yaml`.
+No Render: **New → Blueprint** apontando para este repositório. O `render.yaml` cria o serviço Docker com health check em `/api/saude`. O plano gratuito dorme depois de 15 minutos sem acesso: abra a URL alguns minutos antes da demo. O `render.yaml` liga a extração com o Claude (`Extracao__Modo = llm`, `claude-haiku-5-5`). A chave `JURO_LLM_API_KEY` tem `sync: false`: o Render pede o valor no painel ao sincronizar o Blueprint, e ela nunca vai para o git. Como a URL é pública, os envios de PDF têm limite por IP (`LimiteLeitura__PorIpPorHora`, 10 por hora) e um teto diário global (`LimiteLeitura__PorDia`, 300 PDFs). Defina também um limite de gasto na Console da Anthropic. Para voltar ao modo sem custo, troque `Extracao__Modo` para `gabarito`: o site passa a mostrar o aviso de demonstração e só aceita os exemplos.
 
 ### Testes e avaliação
 

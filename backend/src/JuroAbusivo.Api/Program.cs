@@ -1,3 +1,5 @@
+using System.Threading.RateLimiting;
+using JuroAbusivo.Api;
 using JuroAbusivo.Core;
 using JuroAbusivo.Core.Analise;
 using JuroAbusivo.Core.Mercado;
@@ -33,6 +35,27 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .AllowAnyHeader().AllowAnyMethod()));
 builder.Services.AddProblemDetails();
 
+// ---------- Limite de leitura com IA (só no modo llm: cada PDF gasta da chave e a URL é pública) ----------
+var lerComIa = modoExtracao == "llm";
+var opLimite = cfg.GetSection("LimiteLeitura").Get<OpcoesLimiteLeitura>() ?? new OpcoesLimiteLeitura();
+builder.Services.AddSingleton(new CotaDiariaLeitura(opLimite));
+// O Render (e qualquer proxy) fica na frente: o IP do usuário vem no X-Forwarded-For. ForwardLimit = 1 (padrão) usa só
+// a entrada que o proxy acrescentou, então o cliente não escapa do limite inventando o cabeçalho.
+builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto;
+    o.KnownIPNetworks.Clear();
+    o.KnownProxies.Clear();
+});
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.OnRejected = (ctx, ct) => new ValueTask(ctx.HttpContext.Response.WriteAsJsonAsync(new { erro = OpcoesLimiteLeitura.MensagemPorIp }, ct));
+    o.AddPolicy(OpcoesLimiteLeitura.Politica, http => RateLimitPartition.GetFixedWindowLimiter(
+        http.Connection.RemoteIpAddress?.ToString() ?? "sem-ip",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = opLimite.PorIpPorHora, Window = TimeSpan.FromHours(1), QueueLimit = 0 }));
+});
+
 // ---------- Mercado: cache → SGS/Olinda → semente ----------
 builder.Services.AddHttpClient("bcb", c => c.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddSingleton(_ => new FonteSemente(Caminho(opMercado.ArquivoSemente),
@@ -66,7 +89,9 @@ builder.Services.AddSingleton<IExtratorFaturas>(sp => modoExtracao == "llm"
     : new ExtratorFaturasGabarito(Path.Combine(pastaSinteticos, "faturas", "gabarito")));
 
 var app = builder.Build();
+app.UseForwardedHeaders();
 app.UseCors();
+app.UseRateLimiter();
 
 // Produção: o front compilado (frontend/dist) vai para wwwroot e é servido pela própria API,
 // na mesma origem; assim não há CORS nem segunda hospedagem. Em dev, wwwroot não existe e o Vite serve o front.
@@ -105,13 +130,16 @@ api.MapGet("/saude", () => new
 });
 
 // E1 — upload → campos extraídos (o front mostra para o usuário confirmar)
-api.MapPost("/extrair", async (IFormFile arquivo, IExtratorContrato extrator, CancellationToken ct) =>
+var extrairContrato = api.MapPost("/extrair", async (IFormFile arquivo, IExtratorContrato extrator, CotaDiariaLeitura cota, CancellationToken ct) =>
 {
     if (arquivo.Length is 0 or > 15 * 1024 * 1024) return Results.BadRequest(new { erro = "Envie um PDF de até 15 MB." });
+    if (lerComIa && !cota.TentarConsumir(1))
+        return Results.Json(new { erro = OpcoesLimiteLeitura.MensagemPorDia }, statusCode: StatusCodes.Status429TooManyRequests);
     await using var s = arquivo.OpenReadStream();
     // LGPD: o arquivo não é gravado em disco; só vive nesta requisição.
     return Results.Ok(await extrator.ExtrairAsync(s, arquivo.FileName, ct));
 }).DisableAntiforgery();
+if (lerComIa) extrairContrato.RequireRateLimiting(OpcoesLimiteLeitura.Politica);
 
 // E1/E2 — contrato confirmado → raio-x
 api.MapPost("/analisar", async (PedidoAnalise p, AnalisadorContrato analisador, CancellationToken ct) =>
@@ -180,7 +208,7 @@ api.MapGet("/cartao/exemplos", () =>
 });
 
 // Upload de faturas (campo "arquivos", um PDF por fatura) → faturas extraídas para o usuário conferir.
-api.MapPost("/cartao/extrair", async (HttpRequest req, IExtratorFaturas extrator, CancellationToken ct) =>
+var extrairFaturas = api.MapPost("/cartao/extrair", async (HttpRequest req, IExtratorFaturas extrator, CotaDiariaLeitura cota, CancellationToken ct) =>
 {
     const int MaxArquivos = 24;
     const long MaxBytes = 15 * 1024 * 1024;
@@ -190,6 +218,8 @@ api.MapPost("/cartao/extrair", async (HttpRequest req, IExtratorFaturas extrator
     if (arquivos.Count > MaxArquivos) return Results.BadRequest(new { erro = $"Envie no máximo {MaxArquivos} faturas por vez." });
     if (arquivos.FirstOrDefault(a => a.Length is 0 or > MaxBytes) is { } ruim)
         return Results.BadRequest(new { erro = $"{ruim.FileName}: cada fatura precisa ser um PDF de até 15 MB." });
+    if (lerComIa && !cota.TentarConsumir(arquivos.Count))
+        return Results.Json(new { erro = OpcoesLimiteLeitura.MensagemPorDia }, statusCode: StatusCodes.Status429TooManyRequests);
 
     // LGPD: os arquivos não são gravados em disco; só vivem nesta requisição.
     var lidos = new List<ArquivoFatura>();
@@ -205,6 +235,7 @@ api.MapPost("/cartao/extrair", async (HttpRequest req, IExtratorFaturas extrator
         ? Results.UnprocessableEntity(new { titulo = "Nenhuma fatura lida", erros = r.Avisos })
         : Results.Ok(r);
 }).DisableAntiforgery();
+if (lerComIa) extrairFaturas.RequireRateLimiting(OpcoesLimiteLeitura.Politica);
 
 api.MapPost("/cartao/analisar", (PedidoAnaliseCartao p, AnalisadorCartao analisador) =>
     ErrosFaturas(p) is { Count: > 0 } erros
