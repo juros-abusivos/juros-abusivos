@@ -15,6 +15,53 @@ const EXEMPLO: DividaPlano[] = [
 
 const MODALIDADES = Object.keys(NOME_MODALIDADE) as Modalidade[]
 
+/** Textos oficiais que sustentam o plano. Conferidos em 29/11/2026 (docs/DEBITO-TECNICO.md, DT-04). */
+const BASES_LEGAIS = [
+  {
+    titulo: 'Lei 14.181/2021 (Lei do Superendividamento)',
+    url: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm',
+    resumo:
+      'Incluiu no Código de Defesa do Consumidor os artigos 104-A a 104-C: audiência com todos os credores, plano de até 5 anos que preserva o mínimo existencial (art. 104-A), plano imposto pelo juiz se não houver acordo (art. 104-B) e conciliação nos órgãos de defesa do consumidor, como o Procon (art. 104-C). Dívidas com garantia real, financiamento imobiliário e crédito rural ficam de fora (art. 104-A, § 1º).',
+  },
+  {
+    titulo: 'Decreto 11.150/2022 (mínimo existencial)',
+    url: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D11150.htm',
+    resumo:
+      'Define o mínimo existencial e as dívidas que não entram na conta dele, e diz que a repactuação mantém as garantias e a forma de pagamento contratadas (art. 6º).',
+  },
+  {
+    titulo: 'Decreto 11.567/2023',
+    url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/D11567.htm',
+    resumo: 'Fixou o mínimo existencial em R$ 600 por mês. O valor é questionado no STF (ADPFs 1005, 1006 e 1097).',
+  },
+  {
+    titulo: 'Registrato do Banco Central',
+    url: 'https://www.bcb.gov.br/cidadaniafinanceira/registrato',
+    resumo: 'Relatório grátis com todas as suas dívidas com bancos e financeiras (Empréstimos e Financiamentos, SCR). Entre com a conta gov.br.',
+  },
+]
+
+function BaseLegal() {
+  return (
+    <details className="painel" style={{ marginTop: 24 }}>
+      <summary><strong>Base legal</strong>: o que a lei garante e onde ler</summary>
+      <ul style={{ marginTop: 12 }}>
+        {BASES_LEGAIS.map(b => (
+          <li key={b.url} style={{ marginBottom: 10 }}>
+            <a href={b.url} target="_blank" rel="noopener noreferrer">{b.titulo}</a>
+            <br />
+            <span className="apoio">{b.resumo}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="apoio" style={{ margin: 0 }}>
+        Ler que o financiamento de veículo fica fora do plano é interpretação: a lei exclui as dívidas com garantia real, e o carro financiado fica
+        alienado ao banco até a quitação.
+      </p>
+    </details>
+  )
+}
+
 export function Superendividamento() {
   const { estado, atualizar } = useEstado()
   const { carregando, erro, rodar } = useChamada()
@@ -103,10 +150,16 @@ export function Superendividamento() {
             </table>
           </div>
           {plano.observacoes.map(o => <p key={o} className="apoio">{o}</p>)}
-          <small>Mínimo existencial preservado: {brl(plano.minimo_existencial)} (Decreto 11.567/2023).</small>
+          <small>Mínimo existencial preservado: {brl(plano.minimo_existencial)} (Decreto 11.150/2022, art. 3º, com a redação do Decreto 11.567/2023).</small>
           <div className="acoes">
             <Link className="botao" to="/documento?tipo=plano_superendividamento">Gerar o documento do plano</Link>
           </div>
+          <BaseLegal />
+        </section>
+      )}
+      {!plano && (
+        <section className="secao">
+          <BaseLegal />
         </section>
       )}
     </div>

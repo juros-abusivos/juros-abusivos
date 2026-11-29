@@ -114,8 +114,9 @@ export function Saidas() {
       <section className="secao" aria-labelledby="s-super">
         <h2 id="s-super">Quando as dívidas não cabem mais na renda</h2>
         <p>
-          A Lei do Superendividamento (14.181/2021) permite juntar todas as dívidas numa audiência só, no Procon ou na Defensoria, com um plano
-          de até 5 anos que preserva o mínimo para viver.
+          A Lei do Superendividamento (14.181/2021) permite juntar todas as dívidas numa audiência só, no Procon ou na Justiça (a Defensoria
+          Pública ajuda de graça), com um plano de até 5 anos que preserva o mínimo para viver.{' '}
+          <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm" target="_blank" rel="noopener noreferrer">Ler a lei</a>.
         </p>
         <Link className="botao" to="/saidas/superendividamento">Montar meu plano</Link>
       </section>

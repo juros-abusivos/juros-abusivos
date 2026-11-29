@@ -91,7 +91,18 @@ app.Use(async (ctx, next) =>
 
 var api = app.MapGroup("/api");
 
-api.MapGet("/saude", () => new { ok = true, modo_extracao = modoExtracao, usar_apis_bcb = opMercado.UsarApisBcb });
+// llm_externo: o texto do PDF sai do servidor para um provedor de IA (a tela avisa e pede consentimento, LGPD).
+// Ollama local (localhost) não conta como externo.
+var llmExterno = modoExtracao == "llm" && !(Uri.TryCreate(opLlm.BaseUrl, UriKind.Absolute, out var urlLlm) && urlLlm.IsLoopback);
+var provedorLlm = modoExtracao != "llm" ? null : opLlm.EhAnthropic ? "Anthropic" : Uri.TryCreate(opLlm.BaseUrl, UriKind.Absolute, out var u) ? u.Host : opLlm.Provedor;
+api.MapGet("/saude", () => new
+{
+    ok = true,
+    modo_extracao = modoExtracao,
+    usar_apis_bcb = opMercado.UsarApisBcb,
+    llm_externo = llmExterno,
+    provedor_llm = llmExterno ? provedorLlm : null,
+});
 
 // E1 — upload → campos extraídos (o front mostra para o usuário confirmar)
 api.MapPost("/extrair", async (IFormFile arquivo, IExtratorContrato extrator, CancellationToken ct) =>
@@ -201,10 +212,13 @@ api.MapPost("/cartao/analisar", (PedidoAnaliseCartao p, AnalisadorCartao analisa
         : Results.Ok(analisador.Analisar(p.Emissor, p.Faturas)));
 
 // E5 — detector de golpe
+// Só regras determinísticas (sem LLM): a mensagem não sai do servidor.
 api.MapPost("/golpe/analisar", (PedidoAnaliseGolpe p) =>
     string.IsNullOrWhiteSpace(p.Mensagem)
         ? Results.BadRequest(new { erro = "Informe a mensagem que você recebeu." })
-        : Results.Ok(AnalisadorGolpe.Analisar(p.Mensagem)));
+        : p.Mensagem.Length > 10_000
+            ? Results.BadRequest(new { erro = "A mensagem é longa demais. Cole só o trecho recebido, até 10 mil caracteres." })
+            : Results.Ok(AnalisadorGolpe.Analisar(p.Mensagem, regrasDesenrola.PrazoAdesao)));
 
 // Rotas do front (BrowserRouter): qualquer caminho fora de /api devolve o index.html.
 // Rota de API inexistente continua 404 em JSON (a rota /api/... é mais específica que o fallback geral).

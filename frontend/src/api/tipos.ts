@@ -120,6 +120,15 @@ export interface DividaDesenrola {
   dias_em_atraso: number
 }
 
+export interface Saude {
+  ok: boolean
+  modo_extracao: string
+  usar_apis_bcb: boolean
+  /** O texto do PDF vai para um provedor de IA fora do servidor: a tela avisa e pede consentimento. */
+  llm_externo: boolean
+  provedor_llm: string | null
+}
+
 export interface SituacaoDesenrola {
   aberto: boolean
   prazo_adesao: string
@@ -267,8 +276,13 @@ export interface PlanoSuperendividamento {
 
 export interface AnaliseGolpe {
   risco: 'alto' | 'medio' | 'baixo'
-  alertas: { codigo: string; trecho: string; explicacao: string; gravidade: Gravidade }[]
+  /** Golpe mais provável, quando os sinais formam um padrão conhecido. */
+  tipo: { codigo: string; nome: string; como_funciona: string } | null
+  alertas: { codigo: string; trecho: string; explicacao: string; gravidade: Gravidade; o_que_fazer: string }[]
+  /** Do mais urgente para o mais geral. */
   recomendacoes: string[]
+  /** Passos para quem já pagou ou passou dados (vazio sem sinal de alerta). */
+  se_ja_pagou: string[]
 }
 
 // ---------------------------------------------------------------- Mapa do Juro (E6)

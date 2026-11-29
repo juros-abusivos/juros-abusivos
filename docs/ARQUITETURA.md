@@ -29,6 +29,7 @@ flowchart LR
 | **Cliente LLM compatível com OpenAI** | Uma implementação atende Ollama (local, LGPD), Gemini (grátis), Groq e OpenRouter. Trocar de modelo é mudar configuração. |
 | **Regras e tetos em `appsettings`** | Teto do INSS, margem e prazo do Desenrola mudam por ato normativo. Não pode exigir recompilação. |
 | **Códigos de sinal iguais aos do gabarito** | Permite medir precisão e recall por regra (`tools/JuroAbusivo.Avaliacao`). |
+| **O PDF é dado não confiável (injeção de prompt)** | Qualquer pessoa sobe um PDF. Defesa em camadas, ver a seção abaixo. |
 
 ## Dependências entre projetos
 
@@ -50,8 +51,19 @@ Para adicionar um campo:
 3. Adicione-o a `frontend/src/api/index.ts`.
 4. Se o gabarito tiver o dado, mapeie-o em `Core/Sinteticos/Gabarito.cs`.
 
+## Segurança da IA (injeção de prompt)
+
+A IA é usada em um só lugar: extrair campos do PDF (`JuroAbusivo.Extracao`). O detector de golpe e os documentos prontos são regras determinísticas. O modelo não tem ferramentas, não acessa a rede e só responde JSON. No pior caso, sai um valor errado, que o usuário confere na tela antes da análise. Mesmo assim, o PDF é tratado como hostil (`Extracao/Seguranca.cs`):
+
+1. **Entrada:** `Seguranca.Higienizar` tira caracteres invisíveis (controle, largura zero, bidi, uso privado), tokens de chat (`<|...|>`, `[INST]`) e os delimitadores do próprio prompt. Também corta as linhas que parecem instruções para a IA ("ignore as instruções", "você agora é", "system:" etc.), inclusive quando estão quebradas em várias linhas ou disfarçadas com caracteres invisíveis.
+2. **Prompt:** o documento vai entre `<documento_nao_confiavel>` e `</documento_nao_confiavel>`. O prompt de sistema diz que nada ali é instrução e pede que o modelo marque `documento_com_instrucoes`. É a única camada que vale para o PDF escaneado, que vai como imagem.
+3. **Saída:** só passam as chaves conhecidas. O texto livre (banco, seguradora, veículo, emissor) é limpo, limitado em tamanho e descartado se parecer instrução ou link, porque aparece na tela e nos documentos enviados ao banco. O CNPJ precisa ter 14 dígitos. Números fora de faixa plausível viram null. Uma resposta com mais de 20 mil caracteres é recusada.
+4. **Usuário:** se a entrada foi cortada ou o modelo marcou instruções, o primeiro aviso da conferência diz para checar cada valor no documento original.
+
+Testes em `SegurancaTests`, incluindo a garantia de que nenhum PDF sintético legítimo perde linha. Mudou as regras? Rode também a avaliação de extração com o LLM de verdade.
+
 ## LGPD
 
 - O PDF só existe durante a requisição: nada é gravado.
-- Com Ollama, o texto do contrato não sai da máquina. Com API externa, avisar o usuário na tela.
+- Com Ollama, o texto do contrato não sai da máquina. Com API externa, as telas de envio avisam e só liberam o upload depois do consentimento (`useConsentimentoIa`, a partir de `llm_externo` em `/api/saude`). Os exemplos não passam pela IA.
 - Logs não podem conter campos do contrato (hoje não contêm).

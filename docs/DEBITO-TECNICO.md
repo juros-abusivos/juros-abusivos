@@ -7,13 +7,14 @@ Problemas conhecidos que não bloqueiam a entrega, mas precisam de decisão do t
 | DT-01 | Valores absurdos derrubam a API (500) depois da troca para `decimal` | Médio | Aberto, aguardando decisão |
 | DT-02 | No caso FAT-001, toda saída do cartão custa mais que ficar no rotativo | Alto (demo) | Resolvido em 28/11/2026 |
 | DT-03 | Extração de faturas não foi medida com um LLM de verdade | Médio | Aberto |
-| DT-04 | Bases legais do plano de superendividamento não foram conferidas no texto da lei | Médio | Aberto |
+| DT-04 | Bases legais do plano de superendividamento não foram conferidas no texto da lei | Médio | Resolvido em 29/11/2026 |
 | DT-05 | Ferramentas de lote e de avaliação não conhecem faturas | Baixo | Aberto |
 | DT-06 | `dotnet run` da API falha no Windows com Smart App Control | Baixo | Aberto |
 | DT-07 | Front não mostra `fora_do_plano` (plano) nem `metodo` (extração de faturas) | Baixo | Resolvido em 23/11/2026 |
 | DT-08 | Gerador de PDFs depende de caminhos de Linux (fonte da marca d'água e Chrome) | Baixo | Aberto |
-| DT-09 | README desatualizado (contagem de testes) | Baixo | Aberto |
+| DT-09 | README desatualizado (contagem de testes) | Baixo | Resolvido em 29/11/2026 |
 | DT-10 | Comentário de `Taxas.R2` diz que arredonda igual ao Python, mas não arredonda | Baixo | Aberto |
+| DT-11 | Prompt com as regras de segurança ainda não medido com o LLM de verdade | Médio | Aberto |
 
 ---
 
@@ -140,7 +141,25 @@ O plano cita, de memória, sem consulta ao texto da lei nesta implementação:
 - **Primeira parcela em até 180 dias** da homologação: aparece só numa observação.
 - **Mínimo existencial de R$ 600** (Decreto 11.567/2023), valor contestado; já é configurável.
 
-**Recomendação:** alguém do time confere esses pontos no texto do CDC (Lei 14.181/2021) antes da demo. Se a exclusão do veículo não se confirmar, basta esvaziar `ModalidadesForaDoPlano` em `RegrasSuperendividamento` (o valor fica no código de propósito: o binder de configuração do .NET acrescenta itens de lista aos padrões em vez de substituí-los).
+### Conferência (29/11/2026)
+
+Conferido no texto oficial, no Planalto: [Lei 14.181/2021](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm) (que incluiu os arts. 54-A e 104-A a 104-C no CDC), [Decreto 11.150/2022](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D11150.htm) e [Decreto 11.567/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/D11567.htm).
+
+| Afirmação do produto | Resultado |
+|---|---|
+| Plano de até 5 anos, preservando o mínimo existencial | **Confirmado:** CDC art. 104-A, caput. |
+| Dívidas com garantia real, financiamento imobiliário e crédito rural ficam fora | **Confirmado:** CDC art. 104-A, § 1º, e Decreto 11.150, art. 6º, parágrafo único, II. O § 1º também exclui contratos feitos de propósito sem intenção de pagar. Tirar o **financiamento de veículo** do plano é **interpretação** (a alienação fiduciária como garantia real): a lei não cita o veículo. Agora isso está dito na tela. |
+| Mínimo existencial de R$ 600 | **Confirmado:** Decreto 11.150/2022, art. 3º, com a redação do Decreto 11.567/2023 (de 19/06/2023). O valor é questionado no STF (ADPFs 1005, 1006 e 1097) e o CMN pode atualizá-lo (art. 3º, § 3º). |
+| "O credor que faltar à audiência pode ficar sujeito ao plano" | **Incompleto, corrigido:** pelo art. 104-A, § 2º, a falta injustificada suspende a cobrança e interrompe os juros de mora. O credor só fica sujeito ao plano se o valor devido for certo e conhecido, e recebe depois dos credores presentes. |
+| "Pela lei, a primeira parcela pode vencer em até 180 dias da homologação do plano" | **Errado, corrigido:** os 180 dias são do **plano imposto pelo juiz** quando não há acordo (CDC art. 104-B, § 4º), que também garante ao credor ao menos o principal corrigido por índice oficial. Não valem para o plano de conciliação. A observação agora explica o plano judicial com a base certa. |
+| Audiência "no Procon ou na Defensoria" | **Ajustado:** a audiência é na Justiça (art. 104-A, juiz ou conciliador credenciado) ou nos órgãos do Sistema Nacional de Defesa do Consumidor, como o Procon (art. 104-C, que não cita órgão pelo nome). A Defensoria orienta e pode fazer o pedido. |
+| Registrato grátis pelo gov.br | **Confirmado** na [página do Banco Central](https://www.bcb.gov.br/cidadaniafinanceira/registrato) e no [serviço do gov.br](https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr) (conta gov.br prata ou ouro). |
+
+**Novo, vindo da leitura:** o Decreto 11.150, art. 6º, diz que a repactuação mantém as garantias e as formas de pagamento contratadas. O plano agora avisa que, no consignado, a nova parcela continua descontada em folha ou no benefício. O mesmo decreto (art. 4º, parágrafo único, I, "h") tira o consignado da **conta do mínimo existencial**, mas não da repactuação. O motor não mudou por isso: ele só garante que as despesas essenciais nunca fiquem abaixo do mínimo.
+
+A tela do plano ganhou a seção "Base legal" com esses links, e o documento cita os arts. 104-A a 104-C e os decretos.
+
+**Recomendação original:** alguém do time confere esses pontos no texto do CDC (Lei 14.181/2021) antes da demo. Se a exclusão do veículo não se confirmar, basta esvaziar `ModalidadesForaDoPlano` em `RegrasSuperendividamento` (o valor fica no código de propósito: o binder de configuração do .NET acrescenta itens de lista aos padrões em vez de substituí-los).
 
 ---
 
@@ -208,3 +227,14 @@ O README diz `dotnet test  # 107 testes; 90 deles comparam com o gabarito dos 30
 O comentário diz "igual ao r2 do gerador Python". Em `double`, 2,675 é 2,67499999… e `Taxas.R2` devolve 2,67; o `r2` do gerador soma 1e-12 antes de arredondar e devolve 2,68. Nos dados atuais isso não mudou nenhum resultado (ver DT-01), mas o comentário engana.
 
 **Para resolver:** corrigir o comentário, ou fazer `R2` arredondar via `decimal`, como `Dinheiro.Centavos`. A segunda opção pode mudar centavos em casos de meio centavo: rodar a avaliação antes de commitar.
+
+---
+
+## DT-11 · Prompt com as regras de segurança ainda não medido com o LLM de verdade
+
+**Registrado em:** 29/11/2026 · **Onde:** `Extracao/Prompt.cs`, `Extracao/PromptFatura.cs`, `Extracao/Seguranca.cs`.
+
+Os prompts de contrato e de fatura ganharam as regras contra injeção de prompt, a tag `<documento_nao_confiavel>` e o campo `documento_com_instrucoes`. A higienização da entrada e a validação da saída foram medidas sem LLM. Com as respostas salvas do Claude Haiku de 18/11, a saída nova continua com 30/30 contratos e 593/593 campos, e os 5 escaneados com 102/102 campos, sem nenhum falso alarme. Nenhuma linha dos textos reais foi cortada. O prompt novo, porém, só pode ser medido rodando o LLM, e na sessão não havia chave.
+
+**Para resolver:** com a chave em `JURO_LLM_API_KEY`, rode a `ExtracaoLote` nos 30 PDFs e nos 5 escaneados, depois a `Avaliacao --contratos <rodada>/contrato`, e compare com `docs/avaliacao-extracao.md` e `docs/avaliacao-escaneados.md`. Cole a tabela no PR, como pede a regra do time.
+

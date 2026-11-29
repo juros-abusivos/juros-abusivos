@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { api, type Contrato } from '../../api'
-import { Carregando, Erro, Passos, useChamada } from '../../componentes/comuns'
+import { Carregando, Erro, Passos, useChamada, useConsentimentoIa } from '../../componentes/comuns'
 import { useEstado } from '../../estado'
 
 // Data de referência do gabarito dos contratos sintéticos (parcelas vencidas até aqui contam como pagas).
@@ -19,6 +19,7 @@ export function EnvioContrato() {
   const { atualizar } = useEstado()
   const { carregando, erro, rodar, setErro } = useChamada()
   const [exemplos, setExemplos] = useState<string[]>([])
+  const ia = useConsentimentoIa('do contrato')
 
   useEffect(() => {
     api.exemplos().then(setExemplos).catch(() => setExemplos([]))
@@ -51,8 +52,9 @@ export function EnvioContrato() {
       <Erro erro={erro} />
       {carregando && <Carregando texto="Lendo o contrato…" />}
 
-      <label className="soltar">
-        <input type="file" accept="application/pdf" onChange={e => e.target.files?.[0] && enviar(e.target.files[0])} disabled={carregando} />
+      {ia.aviso}
+      <label className={`soltar${ia.liberado ? '' : ' soltar--bloqueado'}`}>
+        <input type="file" accept="application/pdf" onChange={e => e.target.files?.[0] && enviar(e.target.files[0])} disabled={carregando || !ia.liberado} />
         <strong>Escolher o PDF do contrato</strong>
         <span className="apoio">Cédula de Crédito Bancário (CCB), financiamento ou consignado. O arquivo não é guardado.</span>
       </label>

@@ -43,7 +43,7 @@ No Render: **New → Blueprint** apontando para este repositório. O `render.yam
 
 ```bash
 cd backend
-dotnet test                                     # 107 testes; 90 deles comparam com o gabarito dos 30 contratos
+dotnet test                                     # 488 testes (gabarito dos 30 contratos, faturas, API, segurança da IA, golpe e bases legais)
 dotnet run --project tools/JuroAbusivo.Avaliacao -- --md ../docs/avaliacao.md
 ```
 
@@ -77,7 +77,7 @@ $env:Llm__BaseUrl = "https://api.anthropic.com/"
 $env:Llm__Modelo = "claude-haiku-5-5"
 ```
 
-A chave vai na variável de ambiente `JURO_LLM_API_KEY` (com o provedor Anthropic, `ANTHROPIC_API_KEY` também serve). **Nunca commite a chave.** Com um provedor na nuvem, o texto do contrato sai da máquina: tudo bem para os PDFs sintéticos; com contrato real, avise o usuário na tela (LGPD).
+A chave vai na variável de ambiente `JURO_LLM_API_KEY` (com o provedor Anthropic, `ANTHROPIC_API_KEY` também serve). **Nunca commite a chave.** Com um provedor na nuvem, o texto do contrato sai da máquina. Por isso as telas de envio avisam e pedem consentimento antes do upload (LGPD). O PDF é tratado como dado não confiável: a defesa contra injeção de prompt está em `docs/ARQUITETURA.md`, na seção "Segurança da IA".
 
 #### Extração em lote (os 30 PDFs)
 

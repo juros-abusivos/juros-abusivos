@@ -103,6 +103,8 @@ public static class NormalizadorResposta
         cli["parcelas_consignadas_existentes"] = NumeroOuNull(cli["parcelas_consignadas_existentes"], "cliente.parcelas_consignadas_existentes", avisos);
         cli["cliente_desde"] = DataOuNull(cli["cliente_desde"], "cliente.cliente_desde", avisos, primeiroDoMes: true);
 
+        ValidarSaida(o, avisos);
+
         var faltando = Obrigatorios.Where(k => o[k] is null).ToList();
         if (faltando.Count > 0)
             return new(null, avisos, $"O LLM não encontrou campos obrigatórios: {string.Join(", ", faltando)}.");
@@ -116,6 +118,88 @@ public static class NormalizadorResposta
             return new(null, avisos, $"JSON com formato inesperado: {e.Message}");
         }
     }
+
+    /// <summary>
+    /// Segurança da saída (ver <see cref="Seguranca"/>): o que o modelo devolve é tratado como não confiável.
+    /// Texto livre é limpo e limitado (vai para a tela e para os documentos enviados ao banco), o CNPJ precisa
+    /// ser válido, números fora de faixa plausível viram null e só as chaves conhecidas seguem adiante.
+    /// </summary>
+    internal static void ValidarSaida(JsonObject o, List<string> avisos)
+    {
+        string? Texto(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : n?.ToString();
+        void Num(JsonObject alvo, string k, double min, double max, string campo)
+        {
+            var v = alvo[k] is JsonValue jv && jv.TryGetValue<double>(out var d) ? d : (double?)null;
+            alvo[k] = Seguranca.Faixa(v, min, max, campo, avisos) is { } ok ? JsonValue.Create(ok) : null;
+        }
+
+        // Só as chaves do formato pedido; o resto (inclusive a marca documento_com_instrucoes) fica para trás.
+        foreach (var k in o.Select(p => p.Key).Where(k => !ChavesConhecidas.Contains(k)).ToList()) o.Remove(k);
+
+        if (o["instituicao"] is JsonObject inst)
+        {
+            // Nome descartado vira vazio (não null): o resto do contrato continua legível e o usuário preenche na tela.
+            var nome = Seguranca.LimparTexto(Texto(inst["nome"]), 120, "instituicao.nome", avisos) ?? "";
+            o["instituicao"] = new JsonObject { ["nome"] = nome, ["cnpj"] = Seguranca.Cnpj(Texto(inst["cnpj"]), avisos) };
+        }
+        else o["instituicao"] = null;
+
+        foreach (var k in Dinheiro) Num(o, k, 0, 50_000_000, k);
+        Num(o, "taxa_juros_am_declarada", 0, 100, "taxa_juros_am_declarada");
+        Num(o, "cet_am_declarado", 0, 100, "cet_am_declarado");
+        Num(o, "taxa_juros_aa_declarada", 0, 100_000, "taxa_juros_aa_declarada");
+        Num(o, "cet_aa_declarado", 0, 100_000, "cet_aa_declarado");
+        if (o["numero_parcelas"] is JsonValue np && np.TryGetValue<int>(out var parcelas) && parcelas is < 1 or > 600)
+        {
+            avisos.Add($"O número de parcelas lido ({parcelas}) está fora do esperado e foi descartado. Confira na tela.");
+            o["numero_parcelas"] = null;
+        }
+
+        // Tarifas: chaves curtas e no máximo 15 itens; valores plausíveis.
+        if (o["tarifas"] is JsonObject tarifas)
+        {
+            var limpas = new JsonObject();
+            foreach (var (chave, valor) in tarifas.Take(15))
+            {
+                var c = Regex.Replace(chave, @"[^a-z0-9_]", "");
+                if (c.Length is 0 or > 40 || Seguranca.EhInstrucao(chave.Replace('_', ' ')))
+                {
+                    avisos.Add("Uma das tarifas lidas tem um nome que não parece de contrato e foi descartada. Confira na tela.");
+                    continue;
+                }
+                if (Seguranca.Faixa(valor?.GetValue<double>(), 0, 1_000_000, $"tarifas.{c}", avisos) is { } v) limpas[c] = v;
+            }
+            if (tarifas.Count > 15) avisos.Add("O contrato lido tem tarifas demais; só as 15 primeiras foram consideradas. Confira na tela.");
+            o["tarifas"] = limpas;
+        }
+
+        if (o["seguro"] is JsonObject s)
+        {
+            s["seguradora"] = Seguranca.LimparTexto(Texto(s["seguradora"]), 120, "seguro.seguradora", avisos);
+            Num(s, "premio", 0, 10_000_000, "seguro.premio");
+            s["premio"] ??= JsonValue.Create(0.0);
+        }
+
+        if (o["veiculo"] is JsonObject ve)
+        {
+            ve["descricao"] = Seguranca.LimparTexto(Texto(ve["descricao"]), 160, "veiculo.descricao", avisos);
+            ve["laudo_avaliacao"] = Seguranca.LimparTexto(Texto(ve["laudo_avaliacao"]), 40, "veiculo.laudo_avaliacao", avisos);
+        }
+
+        if (o["cliente"] is JsonObject cli)
+        {
+            Num(cli, "renda_mensal", 0, 10_000_000, "cliente.renda_mensal");
+            Num(cli, "parcelas_consignadas_existentes", 0, 10_000_000, "cliente.parcelas_consignadas_existentes");
+        }
+    }
+
+    private static readonly HashSet<string> ChavesConhecidas =
+    [
+        "instituicao", "modalidade", "data_emissao", "primeiro_vencimento", "numero_parcelas", "valor_parcela",
+        "valor_liberado", "valor_total_financiado", "iof", "tarifas", "seguro", "taxa_juros_am_declarada",
+        "taxa_juros_aa_declarada", "cet_am_declarado", "cet_aa_declarado", "capitalizacao_mensal_pactuada",
+        "veiculo", "cliente",
+    ];
 
     // ---------------------------------------------------------------- partes
 

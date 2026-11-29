@@ -80,6 +80,9 @@ public sealed class ExtratorFaturasLlm(IExtratorTextoPdf pdf, IClienteLlm llm) :
         }
         else
         {
+            var h = Seguranca.Higienizar(texto);
+            texto = h.Texto;
+            if (h.Suspeito) avisos.Add($"{arquivo.Nome}: {Seguranca.AvisoInstrucoes}");
             if (texto.Length > MaxCaracteres)
             {
                 avisos.Add($"{arquivo.Nome}: texto truncado em {MaxCaracteres} caracteres.");
@@ -91,11 +94,14 @@ public sealed class ExtratorFaturasLlm(IExtratorTextoPdf pdf, IClienteLlm llm) :
         }
 
         RespostaFatura? r = null;
+        var sinalizou = false;
         try
         {
             for (var tentativa = 1; tentativa <= Math.Max(1, Tentativas); tentativa++)
             {
-                r = NormalizadorFatura.Normalizar(await perguntar(tentativa == 1 ? null : r?.Erro), arquivo.Nome);
+                var resposta = Seguranca.ConferirResposta(await perguntar(tentativa == 1 ? null : r?.Erro));
+                sinalizou |= Seguranca.ModeloSinalizou(resposta);
+                r = NormalizadorFatura.Normalizar(resposta, arquivo.Nome);
                 if (r.Lida is not null) break;
             }
         }
@@ -104,6 +110,7 @@ public sealed class ExtratorFaturasLlm(IExtratorTextoPdf pdf, IClienteLlm llm) :
             return new(null, [.. avisos, $"{arquivo.Nome}: falha ao consultar o LLM ({e.Message})."], metodo);
         }
 
+        if (sinalizou && !avisos.Any(a => a.Contains(Seguranca.AvisoInstrucoes))) avisos.Insert(0, $"{arquivo.Nome}: {Seguranca.AvisoInstrucoes}");
         avisos.AddRange(r!.Avisos);
         if (r.Lida is null) avisos.Add($"{arquivo.Nome}: não foi possível ler a fatura. {r.Erro}");
         return new(r.Lida, avisos, metodo);

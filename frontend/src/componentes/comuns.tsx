@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import type { Gravidade, Sinal } from '../api'
+import { api, type Gravidade, type Saude, type Sinal } from '../api'
 
 export function Erro({ erro }: { erro: string | null }) {
   return erro ? <p className="erro" role="alert">{erro}</p> : null
@@ -106,4 +106,35 @@ export function ListaSinais({ sinais, comAcoes = true }: { sinais: Sinal[]; comA
       })}
     </ul>
   )
+}
+
+/**
+ * LGPD: quando a leitura do PDF usa um provedor de IA fora do servidor (/api/saude → llm_externo), avisa e pede
+ * consentimento antes do envio. Sem IA externa (modo gabarito ou Ollama local), não mostra nada e libera o envio.
+ */
+export function useConsentimentoIa(documento: string): { liberado: boolean; aviso: ReactNode } {
+  const [saude, setSaude] = useState<Saude | null>(null)
+  const [aceito, setAceito] = useState(false)
+  useEffect(() => {
+    api.saude().then(setSaude).catch(() => setSaude(null))
+  }, [])
+
+  if (!saude?.llm_externo) return { liberado: true, aviso: null }
+  return {
+    liberado: aceito,
+    aviso: (
+      <div className="consentimento" role="note">
+        <p>
+          <strong>Como lemos o seu PDF.</strong> O texto {documento} é enviado para um serviço de inteligência artificial
+          {saude.provedor_llm ? ` (${saude.provedor_llm})` : ''}, fora do nosso servidor, só para extrair os valores. A gente não guarda o
+          arquivo. A IA só lê: todo cálculo é feito aqui, e você confere cada valor antes da análise.
+        </p>
+        <p className="apoio">Se preferir não enviar, use um dos exemplos abaixo: eles não passam pela IA.</p>
+        <label className="marcar">
+          <input type="checkbox" checked={aceito} onChange={e => setAceito(e.target.checked)} />
+          Entendi e autorizo o envio do documento para leitura por IA.
+        </label>
+      </div>
+    ),
+  }
 }
