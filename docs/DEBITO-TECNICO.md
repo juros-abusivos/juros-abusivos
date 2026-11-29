@@ -5,12 +5,12 @@ Problemas conhecidos que não bloqueiam a entrega, mas precisam de decisão do t
 | ID | Assunto | Risco | Status |
 |---|---|---|---|
 | DT-01 | Valores absurdos derrubam a API (500) depois da troca para `decimal` | Médio | Aberto, aguardando decisão |
-| DT-02 | No caso FAT-001, toda saída do cartão custa mais que ficar no rotativo | Alto (demo) | Aberto |
+| DT-02 | No caso FAT-001, toda saída do cartão custa mais que ficar no rotativo | Alto (demo) | Resolvido em 28/11/2026 |
 | DT-03 | Extração de faturas não foi medida com um LLM de verdade | Médio | Aberto |
 | DT-04 | Bases legais do plano de superendividamento não foram conferidas no texto da lei | Médio | Aberto |
 | DT-05 | Ferramentas de lote e de avaliação não conhecem faturas | Baixo | Aberto |
 | DT-06 | `dotnet run` da API falha no Windows com Smart App Control | Baixo | Aberto |
-| DT-07 | Front não mostra `fora_do_plano` (plano) nem `metodo` (extração de faturas) | Baixo | Aberto |
+| DT-07 | Front não mostra `fora_do_plano` (plano) nem `metodo` (extração de faturas) | Baixo | Resolvido em 23/11/2026 |
 | DT-08 | Gerador de PDFs depende de caminhos de Linux (fonte da marca d'água e Chrome) | Baixo | Aberto |
 | DT-09 | README desatualizado (contagem de testes) | Baixo | Aberto |
 | DT-10 | Comentário de `Taxas.R2` diz que arredonda igual ao Python, mas não arredonda | Baixo | Aberto |
@@ -91,7 +91,7 @@ Pendente: levar ao time.
 
 ## DT-02 · No caso FAT-001, toda saída do cartão custa mais que ficar no rotativo
 
-**Registrado em:** 18/11/2026 · **Onde:** `Core/Analise/AnalisadorCartao.cs` (regra herdada do mock `frontend/src/api/mocks/cartao.ts`).
+**Registrado em:** 18/11/2026 · **Onde:** `Core/Analise/AnalisadorCartao.cs` (regra herdada do antigo mock do navegador, removido em 28/11).
 
 **O problema.** No FAT-001 (rotativo-longo), o teto de 100% já foi atingido. A referência "continuar no rotativo" então não soma novos juros e custa só o saldo: R$ 3.868,74. As saídas são Price em 12 meses sobre esse saldo e ficam todas mais caras:
 
@@ -111,6 +111,8 @@ A tela pode parecer recomendar que a pessoa pague R$ 1.135,50 a mais. O FAT-001 
 - Comparar as saídas com o rotativo sem o teto, deixando claro na tela que o teto já protege a pessoa.
 
 **Recomendação:** as duas primeiras juntas. Decisão de produto: levar a quem cuida do front e do pitch.
+
+**Resolvido em 28/11/2026** (branch `pablo/feat/documentos`), com as duas primeiras opções juntas. Agora `recomendada` só marca saída com economia positiva, no analisador, no mock e no gerador; no gabarito, só o FAT-001 mudou e ficou sem recomendada. Sem recomendada e com o teto atingido, a tela do cartão abre a seção de saídas dizendo que trocar de dívida não compensa e aponta para a contestação do excedente.
 
 ---
 
@@ -173,6 +175,8 @@ O backend devolve dois campos que o front ainda ignora:
 - `metodo` (extração de faturas): `llm`, `llm_imagem` ou `gabarito`. Com `llm_imagem` (PDF escaneado), valeria um destaque para conferir com mais atenção.
 
 **Para resolver:** acrescentar os campos em `tipos.ts` e um rótulo nas duas telas.
+
+**Resolvido em 23/11/2026** (branch `pablo/feat/documentos`): os dois campos entraram em `tipos.ts`. O plano mostra "fora do plano (garantia real)" abaixo da parcela, e o Cartão abre os avisos com um pedido para conferir com atenção quando `metodo = llm_imagem`.
 
 ---
 

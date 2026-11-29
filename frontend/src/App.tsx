@@ -33,6 +33,8 @@ const TITULOS: Record<string, string> = {
 export default function App() {
   const { pathname } = useLocation()
   useEffect(() => {
+    // No celular o menu rola na horizontal: traz a aba ativa para dentro da tela.
+    document.querySelector('.menu a[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
     window.scrollTo(0, 0)
     const raiz = '/' + (pathname.split('/')[1] ?? '')
     document.title = TITULOS[raiz] ?? 'Juro Abusivo?'

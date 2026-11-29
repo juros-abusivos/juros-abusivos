@@ -89,10 +89,10 @@ export function Saidas() {
           {resultado && (
             <div aria-live="polite" style={{ marginTop: 16 }}>
               {resultado.elegivel ? (
-                <p><strong>A dívida se encaixa nas regras do programa.</strong> Procure o credor ou a plataforma oficial do Desenrola para ver a oferta.</p>
+                <p><strong>A dívida se encaixa nas regras do Desenrola 2.0.</strong> Procure o credor ou a plataforma oficial do Desenrola para ver a oferta.</p>
               ) : (
                 <>
-                  <p><strong>Esta dívida não se encaixa no Desenrola:</strong></p>
+                  <p><strong>Esta dívida não pode entrar no Desenrola 2.0:</strong></p>
                   <ul>{resultado.motivos.map(m => <li key={m}>{m}</li>)}</ul>
                 </>
               )}
@@ -101,6 +101,14 @@ export function Saidas() {
         </div>
         </>
         )}
+        <p style={{ marginTop: 16 }}>
+          <strong>E o Desenrola 3.0?</strong> Criado em 25/09/2026 (MP 1.393), vale para dívidas de menos de R$ 10 mil que naquela data tinham
+          mais de 720 e menos de 1.645 dias de atraso. Ainda não há inscrição para o consumidor: primeiro o governo compra as dívidas dos credores, e a
+          renegociação com as pessoas está prevista para fevereiro de 2027, se o Congresso aprovar a medida.{' '}
+          <a href="https://www12.senado.leg.br/noticias/materias/2026/09/28/desenrola-brasil-3-0-ja-esta-em-vigor-veja-como-funciona" target="_blank" rel="noreferrer">
+            Como funciona (Senado)
+          </a>
+        </p>
       </section>
 
       <section className="secao" aria-labelledby="s-super">

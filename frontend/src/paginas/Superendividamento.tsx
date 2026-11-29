@@ -97,7 +97,7 @@ export function Superendividamento() {
               <thead><tr><th>Credor</th><th className="num">Saldo</th><th className="num">Parcela hoje</th><th className="num">Parcela proposta</th></tr></thead>
               <tbody>
                 {plano.propostas.map(p => (
-                  <tr key={p.credor}><td>{p.credor}<br /><small>{NOME_MODALIDADE[p.modalidade]}</small></td><td className="num">{brl(p.saldo)}</td><td className="num">{brl(p.parcela_atual)}</td><td className="num">{brl(p.parcela_proposta)}</td></tr>
+                  <tr key={p.credor}><td>{p.credor}<br /><small>{NOME_MODALIDADE[p.modalidade]}</small></td><td className="num">{brl(p.saldo)}</td><td className="num">{brl(p.parcela_atual)}</td><td className="num">{brl(p.parcela_proposta)}{p.fora_do_plano && <><br /><small>fora do plano (garantia real)</small></>}</td></tr>
                 ))}
               </tbody>
             </table>

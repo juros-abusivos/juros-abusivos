@@ -7,17 +7,23 @@ export class ErroApi extends Error {
   }
 }
 
+// Quem usa o produto não sabe o que é a API. A dica técnica só aparece em desenvolvimento.
+const DICA_DEV = import.meta.env.DEV ? ' (dev: confira se a API está rodando em http://localhost:5080)' : ''
+const FORA_DO_AR = `Não conseguimos falar com o servidor. Confira sua internet e tente de novo.${DICA_DEV}`
+const FALHOU = 'Algo deu errado do nosso lado. Tente de novo em instantes.'
+
 async function ler<T>(r: Response): Promise<T> {
   if (!r.ok) {
     const corpo = await r.text()
-    let detalhe = corpo.slice(0, 300)
+    let detalhe = ''
     try {
       const j = JSON.parse(corpo)
-      detalhe = j.erros?.join('; ') ?? j.erro ?? j.title ?? detalhe
+      detalhe = j.erros?.join(' ') ?? j.erro ?? ''
     } catch {
       /* corpo não é JSON */
     }
-    throw new ErroApi(r.status >= 500 || r.status === 404 ? `A API respondeu ${r.status}. ${detalhe}` : detalhe, r.status)
+    // Só mostra o texto que a própria API escreveu para o usuário (erro/erros). O resto vira mensagem genérica.
+    throw new ErroApi(r.status >= 500 ? `${FALHOU}${DICA_DEV}` : detalhe || 'Não foi possível concluir. Confira os dados e tente de novo.', r.status)
   }
   return r.json() as Promise<T>
 }
@@ -27,10 +33,10 @@ async function chamar<T>(input: string, init?: RequestInit): Promise<T> {
   try {
     r = await fetch(input, init)
   } catch {
-    throw new ErroApi('A API não respondeu. Confira se ela está rodando: dotnet run --project backend/src/JuroAbusivo.Api')
+    throw new ErroApi(FORA_DO_AR)
   }
   if (r.status === 502 || r.status === 504)
-    throw new ErroApi('A API não respondeu. Confira se ela está rodando: dotnet run --project backend/src/JuroAbusivo.Api', r.status)
+    throw new ErroApi(FORA_DO_AR, r.status)
   return ler<T>(r)
 }
 

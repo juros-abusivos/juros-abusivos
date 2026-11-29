@@ -2,6 +2,8 @@
 
 O frontend chama tudo por `frontend/src/api/index.ts`, sempre no backend. Os mocks do navegador (`frontend/src/api/mocks/`) e a variável `VITE_APIS_REAIS` foram removidos em 28/11/2026, quando todos os grupos passaram a existir na API.
 
+Contratos, saídas, mercado e mapa não têm mock: sempre precisam da API.
+
 Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidades como `aquisicao_veiculos`.
 
 ## Já existem no backend
@@ -57,12 +59,19 @@ Regras (as mesmas do mock):
 | `vulnerabilidade` | faturas, entre as últimas 6, com `saldo_rotativo > 0` ou parcelamento contratado nela (`numero == 1`); padrão se ≥ 3 (Res. BCB 602) |
 | `saldo_atual` | rotativo da última fatura + valor presente das parcelas restantes do parcelamento |
 | `referencia` | "continuar como está": rotativo por 12 meses com juros limitados pela folga do teto, ou as parcelas restantes do parcelamento |
-| `saidas` | Price no mesmo prazo, com as taxas médias de set/2026 (parcelamento 9,37%, pessoal 6,42%, pessoal barato 4,20%, consignado CLT 3,75%); `recomendada` = mais barata, sem contar o consignado CLT (exige carteira assinada) |
+| `saidas` | Price no mesmo prazo, com as taxas médias de set/2026 (parcelamento 9,37%, pessoal 6,42%, pessoal barato 4,20%, consignado CLT 3,75%); `recomendada` = mais barata, sem contar o consignado CLT (exige carteira assinada), **e só se economizar** (`economia > 0`). Se nenhuma economizar, nenhuma é recomendada: é o caso do teto já atingido (FAT-001), em que a tela manda contestar o excedente |
 | `sinais` | `teto_rotativo_ultrapassado` (alta), `padrao_vulnerabilidade` (média) |
 
 ### Grupo `documentos` — espaço E4
 
 **POST `/api/documentos`** `PedidoDocumento` → `Documento` · **implementado** (`Core/Saidas/Documentos.cs`)
+
+Regras que os testes conferem (`DocumentosApiTests` e `DocumentosTests`):
+- Nenhum texto diz "abusivo" nem "ilegal"; quem escreve ao banco ou ao emissor pede resposta em 10 dias; toda orientação lembra de continuar pagando. O plano vai ao Procon ou à Defensoria, para audiência, e por isso não pede prazo de resposta.
+- Um item por tarifa no estorno: dois sinais sobre a mesma tarifa (`avaliacao_sem_laudo` e `avaliacao_em_zero_km`) viram um item só, e o total não soma a tarifa duas vezes.
+- O cancelamento do seguro só diz "sem termo de adesão separado" quando o contrato não tem termo apartado, o mesmo critério do sinal `seguro_sem_opcao`.
+- No plano viável, o valor proposto é a soma das parcelas (saldo ÷ prazo), igual à observação "As parcelas somam…"; no inviável, é o disponível.
+- Cada dado pessoal tem o seu marcador (`[seu CPF]`, `[protocolo do SAC]`…): a tela vira cada marcador num campo e troca todas as ocorrências.
 
 ```json
 { "tipo": "cancelamento_seguro", "contrato": {...}, "analise": {...}, "cartao": null, "plano": null }

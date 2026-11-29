@@ -164,6 +164,8 @@ export interface ResultadoExtracaoFaturas {
   emissor: string
   faturas: FaturaExtraida[]
   avisos: string[]
+  /** Como as faturas foram lidas: "llm", "llm_imagem" (PDF escaneado) ou "gabarito". */
+  metodo?: string
 }
 
 export interface SaidaCartao {
@@ -256,7 +258,8 @@ export interface PlanoSuperendividamento {
   comprometimento_atual_pct: number
   prazo_meses: number
   viavel: boolean
-  propostas: { credor: string; modalidade: Modalidade; saldo: number; parcela_atual: number; parcela_proposta: number; prazo_meses: number }[]
+  /** fora_do_plano: dívida com garantia real (veículo), que a lei deixa fora da repactuação; mantém a parcela atual. */
+  propostas: { credor: string; modalidade: Modalidade; saldo: number; parcela_atual: number; parcela_proposta: number; prazo_meses: number; fora_do_plano?: boolean }[]
   observacoes: string[]
 }
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, NOME_MODALIDADE, type MapaJuro, type Modalidade } from '../api'
 import { Carregando, Erro, useChamada } from '../componentes/comuns'
 import { Dispersao } from '../componentes/graficos'
-import { pct } from '../formato'
+import { mesExtenso, pct, periodo } from '../formato'
 
 const MODALIDADES: Modalidade[] = ['credito_pessoal_nao_consignado', 'aquisicao_veiculos', 'consignado_inss', 'consignado_clt', 'consignado_servidor_publico']
 
@@ -53,13 +53,13 @@ export function Mapa() {
           {piores.length > 0 && (
             <p>
               Em {NOME_MODALIDADE[modalidade].toLowerCase()}, as combinações mais caras de taxa e reclamação são{' '}
-              {piores.map(p => p.nome).join(', ').replace(/, ([^,]*)$/, ' e $1')}.
+              {piores.map(p => p.nome).join(', ').replace(/, ([^,]*)$/, ' e $1').replace(/\.$/, '')}.
             </p>
           )}
           {pontos.length > 0 && <Dispersao pontos={pontos} media={mapa.media_am} />}
           <small>
-            Taxas da Olinda de {mapa.periodo}.
-            {mapa.periodo_media && <> Média do BC de {mapa.periodo_media}.</>}
+            Taxas do Banco Central (Olinda) de {periodo(mapa.periodo ?? '')}.
+            {mapa.periodo_media && <> Média do BC de {mesExtenso(mapa.periodo_media)}.</>}
             {mapa.periodo_reclamacoes && <> Índice de reclamações por milhão de clientes no {mapa.periodo_reclamacoes}.</>}
             {mapa.fonte_reclamacoes && <> <a href={mapa.fonte_reclamacoes}>Fonte do Banco Central</a>.</>}
           </small>

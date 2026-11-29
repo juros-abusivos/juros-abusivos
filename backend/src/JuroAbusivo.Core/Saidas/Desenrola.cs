@@ -8,6 +8,9 @@ namespace JuroAbusivo.Core.Saidas;
 /// Situação: a adesão de pessoas físicas foi prorrogada até 31/08/2026, data em que a MP perdeu a validade.
 /// Em 28/11/2026 não havia notícia de nova prorrogação: o produto diz "adesão encerrada" e mostra outras saídas.
 /// Se o governo reabrir, basta mudar Desenrola:PrazoAdesao e Desenrola:VerificadoEm no appsettings.
+/// Fontes (conferidas em 24/11/2026): MP 1.355 sem eficácia desde 31/08/2026, sem virar lei
+/// (congressonacional.leg.br/materias/medidas-provisorias/-/mpv/173846). O Desenrola 3.0 (MP 1.393/2026, vigente até
+/// 04/03/2027) tem outras regras e ainda não tem adesão do consumidor: não reaproveite estas regras para ele.
 /// </summary>
 public sealed record RegrasDesenrola
 {

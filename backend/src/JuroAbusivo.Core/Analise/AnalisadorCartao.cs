@@ -128,9 +128,10 @@ public sealed class AnalisadorCartao(ParametrosCartao? parametros = null)
         saidas.Add(Opcao(CodigoSaidaCartao.ConsignadoClt, "Consignado CLT", _p.TaxaConsignadoCltAm,
             "Só para quem tem carteira assinada. A parcela é descontada do salário."));
 
-        // Recomendada = a mais barata, sem o consignado CLT (exige carteira assinada).
-        var melhor = saidas.Where(s => s.Codigo != CodigoSaidaCartao.ConsignadoClt).MinBy(s => s.CustoTotal)!;
-        saidas[saidas.IndexOf(melhor)] = melhor with { Recomendada = true };
+        // Recomendada = a mais barata, sem o consignado CLT (exige carteira assinada), e só se economizar de verdade.
+        // Com o teto atingido, ficar no rotativo custa só o saldo: nenhuma troca economiza e nada é recomendado (DT-02).
+        var melhor = saidas.Where(s => s.Codigo != CodigoSaidaCartao.ConsignadoClt && s.Economia > 0).MinBy(s => s.CustoTotal);
+        if (melhor is not null) saidas[saidas.IndexOf(melhor)] = melhor with { Recomendada = true };
         return (referencia, saidas.OrderBy(s => s.CustoTotal).ToList());
     }
 }

@@ -123,17 +123,31 @@ public sealed class FonteComFallback(IReadOnlyList<IFonteTaxasMercado> fontes, s
         return [];
     }
 
+    // O cache é só atalho: falha ao ler ou gravar vira "sem cache", nunca 500. A tela de resultado chama
+    // /analisar e /saidas/portabilidade ao mesmo tempo, e as duas gravavam o mesmo arquivo (IOException no Windows).
+
     private T? LerCache<T>(string chave) where T : class
     {
         if (pastaCache is null) return null;
         var arq = Path.Combine(pastaCache, chave + ".json");
-        return File.Exists(arq) ? JsonSerializer.Deserialize<T>(File.ReadAllText(arq), Json.Opcoes) : null;
+        try { return File.Exists(arq) ? JsonSerializer.Deserialize<T>(File.ReadAllText(arq), Json.Opcoes) : null; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
     }
 
     private void GravarCache<T>(string chave, T valor)
     {
         if (pastaCache is null) return;
-        Directory.CreateDirectory(pastaCache);
-        File.WriteAllText(Path.Combine(pastaCache, chave + ".json"), JsonSerializer.Serialize(valor, Json.Opcoes));
+        // Grava num arquivo temporário e troca de uma vez: quem lê nunca vê o arquivo pela metade.
+        var tmp = Path.Combine(pastaCache, $"{chave}.{Guid.NewGuid():N}.tmp");
+        try
+        {
+            Directory.CreateDirectory(pastaCache);
+            File.WriteAllText(tmp, JsonSerializer.Serialize(valor, Json.Opcoes));
+            File.Move(tmp, Path.Combine(pastaCache, chave + ".json"), overwrite: true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            try { File.Delete(tmp); } catch (IOException) { }
+        }
     }
 }

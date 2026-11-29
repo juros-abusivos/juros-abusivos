@@ -29,6 +29,9 @@ export const data = (iso: string) => {
   return `${d}/${m}/${a}`
 }
 
+/** "2026-11-03 a 2026-11-09" → "03/11/2026 a 09/11/2026" */
+export const periodo = (texto: string) => texto.replace(/\d{4}-\d{2}-\d{2}/g, data)
+
 export const hojeIso = () => {
   const d = new Date()
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`

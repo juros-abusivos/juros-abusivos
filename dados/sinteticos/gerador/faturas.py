@@ -211,8 +211,10 @@ def analisar(emissor, faturas):
         saidas.append(opcao("credito_pessoal", TAXAS["pessoal"]))
         saidas.append(opcao("portabilidade", TAXAS["pessoal_barato"]))
         saidas.append(opcao("consignado_clt", TAXAS["consignado_clt"]))
-        candidatas = [s for s in saidas if s["codigo"] != "consignado_clt"]
-        min(candidatas, key=lambda s: s["custo_total"])["recomendada"] = True
+        # Só recomenda saída que economiza; com o teto atingido, nenhuma economiza (DT-02).
+        candidatas = [s for s in saidas if s["codigo"] != "consignado_clt" and s["economia"] > 0]
+        if candidatas:
+            min(candidatas, key=lambda s: s["custo_total"])["recomendada"] = True
         saidas.sort(key=lambda s: s["custo_total"])
 
     return {

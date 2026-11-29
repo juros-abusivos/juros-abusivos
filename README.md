@@ -9,7 +9,7 @@ O usuário envia o contrato de crédito. O app lê o documento, recalcula o cust
 
 ## Rodando
 
-Pré-requisitos: .NET 10 SDK (LTS, suporte até nov/2028) e Node 20+. A versão do SDK fica fixada em `backend/global.json`.
+Pré-requisitos: .NET 10 SDK (LTS, suporte até nov/2028) e Node 20.19+ ou 22.12+ (exigência do Vite 8; com Node 22.9 o `npm install` pula o binário do rolldown e o build falha com "Cannot find native binding"). A versão do SDK fica fixada em `backend/global.json`.
 
 ```bash
 # API em http://localhost:5080
@@ -156,6 +156,7 @@ JSON em `snake_case`, com enums como `"aquisicao_veiculos"`.
 
 - **Médias do SGS.** A API usa as séries mensais oficiais de oito modalidades. A semente guarda os meses dos contratos da demo e setembro de 2026, último mês publicado na consulta de 23/11/2026. Para meses mais recentes sem publicação, a resposta identifica o mês da média usada como aproximação.
 - **Desenrola 2.0:** a adesão de pessoas físicas terminou em 31/08/2026 e, até 28/11/2026, não houve nova prorrogação. A tela de saídas diz que o programa encerrou e aponta outras saídas. Se reabrir, mude `Desenrola:PrazoAdesao` e `Desenrola:VerificadoEm`.
+- **Desenrola 3.0:** criado pela MP 1.393 (25/09/2026, vigente até 04/03/2027), ainda sem adesão do consumidor; a renegociação com as pessoas está prevista para fevereiro de 2027. A tela de Saídas só informa. Fontes conferidas em 24/11 no Congresso e no Senado.
 - **Cobertura do ranking offline.** O arquivo em `dados/mercado` contém o primeiro período com início em cada mês disponível da demo para cinco modalidades de pessoa física. A cobertura inclui novembro de 2025 e os meses de junho a outubro de 2026. A consulta à Olinda em 23/11/2026 retornou uma lista vazia para novembro de 2026.
 - **Extração de faturas** ainda não foi medida com um LLM de verdade (DT-03). A de contratos e a dos escaneados já foram (`docs/avaliacao-extracao.md`, `docs/avaliacao-escaneados.md`).
 

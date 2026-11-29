@@ -7,6 +7,22 @@ import { data, hojeIso } from '../formato'
 
 const TIPOS: TipoDocumento[] = ['cancelamento_seguro', 'estorno_tarifa', 'reclamacao_sac', 'reclamacao_consumidor_gov', 'contestacao_cartao', 'plano_superendividamento']
 
+/** Para onde voltar quando o documento não pôde ser montado (padrão: resultado do contrato). */
+const VOLTAR: Partial<Record<TipoDocumento, string>> = {
+  contestacao_cartao: '/cartao/resultado',
+  plano_superendividamento: '/saidas/superendividamento',
+}
+
+const DO_CONTRATO = 'Cálculo feito pelo Juro Abusivo? a partir dos valores do próprio contrato e das taxas médias do Banco Central.'
+const RODAPE_ANEXO: Record<TipoDocumento, string> = {
+  cancelamento_seguro: DO_CONTRATO,
+  estorno_tarifa: DO_CONTRATO,
+  reclamacao_sac: DO_CONTRATO,
+  reclamacao_consumidor_gov: DO_CONTRATO,
+  contestacao_cartao: 'Cálculo feito pelo Juro Abusivo? a partir dos valores das próprias faturas.',
+  plano_superendividamento: 'Proposta calculada pelo Juro Abusivo? a partir da renda, das despesas e das dívidas informadas, sem novos juros.',
+}
+
 /** Marcador da assinatura: sempre presente, mesmo que o texto do backend não o use. */
 const NOME = '[seu nome completo]'
 const MARCADOR = /(\[[^\]]+\])/g
@@ -127,7 +143,7 @@ export function PaginaDocumento() {
         <p className="lead">Preencha seus dados abaixo: o documento se atualiza sozinho. Depois, baixe em PDF ou copie o texto.</p>
         <Erro erro={erro} />
         {carregando && <Carregando texto="Montando o documento…" />}
-        {erro && <Link className="botao botao--secundario" to="/contrato">Voltar à análise</Link>}
+        {erro && <Link className="botao botao--secundario" to={VOLTAR[tipo] ?? '/contrato/resultado'}>Voltar à análise</Link>}
       </div>
 
       {doc && (
@@ -185,7 +201,7 @@ export function PaginaDocumento() {
                     {doc.anexo.linhas.map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}
                   </tbody>
                 </table>
-                <small>Cálculo feito pelo Juro Abusivo? a partir dos valores do próprio contrato e das taxas médias do Banco Central.</small>
+                <small>{RODAPE_ANEXO[doc.tipo]}</small>
               </section>
             )}
           </article>

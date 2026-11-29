@@ -124,6 +124,9 @@ public static class Documentos
         var c = p.Contrato!;
         var s = c.Seguro!;
         var seguradora = string.IsNullOrWhiteSpace(s.Seguradora) ? "" : $", com a {s.Seguradora}";
+        // Mesmo critério do sinal seguro_sem_opcao: só afirma que não houve escolha quando não há termo apartado.
+        var comoFoi = s.TermoApartado ? ""
+            : " A contratação consta na própria cédula, sem termo de adesão separado e sem a opção de recusar ou de escolher outra seguradora.";
         return new Documento(
             p.Tipo,
             "Pedido de cancelamento do seguro prestamista e devolução do prêmio",
@@ -131,7 +134,7 @@ public static class Documentos
             "SAC do banco; depois Ouvidoria",
             [
                 Identificacao(c),
-                $"O contrato inclui um seguro prestamista de {Formato.Brl(s.Premio)}{seguradora}, embutido no valor financiado. A contratação consta na própria cédula, sem termo de adesão separado e sem a opção de recusar ou de escolher outra seguradora.",
+                $"O contrato inclui um seguro prestamista de {Formato.Brl(s.Premio)}{seguradora}, embutido no valor financiado.{comoFoi}",
                 "Pelo entendimento do Superior Tribunal de Justiça no Tema 972, o consumidor não pode ser compelido a contratar seguro com a instituição financeira ou com seguradora por ela indicada. O artigo 39, inciso I, do Código de Defesa do Consumidor também veda condicionar o fornecimento de um produto à compra de outro.",
                 $"Por isso, solicito: (1) o cancelamento do seguro; (2) a devolução de {Formato.Brl(s.Premio)}, com a correção e os juros que incidiram sobre esse valor por ele ter sido financiado; e (3) o recálculo das parcelas restantes sem o prêmio.",
                 PedidoResposta(),
@@ -144,10 +147,11 @@ public static class Documentos
     {
         var c = p.Contrato!;
         var sinais = SinaisTarifa(p);
-        var itens = sinais.Select((s, k) =>
+        // Um item por tarifa: dois sinais sobre a mesma tarifa (sem laudo e em carro 0 km) viram um item só.
+        var itens = sinais.GroupBy(s => TarifaPorSinal[s.Codigo]).Select((g, k) =>
         {
-            var chave = TarifaPorSinal[s.Codigo];
-            var texto = $"{NomesTarifa[chave]} de {Formato.Brl(c.Tarifas.GetValueOrDefault(chave))}: {s.Explicacao} ({s.Base})";
+            var motivos = string.Join(" ", g.Select(s => $"{s.Explicacao} ({s.Base})"));
+            var texto = $"{NomesTarifa[g.Key]} de {Formato.Brl(c.Tarifas.GetValueOrDefault(g.Key))}: {motivos}";
             return $"{k + 1}. {char.ToUpperInvariant(texto[0])}{texto[1..]}";
         });
         // Dois sinais podem apontar a mesma tarifa: soma cada tarifa uma vez só.
@@ -203,7 +207,7 @@ public static class Documentos
             c.Instituicao.Nome,
             "consumidor.gov.br (empresa deve responder em até 10 dias)",
             [
-                $"Relato: contrato de {c.Modalidade.Nome().ToLowerInvariant()} de {Formato.Data(c.DataEmissao)}, {c.NumeroParcelas} parcelas de {Formato.Brl(c.ValorParcela)}. Recalculando com os valores do próprio contrato, a taxa efetiva é {taxa} ao mês e o CET é {cet} ao ano{declarado}.",
+                $"Relato: contrato de {Minuscula(c.Modalidade.Nome())} de {Formato.Data(c.DataEmissao)}, {c.NumeroParcelas} parcelas de {Formato.Brl(c.ValorParcela)}. Recalculando com os valores do próprio contrato, a taxa efetiva é {taxa} ao mês e o CET é {cet} ao ano{declarado}.",
                 .. sinais.Select(s => $"• {s.Explicacao}"),
                 "Já procurei o SAC (protocolo [protocolo do SAC]) e a Ouvidoria (protocolo [protocolo da Ouvidoria]) sem solução.",
                 "Pedido: correção do contrato, cancelamento das cobranças indicadas e devolução dos valores pagos a mais, com o recálculo das parcelas restantes.",
@@ -253,11 +257,14 @@ public static class Documentos
         var pl = p.Plano!;
         var noPlano = pl.Propostas.Where(d => !d.ForaDoPlano).ToList();
         var fora = pl.Propostas.Where(d => d.ForaDoPlano).ToList();
+        // Viável, cada credor recebe saldo ÷ prazo, que pode ser menos que o disponível: propõe a soma das parcelas,
+        // para bater com a observação "As parcelas somam..." do próprio plano.
+        var mensal = pl.Viavel ? Math.Round(noPlano.Sum(d => d.ParcelaProposta), 2) : pl.DisponivelMensal;
         var paragrafos = new List<string>
         {
             $"Eu, {NomeCliente}, CPF {Cpf}, peço a abertura do procedimento de repactuação de dívidas previsto na Lei 14.181/2021 (Lei do Superendividamento), com audiência de conciliação com todos os credores listados abaixo.",
             $"Minha renda mensal é de {Formato.Brl(pl.RendaMensal)} e minhas despesas essenciais (moradia, alimentação, saúde, transporte) somam {Formato.Brl(pl.DespesasEssenciais)}. Hoje as parcelas das dívidas somam {Formato.Brl(pl.ParcelasAtuaisTotal)}, {Formato.Pct(pl.ComprometimentoAtualPct, 0)} da renda, o que não permite pagar as contas básicas.",
-            $"Proponho destinar {Formato.Brl(pl.DisponivelMensal)} por mês ao pagamento das dívidas, preservando o mínimo existencial, em até {pl.PrazoMeses} meses, divididos entre os credores conforme a tabela anexa.",
+            $"Proponho destinar {Formato.Brl(mensal)} por mês ao pagamento das dívidas, preservando o mínimo existencial, em até {pl.PrazoMeses} meses, divididos entre os credores conforme a tabela anexa.",
         };
         if (fora.Count > 0)
             paragrafos.Add($"Ficam fora da repactuação, e seguem com a parcela atual, as dívidas com garantia real (CDC, art. 104-A, § 1º): {string.Join("; ", fora.Select(d => $"{d.Credor} ({d.Modalidade.Nome()})"))}.");
@@ -289,7 +296,10 @@ public static class Documentos
     // ---------------------------------------------------------------- partes comuns
 
     private static string Identificacao(ContratoExtraido c) =>
-        $"Eu, {NomeCliente}, CPF {Cpf}, sou titular do contrato de {c.Modalidade.Nome().ToLowerInvariant()} firmado com {c.Instituicao.Nome} em {Formato.Data(c.DataEmissao)}, no valor total de {Formato.Brl(c.ValorTotalFinanciado)}, em {c.NumeroParcelas} parcelas de {Formato.Brl(c.ValorParcela)}.";
+        $"Eu, {NomeCliente}, CPF {Cpf}, sou titular do contrato de {Minuscula(c.Modalidade.Nome())} firmado com {c.Instituicao.Nome} em {Formato.Data(c.DataEmissao)}, no valor total de {Formato.Brl(c.ValorTotalFinanciado)}, em {c.NumeroParcelas} parcelas de {Formato.Brl(c.ValorParcela)}.";
+
+    /// <summary>"Consignado INSS" → "consignado INSS": só a primeira letra, para não estragar siglas.</summary>
+    private static string Minuscula(string s) => s.Length == 0 ? s : char.ToLowerInvariant(s[0]) + s[1..];
 
     private static string PedidoResposta() => $"Peço resposta por escrito em até 10 dias. Contato: {Contato}.";
 
