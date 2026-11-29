@@ -108,20 +108,48 @@ export function ListaSinais({ sinais, comAcoes = true }: { sinais: Sinal[]; comA
   )
 }
 
+// Uma consulta a /api/saude por carga da página, compartilhada pelas telas.
+let saudeCache: Promise<Saude | null> | null = null
+const lerSaude = () => (saudeCache ??= api.saude().catch(() => null))
+
 /**
- * LGPD: quando a leitura do PDF usa um provedor de IA fora do servidor (/api/saude → llm_externo), avisa e pede
- * consentimento antes do envio. Sem IA externa (modo gabarito ou Ollama local), não mostra nada e libera o envio.
+ * Como o PDF enviado é lido, para a tela dizer a verdade (/api/saude):
+ *  - modo gabarito (demo pública): o PDF NÃO é lido; os valores vêm do exemplo com o mesmo código no nome do arquivo.
+ *    Mostra o aviso de demonstração e `demonstracao = true`, para a tela trocar "lendo" por "carregando o exemplo".
+ *  - IA externa (LGPD): avisa e pede consentimento antes do envio.
+ *  - IA local (Ollama): não mostra nada.
  */
-export function useConsentimentoIa(documento: string): { liberado: boolean; aviso: ReactNode } {
+export function useLeituraPdf(documento: string): { liberado: boolean; demonstracao: boolean; aviso: ReactNode } {
   const [saude, setSaude] = useState<Saude | null>(null)
   const [aceito, setAceito] = useState(false)
   useEffect(() => {
-    api.saude().then(setSaude).catch(() => setSaude(null))
+    lerSaude().then(setSaude)
   }, [])
 
-  if (!saude?.llm_externo) return { liberado: true, aviso: null }
+  if (saude?.modo_extracao === 'gabarito')
+    return {
+      liberado: true,
+      demonstracao: true,
+      aviso: (
+        <div className="consentimento" role="note">
+          <p>
+            <strong>Versão de demonstração.</strong> Nesta versão pública, a leitura automática de PDF está desligada: use os exemplos
+            abaixo. Os valores {documento} de exemplo vêm prontos, e todo o cálculo que você vê depois é feito de verdade.
+          </p>
+          {documento === 'do contrato' && (
+            <p className="apoio" style={{ margin: 0 }}>
+              A leitura com inteligência artificial foi medida à parte, nos 30 contratos de teste: 100% dos 593 campos lidos corretamente,
+              e 100% dos 102 campos nas 5 versões escaneadas.
+            </p>
+          )}
+        </div>
+      ),
+    }
+
+  if (!saude?.llm_externo) return { liberado: true, demonstracao: false, aviso: null }
   return {
     liberado: aceito,
+    demonstracao: false,
     aviso: (
       <div className="consentimento" role="note">
         <p>

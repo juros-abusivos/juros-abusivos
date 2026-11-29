@@ -61,7 +61,7 @@ Em "Ou use um exemplo", escolha cada um, confira as faturas, clique em **"Está 
 
 | Teste | Como fazer | O que deve aparecer |
 |---|---|---|
-| Caminho normal | Selecione os 8 PDFs de `dados\sinteticos\faturas\pdf\FAT-001` | O mesmo resultado do primeiro exemplo, com o aviso "Extração simulada a partir do gabarito" |
+| Caminho normal | Selecione os 8 PDFs de `dados\sinteticos\faturas\pdf\FAT-001` | O mesmo resultado do primeiro exemplo, com o aviso "Versão de demonstração: estes são os valores das faturas de exemplo… Os PDFs não foram lidos." |
 | Mês faltando | Envie os 8 PDFs menos o `FAT-001-2026-05.pdf` | O aviso "Falta a fatura de maio de 2026" |
 | Arquivo que não é fatura | Envie `dados\sinteticos\pdf\CTR-002.pdf` | Mensagem de erro, sem a tela quebrar |
 

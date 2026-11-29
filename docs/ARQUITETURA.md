@@ -65,5 +65,13 @@ Testes em `SegurancaTests`, incluindo a garantia de que nenhum PDF sintético le
 ## LGPD
 
 - O PDF só existe durante a requisição: nada é gravado.
-- Com Ollama, o texto do contrato não sai da máquina. Com API externa, as telas de envio avisam e só liberam o upload depois do consentimento (`useConsentimentoIa`, a partir de `llm_externo` em `/api/saude`). Os exemplos não passam pela IA.
+- Com Ollama, o texto do contrato não sai da máquina. Com API externa, as telas de envio avisam e só liberam o upload depois do consentimento (`useLeituraPdf`, a partir de `llm_externo` em `/api/saude`). Os exemplos não passam pela IA.
+
+## Transparência no modo gabarito (demo pública)
+
+Com `Extracao:Modo = gabarito`, o PDF enviado **não é lido**: os valores vêm do contrato ou da fatura de exemplo com o mesmo código no nome do arquivo (`CTR-xxx`, `FAT-xxx-AAAA-MM`). A tela não pode parecer leitura. Por isso, a partir de `modo_extracao` em `/api/saude`, o `useLeituraPdf`:
+- mostra o aviso "Versão de demonstração" nas telas de envio, com a métrica de extração medida à parte (só para contratos; a de faturas não foi medida, DT-03);
+- troca "Lendo o contrato…" por "Carregando o exemplo…" e o texto de abertura.
+
+O backend diz em cada aviso que o PDF não foi lido e, para um arquivo sem código no nome, que a leitura automática está desligada nesta versão pública. No pitch, a extração por IA entra como métrica medida, não como algo que acontece ao vivo no site.
 - Logs não podem conter campos do contrato (hoje não contêm).

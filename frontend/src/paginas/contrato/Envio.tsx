@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { api, type Contrato } from '../../api'
-import { Carregando, Erro, Passos, useChamada, useConsentimentoIa } from '../../componentes/comuns'
+import { Carregando, Erro, Passos, useChamada, useLeituraPdf } from '../../componentes/comuns'
 import { useEstado } from '../../estado'
 
 // Data de referência do gabarito dos contratos sintéticos (parcelas vencidas até aqui contam como pagas).
@@ -19,7 +19,7 @@ export function EnvioContrato() {
   const { atualizar } = useEstado()
   const { carregando, erro, rodar, setErro } = useChamada()
   const [exemplos, setExemplos] = useState<string[]>([])
-  const ia = useConsentimentoIa('do contrato')
+  const ia = useLeituraPdf('do contrato')
 
   useEffect(() => {
     api.exemplos().then(setExemplos).catch(() => setExemplos([]))
@@ -47,10 +47,14 @@ export function EnvioContrato() {
     <div className="coluna">
       <Passos atual={0} nomes={['Envie', 'Confira', 'Entenda']} />
       <h1>Raio-X do contrato</h1>
-      <p className="lead">Envie o PDF do contrato. A gente lê os valores, você confere e a gente recalcula o custo real.</p>
+      <p className="lead">
+        {ia.demonstracao
+          ? 'Escolha um contrato de exemplo. Você confere os valores e a gente recalcula o custo real.'
+          : 'Envie o PDF do contrato. A gente lê os valores, você confere e a gente recalcula o custo real.'}
+      </p>
 
       <Erro erro={erro} />
-      {carregando && <Carregando texto="Lendo o contrato…" />}
+      {carregando && <Carregando texto={ia.demonstracao ? 'Carregando o exemplo…' : 'Lendo o contrato…'} />}
 
       {ia.aviso}
       <label className={`soltar${ia.liberado ? '' : ' soltar--bloqueado'}`}>

@@ -223,7 +223,7 @@ public sealed partial class ExtratorFaturasGabarito(string pastaGabarito) : IExt
 
     public Task<ResultadoExtracaoFaturas> ExtrairAsync(IReadOnlyList<ArquivoFatura> arquivos, CancellationToken ct = default)
     {
-        var avisos = new List<string> { "Extração simulada a partir do gabarito (modo de desenvolvimento)." };
+        var avisos = new List<string> { "Versão de demonstração: estes são os valores das faturas de exemplo, carregados pelo nome dos arquivos. Os PDFs não foram lidos." };
         var lidas = new List<FaturaLida>();
         var casos = new Dictionary<string, CasoGabaritoCartao?>();
         foreach (var a in arquivos)
@@ -231,7 +231,7 @@ public sealed partial class ExtratorFaturasGabarito(string pastaGabarito) : IExt
             var m = NomeFatura().Match(a.Nome);
             if (!m.Success)
             {
-                avisos.Add($"{a.Nome}: no modo gabarito, o nome do arquivo precisa conter FAT-001-AAAA-MM (como em dados/sinteticos/faturas/pdf).");
+                avisos.Add($"{a.Nome}: nesta versão pública, a leitura automática de PDF está desligada. Só as faturas de exemplo podem ser enviadas (arquivos com FAT-001-AAAA-MM no nome). Use um dos exemplos abaixo.");
                 continue;
             }
             var codigo = m.Groups[1].Value;

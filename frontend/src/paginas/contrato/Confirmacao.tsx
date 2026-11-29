@@ -59,7 +59,7 @@ export function ConfirmacaoContrato() {
   return (
     <div className="coluna">
       <Passos atual={1} nomes={['Envie', 'Confira', 'Entenda']} />
-      <h1>Confira o que lemos</h1>
+      <h1>Confira os valores</h1>
       <p className="lead">Corrija o que estiver diferente do contrato. O cálculo usa exatamente estes valores.</p>
       <Avisos avisos={estado.contrato.avisos} />
 
