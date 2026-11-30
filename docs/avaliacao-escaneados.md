@@ -1,6 +1,6 @@
 # Avaliação ponta a ponta (PDF → LLM → motor) — 5 contratos sintéticos
 
-- Entrada: contratos extraídos em `../dados/extracao/20261118-120657/contrato` (5 extraídos, 0 não extraídos)
+- Entrada: contratos extraídos em `../dados/extracao/20261130-074920/contrato` (5 extraídos, 0 não extraídos)
 - Extração feita por: `claude-haiku-5-5`
 - Contratos 100% corretos: **5/5**
 - Sinais: precisão **100.0 %**, recall **100.0 %** (VP 10, FP 0, FN 0)
@@ -8,10 +8,10 @@
 | ID | Taxa efetiva a.m. | CET real a.a. | x média | R$ acima da média (total) | Sinais | Resultado |
 |---|---|---|---|---|---|---|
 | CTR-001 | 5.79% | 117.34% | 0.90 | 0.00 | limpo | OK |
-| CTR-002 | 3.89% | 73.77% | 1.97 | 35994.72 | avaliacao_sem_laudo, cet_declarado_menor_que_real, seguro_sem_opcao, taxa_1_5x_media | OK |
+| CTR-002 | 3.89% | 73.77% | 1.97 | 36046.08 | avaliacao_sem_laudo, cet_declarado_menor_que_real, seguro_sem_opcao, taxa_1_5x_media | OK |
 | CTR-003 | 1.95% | 28.11% | 1.11 | 1165.08 | acima_teto_inss, margem_consignavel_excedida | OK |
-| CTR-017 | 4.35% | 79.37% | 2.19 | 40987.80 | taxa_2x_media | OK |
-| CTR-024 | 2.05% | 29.67% | 1.14 | 1254.96 | acima_teto_inss, cet_declarado_menor_que_real, taxa_efetiva_divergente | OK |
+| CTR-017 | 4.35% | 79.37% | 2.16 | 40617.00 | taxa_2x_media | OK |
+| CTR-024 | 2.05% | 29.67% | 1.12 | 1107.12 | acima_teto_inss, cet_declarado_menor_que_real, taxa_efetiva_divergente | OK |
 
 | Sinal | VP | FP | FN |
 |---|---|---|---|
