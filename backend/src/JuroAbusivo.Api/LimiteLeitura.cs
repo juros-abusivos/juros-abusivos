@@ -21,6 +21,25 @@ public sealed class OpcoesLimiteLeitura
         "A cota diária de leituras com inteligência artificial desta versão pública acabou. Use um dos exemplos ou tente amanhã.";
 }
 
+/// <summary>
+/// Chave do limite por IP. No Render, o Cloudflare fica na frente e grava o IP do usuário em CF-Connecting-IP
+/// (e True-Client-IP), sobrescrevendo o que o cliente mandar. O X-Forwarded-For não serve: o Render só acrescenta
+/// entradas, e a última é um IP interno que muda a cada requisição (medido em 30/11/2026: 12 envios, nenhum 429).
+/// Sem esses cabeçalhos (rodando local ou atrás de outro proxy), vale o IP da conexão, já ajustado pelo ForwardedHeaders.
+/// </summary>
+public static class IpDoCliente
+{
+    public static readonly string[] Cabecalhos = ["CF-Connecting-IP", "True-Client-IP"];
+
+    public static string Chave(HttpContext http)
+    {
+        foreach (var nome in Cabecalhos)
+            if (System.Net.IPAddress.TryParse(http.Request.Headers[nome].ToString().Trim(), out var ip))
+                return ip.ToString();
+        return http.Connection.RemoteIpAddress?.ToString() ?? "sem-ip";
+    }
+}
+
 /// <summary>Teto diário global de PDFs lidos com IA. Em memória: reinicia com o servidor e na virada do dia (UTC).</summary>
 public sealed class CotaDiariaLeitura(OpcoesLimiteLeitura opcoes, TimeProvider? relogio = null)
 {

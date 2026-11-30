@@ -56,6 +56,39 @@ public class LimiteLeituraTests
         Assert.Equal(OpcoesLimiteLeitura.MensagemPorIp, corpo!["erro"]!.GetValue<string>());
     }
 
+    private static async Task<HttpStatusCode> EnviarComo(HttpClient http, string? cfIp, string xff)
+    {
+        http.DefaultRequestHeaders.Remove("CF-Connecting-IP");
+        http.DefaultRequestHeaders.Remove("X-Forwarded-For");
+        if (cfIp is not null) http.DefaultRequestHeaders.Add("CF-Connecting-IP", cfIp);
+        http.DefaultRequestHeaders.Add("X-Forwarded-For", xff);
+        return (await EnviarContrato(http)).Status;
+    }
+
+    [Fact]
+    public async Task No_render_o_limite_usa_o_ip_do_cloudflare_e_nao_o_ultimo_proxy()
+    {
+        // Como no Render: a última entrada do X-Forwarded-For muda a cada requisição; o CF-Connecting-IP é o do usuário.
+        using var f = new FabricaLlm(porIpPorHora: 2, porDia: 100);
+        var http = f.CreateClient();
+
+        Assert.Equal(HttpStatusCode.OK, await EnviarComo(http, "200.1.1.1", "200.1.1.1, 10.0.0.1"));
+        Assert.Equal(HttpStatusCode.OK, await EnviarComo(http, "200.1.1.1", "200.1.1.1, 10.0.0.2"));
+        Assert.Equal(HttpStatusCode.TooManyRequests, await EnviarComo(http, "200.1.1.1", "200.1.1.1, 10.0.0.3"));
+        // Outro usuário tem a própria cota
+        Assert.Equal(HttpStatusCode.OK, await EnviarComo(http, "200.2.2.2", "200.2.2.2, 10.0.0.4"));
+    }
+
+    [Fact]
+    public async Task Sem_cloudflare_vale_o_ip_da_conexao()
+    {
+        using var f = new FabricaLlm(porIpPorHora: 1, porDia: 100);
+        var http = f.CreateClient();
+
+        Assert.Equal(HttpStatusCode.OK, await EnviarComo(http, null, "10.0.0.9"));
+        Assert.Equal(HttpStatusCode.TooManyRequests, await EnviarComo(http, "nao-e-ip", "10.0.0.9"));
+    }
+
     [Fact]
     public async Task Passou_do_teto_diario_responde_429_com_a_mensagem_do_dia()
     {

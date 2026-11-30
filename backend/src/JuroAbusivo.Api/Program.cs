@@ -52,7 +52,7 @@ builder.Services.AddRateLimiter(o =>
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     o.OnRejected = (ctx, ct) => new ValueTask(ctx.HttpContext.Response.WriteAsJsonAsync(new { erro = OpcoesLimiteLeitura.MensagemPorIp }, ct));
     o.AddPolicy(OpcoesLimiteLeitura.Politica, http => RateLimitPartition.GetFixedWindowLimiter(
-        http.Connection.RemoteIpAddress?.ToString() ?? "sem-ip",
+        IpDoCliente.Chave(http),
         _ => new FixedWindowRateLimiterOptions { PermitLimit = opLimite.PorIpPorHora, Window = TimeSpan.FromHours(1), QueueLimit = 0 }));
 });
 
