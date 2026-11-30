@@ -43,7 +43,7 @@ No Render: **New → Blueprint** apontando para este repositório. O `render.yam
 
 ```bash
 cd backend
-dotnet test                                     # 491 testes (gabarito dos 30 contratos, faturas, API, segurança da IA, golpe e bases legais)
+dotnet test                                     # 498 testes (gabarito dos 30 contratos, faturas, API, segurança da IA, limite de uso, golpe e bases legais)
 dotnet run --project tools/JuroAbusivo.Avaliacao -- --md ../docs/avaliacao.md
 ```
 
