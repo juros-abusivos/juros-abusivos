@@ -1,165 +1,157 @@
 # Juro Abusivo?
 
+**Você envia o contrato de crédito. A gente refaz a conta, compara com a média oficial do Banco Central e mostra, em reais, quanto você paga acima do mercado e qual a saída mais barata sem precisar da Justiça.**
+
 Hack Brasil 2026 · trilha Pagamentos & Finanças
 
-O usuário envia o contrato de crédito. O app lê o documento, recalcula o custo real e compara com a média do Banco Central e com os outros bancos. Também aponta encargos suspeitos e mostra a saída mais barata fora da Justiça.
+| | |
+|---|---|
+| 🌐 **Site no ar** | https://juro-abusivo.onrender.com/ (sem cadastro) |
+| 🎬 **Vídeo da demo** | https://www.youtube.com/watch?v=yTHp99Fu7i4 |
 
-> **Princípio do projeto:** o LLM só **extrai** e **explica**. Todo número sai de código determinístico e testado.
-> O produto nunca diz "é abusivo": mostra a régua de mercado e a base de cada ponto de atenção.
+<img src="docs/img/inicio.png" alt="Página inicial do Juro Abusivo?" width="720">
 
-## Rodando
+---
 
-Pré-requisitos: .NET 10 SDK (LTS, suporte até nov/2028) e Node 20.19+ ou 22.12+ (exigência do Vite 8; com Node 22.9 o `npm install` pula o binário do rolldown e o build falha com "Cannot find native binding"). A versão do SDK fica fixada em `backend/global.json`.
+## Teste em 2 minutos
+
+1. Abra o [site](https://juro-abusivo.onrender.com/). Ele está num plano gratuito que dorme sem uso, e **a primeira carga pode levar até 1 minuto**.
+2. Vá em **Meu contrato** e escolha o exemplo **"Carro usado em financeira"**.
+3. Confira os valores lidos e clique em **Está certo, analisar**.
+4. Veja o resultado e clique em **Montar reclamação para o Consumidor.gov.br**: o documento sai pronto.
+
+Quer testar a leitura de um PDF de verdade? Baixe um dos [contratos de teste](dados/sinteticos/pdf), por exemplo o `CTR-002.pdf`, e envie em **Meu contrato**. A versão pública lê **10 PDFs por hora por pessoa**; os exemplos não têm limite.
+
+Todos os contratos de teste são **fictícios**: pessoas, CPFs, empresas e CNPJs foram gerados para o projeto.
+
+---
+
+## O problema
+
+Quem assina um financiamento, um consignado ou um empréstimo pessoal raramente sabe se a taxa está na média do mercado ou muito acima dela. A informação para comparar existe: o Banco Central publica a taxa média de cada tipo de crédito todo mês, banco a banco, e o ranking de reclamações. Mas ninguém junta esses dados com o contrato que a pessoa tem na mão, escrito em letra miúda.
+
+## O que o app faz
+
+| | |
+|---|---|
+| **Raio-X do contrato** | Lê o PDF (inclusive escaneado), refaz a taxa real e o custo efetivo total (CET) e compara com a média do Banco Central do mesmo mês e com as outras instituições. Mostra em reais quanto a pessoa paga acima da média. |
+| **Pontos de atenção** | CET declarado menor que o real, seguro embutido sem termo separado, tarifa sem serviço comprovado, IOF diferente da regra, consignado acima do teto do INSS ou da margem. Cada ponto traz a sua base (norma ou tema do STJ). |
+| **Saídas fora da Justiça** | Simulação de portabilidade para instituições mais baratas e documentos prontos: cancelamento do seguro, estorno de tarifa, reclamação no SAC e no Consumidor.gov.br. |
+| **Cartão de crédito** | Lê as faturas e confere o teto de juros e encargos do rotativo e do parcelamento da fatura (Lei 14.690/2023). |
+| **É golpe?** | Reconhece os sinais dos golpes mais comuns contra quem está endividado (falsa revisão de juros, taxa antecipada, falsa central) e diz o que fazer, inclusive se a pessoa já pagou. |
+| **Superendividamento** | Monta o plano de pagamento da Lei 14.181/2021, preservando o mínimo existencial, com as bases legais e o documento pronto. |
+| **Mapa do Juro** | Quem cobra mais caro e quem é mais reclamado, com dados oficiais do Banco Central. |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/contrato-conferir.png" alt="Tela de conferência dos valores lidos do contrato"><br><sub><b>1. Confira:</b> a pessoa corrige o que a leitura errou antes de qualquer conta.</sub></td>
+<td width="50%"><img src="docs/img/documento.png" alt="Documento de reclamação gerado a partir da análise"><br><sub><b>3. Aja:</b> o documento se monta com os dados do formulário; o texto não é editado à mão.</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>2. Entenda:</b> o resultado completo do exemplo "Carro usado em financeira" (clique para abrir)</summary>
+<br>
+<img src="docs/img/contrato-resultado.png" alt="Resultado da análise: valor pago acima da média, gráficos, custo real, pontos de atenção e portabilidade" width="720">
+</details>
+
+<details>
+<summary><b>É golpe?</b> e <b>Mapa do Juro</b> (clique para abrir)</summary>
+<br>
+<img src="docs/img/golpe.png" alt="Análise de uma mensagem de golpe com os sinais destacados" width="720">
+<br><br>
+<img src="docs/img/mapa.png" alt="Mapa do Juro: taxa de juros por reclamações por instituição" width="720">
+</details>
+
+---
+
+## Como funciona
+
+> **Princípio do projeto:** a inteligência artificial só **copia os números do contrato**. Todo cálculo sai de código determinístico e testado, com dados oficiais do Banco Central.
+> O produto nunca diz que um contrato "é abusivo": mostra a régua do mercado e a base de cada ponto de atenção. O ponto de interrogação do nome é de propósito.
+
+```
+PDF ──► texto (PdfPig) ──► LLM (Claude Haiku): só extrai os campos ──► validação
+                                                                         │
+                                                          a pessoa confere e corrige
+                                                                         │
+        Banco Central: SGS (média), Olinda (por banco), reclamações ──► motor de cálculo (C#)
+                                                                         │
+                                         custo real · régua do mercado · pontos de atenção · saídas · documentos
+```
+
+- **Backend:** .NET 10 (minimal API). Matemática financeira própria: Price por dias corridos, TIR, CET pela Resolução CMN 3.517, IOF e teto do rotativo.
+- **Frontend:** React 19 + Vite, com gráficos em SVG próprios.
+- **Dados:** API SGS e Olinda do Banco Central, ao vivo, com cópia local para funcionar sem internet.
+- **Deploy:** uma imagem Docker no Render, com a API servindo o front.
+
+Detalhes em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+
+## Resultados medidos
+
+Geramos 30 contratos de teste com problemas plantados e um gabarito de cada um, e medimos o caminho inteiro: PDF, leitura com IA, cálculo e pontos de atenção.
+
+| O que foi medido | Resultado |
+|---|---|
+| Campos lidos certo nos 30 PDFs | **593 de 593** (100 %) |
+| Campos lidos certo em 5 PDFs escaneados (lidos como imagem) | **102 de 102** (100 %) |
+| Pontos de atenção (28 esperados) | precisão **100 %**, recall **100 %**: nenhum alarme falso, nenhum esquecido |
+| Testes automáticos | **498** |
+
+Relatórios completos: [extração](docs/avaliacao-extracao.md) · [escaneados](docs/avaliacao-escaneados.md) · [motor de cálculo](docs/avaliacao.md). Medido em 30/11/2026 com o `claude-haiku-5-5`. São contratos sintéticos, então o número vale para essa base de teste, não para qualquer contrato.
+
+## Segurança e privacidade
+
+- **O PDF não é gravado:** existe só durante a requisição.
+- **Consentimento (LGPD):** antes de enviar o texto a um provedor externo de IA, a pessoa vê o aviso e precisa concordar.
+- **Injeção de prompt:** um PDF pode trazer instruções escondidas para enganar a IA. O texto é higienizado, vai marcado como não confiável, a resposta é validada campo a campo e a pessoa é avisada. Testamos com o modelo real: os valores não mudaram.
+- **Uso da versão pública:** limite por pessoa e teto diário, para a chave da IA não ser abusada. A chave fica só em variável de ambiente.
+
+## Rodar localmente
+
+Pré-requisitos: .NET 10 SDK e Node 20.19+ (ou 22.12+).
 
 ```bash
-# API em http://localhost:5080
-cd backend
-dotnet run --project src/JuroAbusivo.Api
-
-# Frontend em http://localhost:5173 (repassa /api para a API)
-cd frontend
-npm install
-npm run dev
+cd backend && dotnet run --project src/JuroAbusivo.Api      # API em http://localhost:5080
+cd frontend && npm install && npm run dev                   # site em http://localhost:5173
 ```
 
-Abra http://localhost:5173. Em **Meu contrato**, escolha "Carro usado em financeira" (CTR-002): é o fluxo da demo, com seguro embutido, CET escondido e o documento de cancelamento pronto.
-
-### Frontend
-
-Todas as telas chamam a API: não há mais respostas simuladas no navegador. O Mapa do Juro combina taxas da Olinda com o índice trimestral de reclamações do Banco Central. O contrato de cada endpoint está em `docs/API-FRONT.md`.
-
-### Deploy (uma imagem só)
-
-O `Dockerfile` da raiz compila o front e o coloca em `wwwroot`, e a API serve tudo na mesma origem: as rotas do front, `/api/*` e os dados sintéticos e de mercado. Não precisa de CORS nem de uma segunda hospedagem.
+Sem chave de IA, o app roda no modo **gabarito**: só os contratos de exemplo funcionam, e a tela avisa. Para ligar a leitura de qualquer PDF, rodar os testes, medir a extração ou publicar, veja o [guia de desenvolvimento](docs/DESENVOLVIMENTO.md).
 
 ```bash
-docker build -t juro-abusivo .
-docker run -p 8080:8080 juro-abusivo        # http://localhost:8080
+cd backend && dotnet test                                   # 498 testes
 ```
-
-No Render: **New → Blueprint** apontando para este repositório. O `render.yaml` cria o serviço Docker com health check em `/api/saude`. O plano gratuito dorme depois de 15 minutos sem acesso: abra a URL alguns minutos antes da demo. O `render.yaml` liga a extração com o Claude (`Extracao__Modo = llm`, `claude-haiku-5-5`). A chave `JURO_LLM_API_KEY` tem `sync: false`: o Render pede o valor no painel ao sincronizar o Blueprint, e ela nunca vai para o git. Como a URL é pública, os envios de PDF têm limite por IP (`LimiteLeitura__PorIpPorHora`, 10 por hora) e um teto diário global (`LimiteLeitura__PorDia`, 300 PDFs). Defina também um limite de gasto na Console da Anthropic. Para voltar ao modo sem custo, troque `Extracao__Modo` para `gabarito`: o site passa a mostrar o aviso de demonstração e só aceita os exemplos.
-
-### Testes e avaliação
-
-```bash
-cd backend
-dotnet test                                     # 498 testes (gabarito dos 30 contratos, faturas, API, segurança da IA, limite de uso, golpe e bases legais)
-dotnet run --project tools/JuroAbusivo.Avaliacao -- --md ../docs/avaliacao.md
-```
-
-Para medir a extração de verdade, aponte a avaliação para a pasta `contrato/` de uma rodada da `ExtracaoLote`. O relatório passa a ter a análise feita sobre o que o LLM extraiu e a acurácia campo a campo contra o gabarito: geral, campos que entram no cálculo, campos que decidem sinais e identificação.
-
-```bash
-dotnet run --project tools/JuroAbusivo.Avaliacao -- ../dados/sinteticos --contratos ../dados/extracao/<rodada>/contrato --md ../docs/avaliacao-extracao.md
-```
-
-A avaliação gera a tabela que vai para o palco. Hoje o resultado é **30/30 contratos corretos** e **100% de precisão e recall** nos 28 sinais esperados. Ela sai com exit code 1 se algo regredir.
-
-### Extração com LLM de verdade
-
-Por padrão, `Extracao:Modo = "gabarito"`: um upload com `CTR-xxx` no nome devolve o contrato do gabarito. Assim front e análise funcionam sem LLM. Para extrair de verdade:
-
-```jsonc
-// backend/src/JuroAbusivo.Api/appsettings.json
-"Extracao": { "Modo": "llm" },
-"Llm": { "BaseUrl": "http://localhost:11434/v1/", "Modelo": "qwen2.5:7b" }   // Ollama local (contrato não sai da máquina)
-// ou Gemini, camada gratuita:
-// "Llm": { "BaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/", "Modelo": "gemini-2.5-flash" }
-```
-
-Para usar o Claude no app, troque o provedor (pode ser por variável de ambiente, sem editar o arquivo):
-
-```powershell
-$env:JURO_LLM_API_KEY = "sk-ant-..."     # chave da Anthropic (platform.claude.com)
-$env:Extracao__Modo = "llm"
-$env:Llm__Provedor = "anthropic"
-$env:Llm__BaseUrl = "https://api.anthropic.com/"
-$env:Llm__Modelo = "claude-haiku-5-5"
-```
-
-A chave vai na variável de ambiente `JURO_LLM_API_KEY` (com o provedor Anthropic, `ANTHROPIC_API_KEY` também serve). **Nunca commite a chave.** Com um provedor na nuvem, o texto do contrato sai da máquina. Por isso as telas de envio avisam e pedem consentimento antes do upload (LGPD). O PDF é tratado como dado não confiável: a defesa contra injeção de prompt está em `docs/ARQUITETURA.md`, na seção "Segurança da IA".
-
-#### Extração em lote (os 30 PDFs)
-
-`tools/JuroAbusivo.ExtracaoLote` roda o pipeline inteiro (PdfPig → montagem do texto → LLM → normalização) e grava tudo em `dados/extracao/<data-hora>/` (fora do git): `texto/` (o que o LLM recebeu), `resposta/` (a resposta bruta), `contrato/` (o JSON normalizado e os avisos) e `resumo.md`.
-
-```bash
-cd backend
-# 1) Só o texto, sem LLM: confira se o quadro-resumo sai em ordem
-dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --so-texto
-
-# 2) Ollama local
-ollama pull qwen2.5:7b
-OLLAMA_CONTEXT_LENGTH=16384 ollama serve        # o contexto padrão corta o prompt (~4k tokens)
-dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm openai --modelo qwen2.5:7b
-
-# 3) Claude (Anthropic), o recomendado: exporte JURO_LLM_API_KEY com a chave da Anthropic antes
-dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm anthropic --paralelo 4
-#    padrão claude-haiku-5-5; para mais precisão: --modelo claude-sonnet-5-5; para gastar menos: --esforco low
-
-# 4) Gemini: exporte JURO_LLM_API_KEY antes
-dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm openai \
-  --base-url https://generativelanguage.googleapis.com/v1beta/openai/ --modelo gemini-2.5-flash --paralelo 2
-
-# Outras opções: --apenas CTR-002,CTR-010   --sem-json-mode   --timeout 300
-#                --textos <pasta com CTR-xxx.txt> (pula o PDF)   --llm gabarito (testa o encanamento)
-```
-
-**PDFs escaneados (sem camada de texto):** com `--llm anthropic`, o PDF vai inteiro para o Claude, que lê cada página como imagem. O app faz o mesmo com `Llm:Provedor = anthropic`. Os provedores só de texto (Ollama, Gemini pela API da OpenAI) devolvem "sem texto".
-
-```bash
-dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm anthropic --escaneados
-dotnet run --project tools/JuroAbusivo.Avaliacao -- ../dados/sinteticos --contratos ../dados/extracao/<rodada>/contrato --so-extraidos
-```
-
-O texto entregue ao LLM não é o texto cru do PdfPig. `MontadorTexto` agrupa as palavras em linhas pela coordenada, separa rótulo e valor com ` | `, junta rótulos quebrados em duas linhas, remove cabeçalho e rodapé repetidos e resume a planilha de parcelas (primeiras 3 linhas, marcador, última). Isso reduz o texto de ~8,5k para ~5,7k caracteres (~1,6k tokens) e mantém 100% dos valores do gabarito. Depois, `NormalizadorResposta` conserta o que modelos pequenos erram: cercas de código, números pt-BR em string, datas dd/mm/aaaa, modalidade por extenso, nomes de tarifa. Se ainda faltar campo obrigatório, o extrator tenta de novo uma vez, mostrando o erro ao modelo.
 
 ## Estrutura
 
 ```
-backend/
-  src/JuroAbusivo.Financeiro   Matemática pura: Price por dias corridos, TIR, CET (Res. 3.517), IOF, teto do rotativo
-  src/JuroAbusivo.Core         Modelo do contrato, análise (E1), sinais (E2), saídas (E4: portabilidade, Desenrola)
-  src/JuroAbusivo.Mercado      Banco Central: SGS (média), Olinda (por banco), semente local, cache, fallback
-  src/JuroAbusivo.Extracao     PDF → texto (PdfPig) → LLM (qualquer API compatível com OpenAI) → JSON validado
-  src/JuroAbusivo.Api          Minimal API
-  tools/JuroAbusivo.Avaliacao  Roda o motor nos 30 contratos e compara com o gabarito
-  tests/JuroAbusivo.Testes     xUnit
-frontend/src/api               Cliente da API (index.ts, real.ts) e tipos espelhando os records C#
-frontend/src/paginas           Uma tela por rota; componentes/graficos.tsx tem os gráficos em SVG
-dados/sinteticos/              30 CCBs fictícias (PDF, 5 escaneadas, gabarito JSON/CSV, gerador Python)
-dados/mercado/                 Ranking oficial da Olinda por instituição e período para demo offline
-docs/                          Arquitetura, backlog por pessoa e API-FRONT.md (contrato da API com o front)
+backend/src/       Financeiro (matemática), Core (análise e saídas), Mercado (Banco Central), Extracao (PDF + IA), Api
+backend/tools/     Avaliação contra o gabarito e extração em lote
+backend/tests/     xUnit
+frontend/src/      React: uma página por rota
+dados/sinteticos/  30 contratos e faturas fictícios (PDF, escaneados, gabarito e gerador em Python)
+dados/mercado/     Taxas por instituição e índice de reclamações do Banco Central (cópia local)
+docs/              Arquitetura, avaliações, contrato da API, guia de desenvolvimento, backlog e débito técnico
 ```
 
-## Endpoints
+## Limites
 
-| Método | Rota | O que faz |
-|---|---|---|
-| POST | `/api/extrair` | multipart `arquivo` (PDF) → campos extraídos + avisos |
-| POST | `/api/analisar` | `{ contrato, data_referencia? }` → custo real, régua de mercado, sinais |
-| POST | `/api/saidas/portabilidade` | `{ contrato }` → saldo devedor e ofertas mais baratas (simulação) |
-| GET | `/api/saidas/desenrola` | Situação do programa: `{ aberto, prazo_adesao, verificado_em }` |
-| POST | `/api/saidas/desenrola` | `{ divida, renda_mensal }` → elegível ou motivos |
-| POST | `/api/documentos` | `{ tipo, contrato?, analise?, cartao?, plano? }` → texto do documento pronto |
-| GET/POST | `/api/cartao/exemplos`, `/api/cartao/extrair`, `/api/cartao/analisar` | Faturas do cartão: exemplos, extração e análise do teto |
-| POST | `/api/superendividamento/plano` | Plano de pagamento da Lei 14.181 |
-| POST | `/api/golpe/analisar` | `{ mensagem }` → alertas de golpe da revisional |
-| GET | `/api/mercado/media?modalidade=&ano=&mes=` | Média da modalidade no mês |
-| GET | `/api/mercado/ranking?modalidade=&ano=&mes=` | Taxa por instituição |
-| GET | `/api/mapa?modalidade=&ano=&mes=` | Taxas e índice de reclamações por instituição |
-| GET | `/api/exemplos`, `/api/exemplos/{id}` | Contratos sintéticos para a demo |
+Não é orientação jurídica. Não indicamos advogado e não ganhamos comissão. Nunca sugerimos parar de pagar. A taxa média do Banco Central é uma referência que a Justiça usa, não um teto. A portabilidade é simulada, porque a de verdade é pedida no banco de destino.
 
-JSON em `snake_case`, com enums como `"aquisicao_veiculos"`.
+## Fontes de dados
 
-## Pendências conhecidas (ver `docs/BACKLOG.md`)
+- **Taxas médias:** Banco Central do Brasil, [SGS](https://www3.bcb.gov.br/sgspub/).
+- **Taxas por instituição:** Banco Central do Brasil, API [Olinda](https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/aplicacao) de taxas de juros.
+- **Reclamações:** Banco Central do Brasil, [Ranking de instituições por índice de reclamações](https://dadosabertos.bcb.gov.br/dataset/ranking-de-instituicoes-por-indice-de-reclamacoes), disponibilizado sob a licença [ODbL](https://opendatacommons.org/licenses/odbl/). O arquivo `dados/mercado/reclamacoes_bcb.json` é derivado dessa base e continua sob a ODbL.
+- **Leis e normas:** textos oficiais do Planalto e do Banco Central, com links em cada tela.
 
-- **Médias do SGS.** A API usa as séries mensais oficiais de oito modalidades. A semente guarda os meses dos contratos da demo e setembro de 2026, último mês publicado na consulta de 23/11/2026. Para meses mais recentes sem publicação, a resposta identifica o mês da média usada como aproximação.
-- **Desenrola 2.0:** a adesão de pessoas físicas terminou em 31/08/2026 e, até 28/11/2026, não houve nova prorrogação. A tela de saídas diz que o programa encerrou e aponta outras saídas. Se reabrir, mude `Desenrola:PrazoAdesao` e `Desenrola:VerificadoEm`.
-- **Desenrola 3.0:** criado pela MP 1.393 (25/09/2026, vigente até 04/03/2027), ainda sem adesão do consumidor; a renegociação com as pessoas está prevista para fevereiro de 2027. A tela de Saídas só informa. Fontes conferidas em 24/11 no Congresso e no Senado.
-- **Cobertura do ranking offline.** O arquivo em `dados/mercado` contém o primeiro período com início em cada mês disponível da demo para cinco modalidades de pessoa física. A cobertura inclui novembro de 2025 e os meses de junho a outubro de 2026. A consulta à Olinda em 23/11/2026 retornou uma lista vazia para novembro de 2026.
-- **Extração de faturas** ainda não foi medida com um LLM de verdade (DT-03). A de contratos e a dos escaneados já foram (`docs/avaliacao-extracao.md`, `docs/avaliacao-escaneados.md`).
+## Equipe
 
-## Limites (não negociáveis)
+- Arthur Gomes
+- Pablo Ferreira
+- Samuel Sena
+- Saulo Silva
 
-Não é orientação jurídica. Não indicamos advogado e não ganhamos comissão. Nunca sugerimos parar de pagar. O PDF não é gravado em disco. A portabilidade é simulada, porque a real exige instituição autorizada pelo BC.
+## Licença
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md). O código pode ser lido, estudado, testado e modificado para fins **não comerciais**, como avaliação, pesquisa, estudo, uso pessoal ou uso por organizações sem fins lucrativos. **Uso comercial exige autorização da equipe.** Os dados do Banco Central seguem as licenças das fontes acima.
