@@ -2,12 +2,13 @@
 
 **Você envia o contrato de crédito. A gente refaz a conta, compara com a média oficial do Banco Central e mostra, em reais, quanto você paga acima do mercado e qual a saída mais barata sem precisar da Justiça.**
 
-Hack Brasil 2026 · trilha Pagamentos & Finanças
+Hack Brasil 2026 · trilha Pagamentos & Finanças (acesso a crédito) · feito durante o evento: o primeiro commit é de 12/11/2026
 
 | | |
 |---|---|
 | 🌐 **Site no ar** | https://juro-abusivo.onrender.com/ (sem cadastro) |
 | 🎬 **Vídeo da demo** | https://www.youtube.com/watch?v=yTHp99Fu7i4 |
+| 📄 **Licença** | Código aberto, [AGPL-3.0](LICENSE) |
 
 <img src="docs/img/inicio.png" alt="Página inicial do Juro Abusivo?" width="720">
 
@@ -154,4 +155,6 @@ Não é orientação jurídica. Não indicamos advogado e não ganhamos comissã
 
 ## Licença
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md). O código pode ser lido, estudado, testado e modificado para fins **não comerciais**, como avaliação, pesquisa, estudo, uso pessoal ou uso por organizações sem fins lucrativos. **Uso comercial exige autorização da equipe.** Os dados do Banco Central seguem as licenças das fontes acima.
+Copyright (c) 2026 Arthur Gomes, Pablo Ferreira, Samuel Sena e Saulo Silva.
+
+Código aberto sob a [GNU AGPL v3.0](LICENSE). Qualquer pessoa pode usar, estudar, modificar e redistribuir. Quem distribuir uma versão modificada, **ou oferecê-la como serviço pela internet**, precisa publicar o código-fonte dela sob a mesma licença e manter os créditos. Os dados do Banco Central seguem as licenças das fontes acima.
