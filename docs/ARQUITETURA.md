@@ -62,6 +62,18 @@ A IA é usada em um só lugar: extrair campos do PDF (`JuroAbusivo.Extracao`). O
 
 Testes em `SegurancaTests`, incluindo a garantia de que nenhum PDF sintético legítimo perde linha. Mudou as regras? Rode também a avaliação de extração com o LLM de verdade.
 
+### Dados pessoais fora do texto (minimização, LGPD art. 6º, III)
+
+Depois da higienização, `Anonimizador.Anonimizar` (`Extracao/Anonimizador.cs`) troca por marcadores os dados do titular que a extração não usa, nos contratos e nas faturas:
+
+- **Por rótulo:** o valor ao lado de `Nome`, `CPF`, `RG`, `Data de nascimento`, `Endereço`, `Estado civil`, `Profissão`, `Matrícula`, `Número do benefício (NB)`, `Placa / Chassi / RENAVAM`, `Cartão` etc. vira `[NOME]`, `[CPF]`, `[RG]`, `[NASCIMENTO]`, `[ENDERECO]`, `[CARTAO]` ou `[DADO PESSOAL]`. O rótulo fica, para o modelo entender a estrutura. Rótulos que às vezes trazem empresa (`Nome`, `Cliente`, `Emitente`...) só são mascarados quando o valor parece nome de pessoa, e valor com "R$" ou "%" nunca é mascarado por rótulo.
+- **O nome achado** é trocado no texto inteiro (linha de assinatura, termo do seguro).
+- **Por padrão, em qualquer linha:** CPF, e-mail, telefone, CEP, número de cartão, IP da assinatura, agência e conta.
+
+Ficam o banco e o CNPJ, a seguradora, os valores, as taxas, as datas, a renda, o "cliente desde" e o veículo. O prompt avisa que os marcadores não são campos do JSON. Se uma expressão estourar o tempo, o texto não segue para o LLM.
+
+Limites: o PDF escaneado vai inteiro, como imagem, sem anonimização; rótulo ou formato não previsto passa. Testes em `AnonimizadorTests`: nos 30 contratos e nas 20 faturas sintéticos, nenhum dado pessoal do gerador sobra e nenhum valor do gabarito some. A `ExtracaoLote` grava em `texto-enviado/` exatamente o que vai ao LLM.
+
 ## LGPD
 
 - O PDF só existe durante a requisição: nada é gravado.

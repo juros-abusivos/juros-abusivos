@@ -10,8 +10,9 @@
 //   dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --llm gabarito             # testa o encanamento sem LLM
 //   dotnet run --project tools/JuroAbusivo.ExtracaoLote -- --textos ../dados/extracao/<execucao>/texto   # reaproveita textos
 //
-// Saída em dados/extracao/<data-hora>/: texto/, resposta/ (crua do LLM), contrato/ (JSON normalizado),
-// resumo.md e resumo.json. A pasta dados/extracao/ fica fora do git.
+// Saída em dados/extracao/<data-hora>/: texto/ (lido do PDF), texto-enviado/ (o que vai ao LLM: higienizado e sem
+// dados pessoais), resposta/ (crua do LLM), contrato/ (JSON normalizado), resumo.md e resumo.json.
+// A pasta dados/extracao/ fica fora do git.
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
@@ -69,7 +70,7 @@ if (entradas.Count == 0)
     return 1;
 }
 
-foreach (var sub in new[] { "texto", "resposta", "contrato" }) Directory.CreateDirectory(Path.Combine(saida, sub));
+foreach (var sub in new[] { "texto", "texto-enviado", "resposta", "contrato" }) Directory.CreateDirectory(Path.Combine(saida, sub));
 Console.WriteLine($"{entradas.Count} contrato(s) → {Path.GetFullPath(saida)}");
 if (!soTexto) Console.WriteLine(modoLlm == "gabarito" ? "LLM: simulado pelo gabarito (testa o encanamento)" : $"LLM: {opLlm.Modelo} em {opLlm.BaseUrl}");
 
@@ -126,9 +127,17 @@ async Task<LinhaResumo> Processar(string id, string caminho, CancellationToken c
     }
 
     await File.WriteAllTextAsync(Path.Combine(saida, "texto", id + ".txt"), texto, ct);
+    // O que vai ao LLM: a mesma preparação de ExtratorContratoLlm.ExtrairDoTextoAsync (higienizar e anonimizar).
+    TextoAnonimizado? enviado = null;
+    if (!ExtratorContratoLlm.SemTexto(texto))
+    {
+        enviado = Anonimizador.Anonimizar(Seguranca.Higienizar(texto).Texto);
+        await File.WriteAllTextAsync(Path.Combine(saida, "texto-enviado", id + ".txt"), enviado.Texto, ct);
+    }
     var tokens = MontadorTexto.EstimarTokens(texto);
     if (soTexto)
-        return new(id, ExtratorContratoLlm.SemTexto(texto) ? "sem_texto" : "texto", relogio.Elapsed.TotalSeconds, texto.Length, tokens, 0, 0, "");
+        return new(id, ExtratorContratoLlm.SemTexto(texto) ? "sem_texto" : "texto", relogio.Elapsed.TotalSeconds, texto.Length, tokens, 0, 0, "",
+            enviado?.Contagem);
 
     IClienteLlm cliente = modoLlm == "gabarito"
         ? new ClienteLlmGabarito(Path.Combine(dados, "sinteticos", "gabarito", id + ".json"))
@@ -147,7 +156,7 @@ async Task<LinhaResumo> Processar(string id, string caminho, CancellationToken c
     {
         var detalhe = Detalhar(ex);
         await File.WriteAllTextAsync(Path.Combine(saida, "resposta", id + ".erro.txt"), detalhe, ct);
-        return new(id, "erro", relogio.Elapsed.TotalSeconds, texto.Length, tokens, 0, 0, detalhe);
+        return new(id, "erro", relogio.Elapsed.TotalSeconds, texto.Length, tokens, 0, 0, detalhe, enviado?.Contagem);
     }
 
     if (d.RespostaBruta is not null) await File.WriteAllTextAsync(Path.Combine(saida, "resposta", id + ".txt"), d.RespostaBruta, ct);
@@ -158,7 +167,8 @@ async Task<LinhaResumo> Processar(string id, string caminho, CancellationToken c
     var status = r.Contrato is not null
         ? r.Metodo == ExtratorContratoLlm.MetodoImagem ? "ok_imagem" : "ok"
         : d.Tentativas == 0 ? "sem_texto" : "erro";
-    return new(id, status, relogio.Elapsed.TotalSeconds, texto.Length, tokens, d.Tentativas, r.Avisos.Count, string.Join(" / ", r.Avisos));
+    return new(id, status, relogio.Elapsed.TotalSeconds, texto.Length, tokens, d.Tentativas, r.Avisos.Count, string.Join(" / ", r.Avisos),
+        enviado?.Contagem);
 }
 
 void EscreverResumo(List<LinhaResumo> ls, TimeSpan total)
@@ -183,11 +193,16 @@ void EscreverResumo(List<LinhaResumo> ls, TimeSpan total)
     if (clienteReal is IContaTokens conta)
         sb.AppendLine($"- Tokens cobrados: {conta.TokensEntrada:N0} de entrada e {conta.TokensSaida:N0} de saída (inclui re-tentativas; o preço por milhão está na página de preços da Anthropic)");
     sb.AppendLine($"- Texto: média de {ls.Average(l => l.Caracteres):F0} caracteres (~{ls.Average(l => l.TokensEstimados):F0} tokens; maior: ~{ls.Max(l => l.TokensEstimados)} tokens)");
+    var mascarados = ls.SelectMany(l => l.Mascarados ?? new Dictionary<string, int>())
+        .GroupBy(kv => kv.Key).OrderBy(g => g.Key, StringComparer.Ordinal)
+        .Select(g => $"{g.Key} {g.Sum(kv => kv.Value)}").ToList();
+    if (mascarados.Count > 0)
+        sb.AppendLine($"- Dados pessoais trocados por marcadores no texto enviado (texto-enviado/): {string.Join(", ", mascarados)}");
     sb.AppendLine();
-    sb.AppendLine("| Contrato | Status | Tempo (s) | Tokens (est.) | Tentativas | Avisos | Mensagem |");
-    sb.AppendLine("|---|---|---|---|---|---|---|");
+    sb.AppendLine("| Contrato | Status | Tempo (s) | Tokens (est.) | Tentativas | Avisos | Mascarados | Mensagem |");
+    sb.AppendLine("|---|---|---|---|---|---|---|---|");
     foreach (var l in ls)
-        sb.AppendLine($"| {l.Id} | {l.Status} | {l.Segundos:F1} | {l.TokensEstimados} | {l.Tentativas} | {l.Avisos} | {Curto(l.Mensagem).Replace("|", "/").Replace("\n", " ")} |");
+        sb.AppendLine($"| {l.Id} | {l.Status} | {l.Segundos:F1} | {l.TokensEstimados} | {l.Tentativas} | {l.Avisos} | {l.Mascarados?.Values.Sum() ?? 0} | {Curto(l.Mensagem).Replace("|", "/").Replace("\n", " ")} |");
     File.WriteAllText(Path.Combine(saida, "resumo.md"), sb.ToString());
 }
 
@@ -223,7 +238,8 @@ static string AcharPastaDados()
     throw new DirectoryNotFoundException("Pasta dados/ não encontrada. Use --dados <caminho>.");
 }
 
-internal sealed record LinhaResumo(string Id, string Status, double Segundos, int Caracteres, int TokensEstimados, int Tentativas, int Avisos, string Mensagem);
+internal sealed record LinhaResumo(string Id, string Status, double Segundos, int Caracteres, int TokensEstimados, int Tentativas, int Avisos, string Mensagem,
+    IReadOnlyDictionary<string, int>? Mascarados = null);
 
 /// <summary>LLM falso que responde o próprio gabarito em JSON. Serve para testar leitura, normalização e gravação sem modelo.</summary>
 internal sealed class ClienteLlmGabarito(string arquivoGabarito) : IClienteLlm, IClienteLlmDocumento

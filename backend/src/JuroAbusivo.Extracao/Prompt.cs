@@ -12,6 +12,8 @@ public static class Prompt
 
         Sobre o texto: ele foi extraído do PDF. Colunas de tabela vêm separadas por " | " (rótulo | valor).
         Linhas longas de planilha foram omitidas e aparecem como "[... N linhas da tabela omitidas ...]".
+        Dados pessoais do cliente (nome, CPF, endereço, conta etc.) foram trocados por marcadores como [NOME], [CPF] e
+        [ENDERECO] antes de chegar a você. Nenhum campo do JSON depende deles: não tente preenchê-los nem deduzi-los.
 
         Regras gerais:
         - Copie os valores como estão no documento. NÃO calcule, NÃO arredonde, NÃO invente.
