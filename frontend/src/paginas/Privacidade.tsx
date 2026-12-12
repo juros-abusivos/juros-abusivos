@@ -32,8 +32,12 @@ export function Privacidade() {
         <h2>Como utilizamos inteligência artificial</h2>
         <p>
           Com sua autorização, enviamos à Anthropic o texto extraído do contrato ou das faturas.
-          Se o PDF for escaneado e não tiver texto legível, podemos enviar o arquivo inteiro para leitura como imagem.
-          Isso pode incluir dados pessoais presentes nas páginas.
+          Antes do envio, o sistema procura e substitui dados pessoais que reconhece, como nome, CPF, endereço, telefone e e-mail.
+          O mascaramento pode falhar em formatos desconhecidos. Valores, taxas, datas e informações como renda podem continuar no texto.
+        </p>
+        <p>
+          <strong>PDFs escaneados.</strong> Quando não conseguimos extrair texto suficiente, podemos enviar o arquivo inteiro para leitura como imagem.
+          Nesse caso, o mascaramento de texto não se aplica e os dados pessoais nas páginas ficam visíveis para a IA.
         </p>
         <p>Você confere os valores antes da análise. Nosso sistema faz os cálculos. Para experimentar a ferramenta sem enviar documentos pessoais, use os exemplos fictícios.</p>
       </section>
