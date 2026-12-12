@@ -466,6 +466,35 @@ input[aria-invalid="true"] { border-color: var(--carimbo); }
 }
 .consulta__numero--alto { color: var(--carimbo); }
 .consulta__numero--ok { color: var(--saida); }
+.consulta .grade { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.inicio-passos, .indicadores {
+  display: grid;
+  gap: 20px 28px;
+  margin: 20px 0;
+  padding: 0;
+}
+.inicio-passos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+.inicio-passos li { margin-left: 1.5em; padding-left: 4px; }
+.inicio-passos li::marker { color: var(--saida); font-weight: 700; }
+.inicio-passos strong, .indicadores strong {
+  display: block;
+  font-family: var(--f-titulo);
+  font-stretch: 80%;
+  line-height: 1.2;
+  font-size: var(--t-4);
+  margin-bottom: 6px;
+}
+.indicadores {
+  list-style: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 24px;
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: var(--raio-painel);
+}
+.indicadores strong { color: var(--grifo); font-size: var(--t-6); }
+@media (max-width: 900px) { .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .indicadores { grid-template-columns: 1fr; } }
 
 /* ---------------------------------------------------------------- utilidades */
 
