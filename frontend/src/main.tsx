@@ -8,6 +8,8 @@ import './index.css'
 import App from './App.tsx'
 import { ProvedorEstado } from './estado.tsx'
 
+// O React passa a gerenciar as tags a cada navegação.
+document.head.querySelectorAll('[data-seo]').forEach(tag => tag.remove())
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>

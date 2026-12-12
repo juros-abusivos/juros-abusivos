@@ -15,7 +15,9 @@ public sealed class FabricaApiComFront : WebApplicationFactory<Program>
     {
         var www = Path.Combine(Raiz, "wwwroot");
         Directory.CreateDirectory(Path.Combine(www, "assets"));
-        File.WriteAllText(Path.Combine(www, "index.html"), "<!doctype html><div id=\"root\"></div>");
+        Directory.CreateDirectory(Path.Combine(www, "contrato"));
+        foreach (var pagina in new[] { "index", "mapa", "contrato/resultado", "404" })
+            File.WriteAllText(Path.Combine(www, pagina + ".html"), $"<!doctype html><div id=\"root\">{pagina}</div>");
         File.WriteAllText(Path.Combine(www, "assets", "index-abc123.js"), "console.log(1)");
         File.WriteAllText(Path.Combine(www, "favicon.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\"/>");
     }
@@ -91,14 +93,24 @@ public class CabecalhosTests(FabricaApiComFront fabrica) : IClassFixture<Fabrica
     }
 
     [Theory]
-    [InlineData("/")]               // UseDefaultFiles
-    [InlineData("/index.html")]
-    [InlineData("/mapa")]           // fallback das rotas do front
-    [InlineData("/contrato/resultado")]
-    public async Task Index_html_sempre_revalida(string rota)
+    [InlineData("/", "index")]
+    [InlineData("/index.html", "index")]
+    [InlineData("/mapa", "mapa")]
+    [InlineData("/contrato/resultado", "contrato/resultado")]
+    public async Task Html_da_rota_sempre_revalida(string rota, string pagina)
     {
         var r = await _http.GetAsync(rota);
-        Assert.Contains("id=\"root\"", await r.Content.ReadAsStringAsync());
+        r.EnsureSuccessStatusCode();
+        Assert.Contains($"id=\"root\">{pagina}</div>", await r.Content.ReadAsStringAsync());
+        Assert.Equal(CabecalhosHttp.CacheIndex, Cabecalho(r, "Cache-Control"));
+    }
+
+    [Fact]
+    public async Task Rota_inexistente_revalida_e_retorna_404()
+    {
+        var r = await _http.GetAsync("/nao-existe");
+        Assert.Equal(System.Net.HttpStatusCode.NotFound, r.StatusCode);
+        Assert.Contains("id=\"root\">404</div>", await r.Content.ReadAsStringAsync());
         Assert.Equal(CabecalhosHttp.CacheIndex, Cabecalho(r, "Cache-Control"));
     }
 

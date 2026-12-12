@@ -222,6 +222,9 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .soltar--bloqueado:hover { border-color: var(--linha-forte); background: var(--superficie); }
 .consentimento { background: var(--grifo-suave); border-left: 4px solid #d9b300; padding: 16px 20px; margin-bottom: 16px; border-radius: var(--raio-campo); }
 .consentimento p { margin: 0 0 8px; }
+.consentimento .marcar { margin-top: 14px; align-items: flex-start; }
+.consentimento .marcar input { flex-shrink: 0; }
+.privacidade { overflow-wrap: anywhere; }
 .soltar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------------------------------------------------------------- mensagens */
@@ -435,6 +438,8 @@ input[aria-invalid="true"] { border-color: var(--carimbo); }
 }
 
 @media (max-width: 640px) {
+  .passos { gap: 8px; }
+  .passos li { flex: 1; flex-direction: column; gap: 4px; text-align: center; }
   .topo__dentro { flex-wrap: wrap; padding-top: 10px; row-gap: 4px; }
   .topo nav { width: calc(100% + 40px); margin: 0 -20px; padding: 0 12px 8px; overflow-x: auto; }
   .menu { overflow: visible; }
@@ -466,6 +471,35 @@ input[aria-invalid="true"] { border-color: var(--carimbo); }
 }
 .consulta__numero--alto { color: var(--carimbo); }
 .consulta__numero--ok { color: var(--saida); }
+.consulta .grade { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.inicio-passos, .indicadores {
+  display: grid;
+  gap: 20px 28px;
+  margin: 20px 0;
+  padding: 0;
+}
+.inicio-passos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+.inicio-passos li { margin-left: 1.5em; padding-left: 4px; }
+.inicio-passos li::marker { color: var(--saida); font-weight: 700; }
+.inicio-passos strong, .indicadores strong {
+  display: block;
+  font-family: var(--f-titulo);
+  font-stretch: 80%;
+  line-height: 1.2;
+  font-size: var(--t-4);
+  margin-bottom: 6px;
+}
+.indicadores {
+  list-style: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 24px;
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: var(--raio-painel);
+}
+.indicadores strong { color: var(--grifo); font-size: var(--t-6); }
+@media (max-width: 900px) { .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .indicadores { grid-template-columns: 1fr; } }
 
 /* ---------------------------------------------------------------- utilidades */
 

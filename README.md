@@ -123,6 +123,14 @@ Sem chave de IA, o app roda no modo **gabarito**: só os contratos de exemplo fu
 cd backend && dotnet test                                   # 498 testes
 ```
 
+## SEO e indexação
+
+O comando `npm run build` em `frontend` gera o HTML das páginas públicas, o `robots.txt` e o `sitemap.xml` em `dist`. A imagem Docker já publica esses arquivos pela API .NET. Os dados de mercado continuam sendo carregados no navegador.
+
+Ao adicionar uma rota em `App.tsx`, cadastre-a também em [seo.ts](frontend/src/seo.ts). Inclua uma descrição para páginas públicas. Rotas com apenas título recebem `noindex` e ficam fora do sitemap. Se o domínio mudar, atualize `origem` antes do build.
+
+Após o deploy, confira o [robots.txt](https://juro-abusivo.onrender.com/robots.txt) e o [sitemap](https://juro-abusivo.onrender.com/sitemap.xml). Para acompanhar a indexação, verifique a propriedade do site no [Google Search Console](https://search.google.com/search-console) e no [Bing Webmaster Tools](https://www.bing.com/webmasters/) e envie o sitemap em cada painel.
+
 ## Estrutura
 
 ```
