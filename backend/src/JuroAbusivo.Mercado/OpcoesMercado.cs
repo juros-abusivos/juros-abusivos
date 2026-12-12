@@ -21,6 +21,21 @@ public sealed class OpcoesMercado
     public string PastaCache { get; set; } = "../../../dados/cache";
 
     /// <summary>
+    /// Tempo máximo de cada chamada ao SGS e à Olinda. A Olinda responde em até ~1 s; quando o SGS está fora,
+    /// esperar mais não ajuda, e quem paga a espera é a pessoa na tela (medição de 12/12/2026).
+    /// </summary>
+    public int TimeoutSegundos { get; set; } = 5;
+
+    /// <summary>Depois de uma resposta vazia (mês ainda não publicado), não reconsulta a mesma API por este tempo.</summary>
+    public int MinutosSemReconsultarVazio { get; set; } = 360;
+
+    /// <summary>Depois de uma falha ou timeout, não reconsulta a mesma API por este tempo.</summary>
+    public int MinutosSemReconsultarFalha { get; set; } = 15;
+
+    /// <summary>Consulta o Mapa de cada modalidade logo depois de subir, para a primeira visita já achar o cache.</summary>
+    public bool AquecerAoIniciar { get; set; } = true;
+
+    /// <summary>
     /// Nome da modalidade na Olinda (campo "Modalidade" de TaxasJurosDiariaPorInicioPeriodo).
     /// </summary>
     public Dictionary<Modalidade, string> ModalidadesOlinda { get; set; } = new()
