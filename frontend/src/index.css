@@ -222,6 +222,9 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .soltar--bloqueado:hover { border-color: var(--linha-forte); background: var(--superficie); }
 .consentimento { background: var(--grifo-suave); border-left: 4px solid #d9b300; padding: 16px 20px; margin-bottom: 16px; border-radius: var(--raio-campo); }
 .consentimento p { margin: 0 0 8px; }
+.consentimento .marcar { margin-top: 14px; align-items: flex-start; }
+.consentimento .marcar input { flex-shrink: 0; }
+.privacidade { overflow-wrap: anywhere; }
 .soltar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------------------------------------------------------------- mensagens */
@@ -435,6 +438,8 @@ input[aria-invalid="true"] { border-color: var(--carimbo); }
 }
 
 @media (max-width: 640px) {
+  .passos { gap: 8px; }
+  .passos li { flex: 1; flex-direction: column; gap: 4px; text-align: center; }
   .topo__dentro { flex-wrap: wrap; padding-top: 10px; row-gap: 4px; }
   .topo nav { width: calc(100% + 40px); margin: 0 -20px; padding: 0 12px 8px; overflow-x: auto; }
   .menu { overflow: visible; }

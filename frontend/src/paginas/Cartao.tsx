@@ -21,6 +21,7 @@ export function Cartao() {
     atualizar({ cartao: { emissor, faturas, avisos, rendaMensal } })
 
   const enviar = async (arquivos: File[]) => {
+    if (!ia.liberado) return
     const r = await rodar(() => api.extrairFaturas(arquivos))
     if (!r) return
     const escaneada = 'Pelo menos uma fatura é escaneada e foi lida como imagem. Confira os valores com mais atenção.'
@@ -53,7 +54,7 @@ export function Cartao() {
           <label className={`soltar${ia.liberado ? '' : ' soltar--bloqueado'}`}>
             <input type="file" accept="application/pdf" multiple onChange={e => e.target.files?.length && enviar([...e.target.files])} disabled={carregando || !ia.liberado} />
             <strong>Escolher as faturas em PDF</strong>
-            <span className="apoio">Pode selecionar várias de uma vez. Os arquivos não são guardados.</span>
+            <span className="apoio">Pode selecionar várias de uma vez.</span>
           </label>
           <section className="secao">
             <h2>Ou use um exemplo</h2>
