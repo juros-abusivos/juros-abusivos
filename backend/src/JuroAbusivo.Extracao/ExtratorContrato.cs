@@ -70,7 +70,7 @@ public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) 
                 texto, null, 0, relogio.Elapsed);
 
         var h = Seguranca.Higienizar(texto);
-        texto = h.Texto;
+        texto = Anonimizador.Anonimizar(h.Texto).Texto;
         if (h.Suspeito) avisos.Add(Seguranca.AvisoInstrucoes);
         if (texto.Length > MaxCaracteres)
         {

@@ -81,7 +81,7 @@ public sealed class ExtratorFaturasLlm(IExtratorTextoPdf pdf, IClienteLlm llm) :
         else
         {
             var h = Seguranca.Higienizar(texto);
-            texto = h.Texto;
+            texto = Anonimizador.Anonimizar(h.Texto).Texto;
             if (h.Suspeito) avisos.Add($"{arquivo.Nome}: {Seguranca.AvisoInstrucoes}");
             if (texto.Length > MaxCaracteres)
             {
