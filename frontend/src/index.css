@@ -491,15 +491,52 @@ input[aria-invalid="true"] { border-color: var(--carimbo); }
 }
 .indicadores {
   list-style: none;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 24px;
   background: var(--tinta);
   color: var(--papel);
   border-radius: var(--raio-painel);
 }
 .indicadores strong { color: var(--grifo); font-size: var(--t-6); }
-@media (max-width: 900px) { .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .indicadores { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .indicadores { grid-template-columns: 1fr; } }
+
+.privacidade-inicio { border-left: 4px solid var(--saida); }
+.privacidade-inicio p { max-width: 85ch; }
+.dado-consumidor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 20px 0;
+}
+.dado-consumidor > strong {
+  font: 820 var(--t-8)/1 var(--f-titulo);
+  font-stretch: 75%;
+  background: linear-gradient(transparent 65%, var(--grifo) 65%);
+}
+.dado-consumidor > div { flex: 1 1 380px; }
+.dado-consumidor p { margin-bottom: 4px; }
+.dado-consumidor a { font-size: var(--t-2); }
+.perguntas details { border-top: 1px solid var(--linha); }
+.perguntas details:last-child { border-bottom: 1px solid var(--linha); }
+.perguntas summary { cursor: pointer; padding: 16px 0; font-weight: 700; }
+.perguntas summary::marker { color: var(--saida); }
+.perguntas details[open] summary { color: var(--saida); }
+.metodologia li + li { margin-top: 12px; }
+.metodologia pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--t-2); }
+.conta-exemplo > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 8px 0;
+}
+.conta-exemplo dd { margin: 0; font-weight: 700; }
+.conta-exemplo > div:last-child {
+  border-top: 1px dashed var(--linha-forte);
+  color: var(--saida);
+  font-weight: 700;
+}
 
 /* ---------------------------------------------------------------- utilidades */
 
