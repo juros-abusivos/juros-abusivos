@@ -12,11 +12,15 @@ const MODALIDADES: Modalidade[] = [
   'consignado_servidor_publico',
 ]
 
+const REPOSITORIO = 'https://github.com/juros-abusivos/juros-abusivos'
+
 const FERRAMENTAS = [
-  { para: '/contrato', nome: 'Raio-X do contrato', desc: 'Envie a CCB, o financiamento ou o consignado. Recalculamos a taxa real e o custo total e comparamos com o mercado.' },
-  { para: '/cartao', nome: 'Cartão sem armadilha', desc: 'Veja se os juros do rotativo já passaram do teto legal e qual é a forma mais barata de sair dele.' },
-  { para: '/saidas', nome: 'Saídas fora da Justiça', desc: 'Portabilidade, Desenrola, plano de superendividamento e reclamação, com o documento pronto.' },
+  { para: '/contrato', nome: 'Raio-X do contrato', desc: 'Confira a taxa real e o custo total do seu financiamento ou empréstimo.' },
+  { para: '/contrato', nome: 'Pontos de atenção', desc: 'Veja quais tarifas, seguros e outras cobranças do contrato merecem uma revisão.' },
+  { para: '/saidas', nome: 'Saídas fora da Justiça', desc: 'Conheça as opções para renegociar a dívida ou transferi-la para outro banco.' },
+  { para: '/cartao', nome: 'Cartão de crédito', desc: 'Confira nas faturas se os juros do rotativo passaram do teto legal.' },
   { para: '/golpe', nome: 'É golpe?', desc: 'Recebeu oferta de "revisão de juros"? Cole a mensagem e veja os sinais de alerta.' },
+  { para: '/saidas/superendividamento', nome: 'Superendividamento', desc: 'Monte um plano de pagamento que leve em conta sua renda e suas despesas essenciais.' },
   { para: '/mapa', nome: 'Mapa do Juro', desc: 'Quem cobra mais caro e quem é mais reclamado, por modalidade.' },
 ]
 
@@ -45,7 +49,9 @@ export function Inicio() {
     <>
       <section className="hero coluna" aria-labelledby="hero-titulo">
         <h1 id="hero-titulo">Quanto o seu banco cobra a mais?</h1>
-        <p className="lead">Digite a taxa do seu contrato. A gente compara com a média que o Banco Central publica.</p>
+        <p className="lead">
+          Analise seu financiamento, empréstimo ou consignado. Compare os juros com a média do Banco Central e descubra, em reais, quanto você paga a mais.
+        </p>
 
         <div className="painel consulta">
           <div className="grade grade--2">
@@ -86,11 +92,21 @@ export function Inicio() {
         </div>
       </section>
 
+      <section className="secao" aria-labelledby="passos-titulo">
+        <h2 id="passos-titulo">Como funciona</h2>
+        <ol className="inicio-passos">
+          <li><strong>Envie</strong> Selecione seu contrato em PDF ou use um exemplo.</li>
+          <li><strong>Confira</strong> Revise os valores que a inteligência artificial (IA) leu no contrato.</li>
+          <li><strong>Entenda</strong> Veja o custo real, a comparação com o mercado e as alternativas disponíveis.</li>
+        </ol>
+        <p className="apoio">A IA só extrai os dados. Depois da sua conferência, o sistema faz os cálculos com código testado e dados oficiais do Banco Central.</p>
+      </section>
+
       <section className="secao" aria-labelledby="ferramentas-titulo">
         <h2 id="ferramentas-titulo">O que dá para fazer aqui</h2>
         <ul className="ferramentas">
           {FERRAMENTAS.map(f => (
-            <li key={f.para}>
+            <li key={f.nome}>
               <Link to={f.para}>
                 <strong>{f.nome}</strong>
                 <span>{f.desc}</span>
@@ -98,6 +114,26 @@ export function Inicio() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="secao" aria-labelledby="testes-titulo">
+        <h2 id="testes-titulo">Resultados dos nossos testes</h2>
+        <p>Em 30/11/2026, avaliamos a ferramenta com contratos fictícios. Os resultados valem para essa base de teste e podem variar em contratos reais.</p>
+        <ul className="indicadores">
+          <li><strong>593 de 593</strong> campos lidos corretamente em 30 contratos</li>
+          <li><strong>102 de 102</strong> campos lidos corretamente em 5 PDFs escaneados</li>
+          <li><strong>28 de 28</strong> pontos de atenção identificados, sem falsos alarmes</li>
+          <li><strong>498</strong> testes automatizados</li>
+        </ul>
+        <p>
+          Consulte os relatórios de <a href={`${REPOSITORIO}/blob/main/docs/avaliacao-extracao.md`}>leitura de contratos</a>,{' '}
+          <a href={`${REPOSITORIO}/blob/main/docs/avaliacao-escaneados.md`}>PDFs escaneados</a> e{' '}
+          <a href={`${REPOSITORIO}/blob/main/docs/avaliacao.md`}>cálculos e pontos de atenção</a>.
+        </p>
+        <div className="acoes">
+          <a className="botao botao--secundario" href="https://www.youtube.com/watch?v=yTHp99Fu7i4">Ver demonstração</a>
+          <a className="botao botao--secundario" href={REPOSITORIO}>Ver código no GitHub</a>
+        </div>
       </section>
 
       <section className="secao coluna">

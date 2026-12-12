@@ -26,6 +26,8 @@ public class LimiteLeituraTests
             builder.UseSetting("Llm:TimeoutSegundos", "5");
             builder.UseSetting("LimiteLeitura:PorIpPorHora", porIpPorHora.ToString());
             builder.UseSetting("LimiteLeitura:PorDia", porDia.ToString());
+            builder.UseSetting("LimiteLeitura:PdfsPorIpPorHora", "1000"); // os testes deste grupo medem o limite por envio
+            builder.UseSetting("LimiteLeitura:ConfiarCabecalhosCloudflare", "true"); // como no Render
         }
     }
 

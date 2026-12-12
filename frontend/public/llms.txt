@@ -1,0 +1,49 @@
+# Juro Abusivo?
+
+> Ferramenta gratuita para analisar contratos de crédito, comparar juros com a média do Banco Central e identificar alternativas para reduzir o custo das dívidas.
+
+## Para quem é
+
+Pessoas com empréstimos pessoais, financiamentos de veículos, crédito consignado ou dívidas de cartão de crédito.
+
+## Funcionalidades
+
+- [Raio-X do contrato](https://juro-abusivo.onrender.com/contrato): recálculo de juros e custo efetivo total.
+- [Pontos de atenção](https://juro-abusivo.onrender.com/contrato): identificação de cobranças que merecem revisão.
+- [Saídas fora da Justiça](https://juro-abusivo.onrender.com/saidas): portabilidade e renegociação.
+- [Cartão de crédito](https://juro-abusivo.onrender.com/cartao): análise de faturas e juros do rotativo.
+- [É golpe?](https://juro-abusivo.onrender.com/golpe): identificação de sinais de fraude.
+- [Superendividamento](https://juro-abusivo.onrender.com/saidas/superendividamento): elaboração de um plano de pagamento.
+- [Mapa do Juro](https://juro-abusivo.onrender.com/mapa): comparação entre instituições financeiras.
+
+## Como funciona
+
+A inteligência artificial extrai os dados dos documentos.
+O usuário confere os valores antes da análise.
+Os cálculos são realizados por código testado, utilizando dados oficiais do Banco Central.
+
+## Resultados medidos
+
+- 593 de 593 campos corretamente extraídos em 30 contratos.
+- 102 de 102 campos corretamente extraídos em 5 PDFs escaneados.
+- 28 pontos de atenção identificados, sem falsos positivos.
+- 498 testes automatizados.
+
+Resultados medidos em 30/11/2026 com contratos fictícios.
+O desempenho pode variar em documentos reais.
+
+## Limitações
+
+Informação e cálculo, não orientação jurídica.
+A taxa média do Banco Central é uma referência, não um teto.
+
+## Privacidade
+
+A leitura de documentos pode envolver um serviço externo de inteligência artificial. Também há exemplos disponíveis para utilizar sem enviar documentos pessoais.
+
+## Links
+
+- [Site](https://juro-abusivo.onrender.com/)
+- [Política de Privacidade](https://juro-abusivo.onrender.com/privacidade)
+- [Vídeo de demonstração](https://www.youtube.com/watch?v=yTHp99Fu7i4)
+- [Código-fonte](https://github.com/juros-abusivos/juros-abusivos)

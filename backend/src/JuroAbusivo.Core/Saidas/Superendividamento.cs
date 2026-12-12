@@ -63,6 +63,9 @@ public sealed record PlanoSuperendividamento(
 /// </summary>
 public static class Superendividamento
 {
+    /// <summary>Teto de dívidas num plano. Protege o servidor de listas enormes.</summary>
+    public const int MaxDividas = 50;
+
     public static IReadOnlyList<string> Validar(PedidoPlano p, RegrasSuperendividamento? regras = null)
     {
         var r = regras ?? new RegrasSuperendividamento();
@@ -70,6 +73,7 @@ public static class Superendividamento
         if (p.RendaMensal < 0) erros.Add("A renda mensal não pode ser negativa.");
         if (p.DespesasEssenciais < 0) erros.Add("As despesas essenciais não podem ser negativas.");
         if (p.Dividas is not { Count: > 0 }) erros.Add("Informe pelo menos uma dívida.");
+        else if (p.Dividas.Count > MaxDividas) erros.Add($"Informe no máximo {MaxDividas} dívidas.");
         else
             foreach (var (d, i) in p.Dividas.Select((d, i) => (d, i + 1)))
             {

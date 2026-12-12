@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { Metadados } from './Metadados'
 import { Inicio } from './paginas/Inicio'
 import { EnvioContrato } from './paginas/contrato/Envio'
 import { ConfirmacaoContrato } from './paginas/contrato/Confirmacao'
@@ -11,6 +12,7 @@ import { Superendividamento } from './paginas/Superendividamento'
 import { Golpe } from './paginas/Golpe'
 import { Mapa } from './paginas/Mapa'
 import { PaginaDocumento } from './paginas/Documento'
+import { Privacidade } from './paginas/Privacidade'
 
 const MENU = [
   { para: '/contrato', nome: 'Meu contrato' },
@@ -20,28 +22,17 @@ const MENU = [
   { para: '/mapa', nome: 'Mapa do Juro' },
 ]
 
-const TITULOS: Record<string, string> = {
-  '/': 'Juro Abusivo?',
-  '/contrato': 'Meu contrato · Juro Abusivo?',
-  '/cartao': 'Cartão · Juro Abusivo?',
-  '/saidas': 'Saídas · Juro Abusivo?',
-  '/golpe': 'É golpe? · Juro Abusivo?',
-  '/mapa': 'Mapa do Juro · Juro Abusivo?',
-  '/documento': 'Documento · Juro Abusivo?',
-}
-
 export default function App() {
   const { pathname } = useLocation()
   useEffect(() => {
     // No celular o menu rola na horizontal: traz a aba ativa para dentro da tela.
     document.querySelector('.menu a[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
     window.scrollTo(0, 0)
-    const raiz = '/' + (pathname.split('/')[1] ?? '')
-    document.title = TITULOS[raiz] ?? 'Juro Abusivo?'
   }, [pathname])
 
   return (
     <>
+      {!import.meta.env.SSR && <Metadados caminho={pathname} />}
       <header className="topo">
         <div className="topo__dentro">
           <Link to="/" className="marca">Juro Abusivo<span>?</span></Link>
@@ -66,6 +57,7 @@ export default function App() {
           <Route path="/golpe" element={<Golpe />} />
           <Route path="/mapa" element={<Mapa />} />
           <Route path="/documento" element={<PaginaDocumento />} />
+          <Route path="/privacidade" element={<Privacidade />} />
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>
@@ -73,8 +65,10 @@ export default function App() {
       <footer className="rodape">
         <p>
           Informação e cálculo, não orientação jurídica. A taxa média do Banco Central é uma referência, não um teto.
-          Nunca pare de pagar uma dívida por conta própria. Os arquivos enviados não são guardados.
+          Nunca pare de pagar uma dívida por conta própria. Nossa aplicação não mantém cópias permanentes dos arquivos enviados.
         </p>
+        <Link to="/privacidade">Política de Privacidade</Link>{' · '}
+        <a href="https://github.com/juros-abusivos/juros-abusivos">Código-fonte</a>
       </footer>
     </>
   )

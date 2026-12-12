@@ -84,10 +84,23 @@ public sealed class AnalisadorContrato(IFonteTaxasMercado mercado, ParametrosReg
             Posicao: posicao);
     }
 
+    /// <summary>Teto de parcelas. Acima de ~95 mil, as datas dos vencimentos estouram o calendário e a API dava 500.</summary>
+    public const int MaxParcelas = 600;
+
+    /// <summary>Datas aceitas: de 1990 até dois anos depois de hoje. Fora disso, é erro de digitação ou de leitura.</summary>
+    public static readonly DateOnly DataMinima = new(1990, 1, 1);
+    public const int AnosAFrente = 2;
+
     private static void Validar(ContratoExtraido c)
     {
         var erros = new List<string>();
+        var dataMaxima = DateOnly.FromDateTime(DateTime.Today).AddYears(AnosAFrente);
         if (c.NumeroParcelas <= 0) erros.Add("número de parcelas deve ser positivo");
+        if (c.NumeroParcelas > MaxParcelas) erros.Add($"número de parcelas deve ser no máximo {MaxParcelas}");
+        if (c.DataEmissao < DataMinima || c.DataEmissao > dataMaxima)
+            erros.Add($"data de emissão deve estar entre {DataMinima:dd/MM/yyyy} e {dataMaxima:dd/MM/yyyy}");
+        if (c.PrimeiroVencimento < DataMinima || c.PrimeiroVencimento > dataMaxima)
+            erros.Add($"primeiro vencimento deve estar entre {DataMinima:dd/MM/yyyy} e {dataMaxima:dd/MM/yyyy}");
         if (c.ValorParcela <= 0) erros.Add("valor da parcela deve ser positivo");
         if (c.ValorLiberado <= 0) erros.Add("valor liberado deve ser positivo");
         if (c.ValorTotalFinanciado < c.ValorLiberado) erros.Add("valor total financiado não pode ser menor que o liberado");

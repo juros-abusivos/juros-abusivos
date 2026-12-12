@@ -27,6 +27,16 @@ Os tipos estão em `frontend/src/api/tipos.ts`. JSON em `snake_case`; modalidade
 
 > Cartão: o grupo inteiro existe desde 18/11. `exemplos` e `analisar` batem com o antigo mock (testes em `CartaoTests` contra `dados/sinteticos/faturas`). No modo padrão (`Extracao:Modo = gabarito`), o `extrair` só reconhece PDFs com `FAT-001-AAAA-MM` no nome (os de `dados/sinteticos/faturas/pdf`); para ler qualquer fatura, use `Extracao:Modo = llm`.
 
+> **Upload no modo `llm`** (`/api/extrair` e `/api/cartao/extrair`), desde 12/12/2026:
+> - **Campo `consentimento=true`** no multipart, obrigatório quando a IA é externa (`llm_externo` em `/api/saude`). Sem ele: 400 com `{ "erro": "Marque a caixa de consentimento para enviar o arquivo." }`. O front manda o campo; a tela só libera o envio com a caixa marcada.
+> - **Validação antes de gastar cota:** arquivo que não é PDF, PDF que não abre ou com páginas demais (contrato 40, fatura 10, escaneado 20) → 400 com `erro`. No lote de faturas, um arquivo ruim recusa o lote inteiro, e o `erro` começa pelo nome do arquivo.
+> - **429** com `erro`: passou de 30 PDFs por hora no mesmo IP (um lote de 12 faturas conta 12), de 20 envios por hora, ou da cota do dia. PDF escaneado gasta da cota uma leitura a cada 5 páginas.
+> - **503** com `{ "erro": "Muitas leituras ao mesmo tempo. Tente de novo em instantes." }`: a fila de leitura de PDF ficou ocupada mais de 10 s. O front mostra a mensagem genérica de erro 5xx, que diz o mesmo.
+> - Falha do provedor de IA: a resposta traz só um aviso genérico; o detalhe vai para o log do servidor.
+> - No modo `gabarito` nada disso muda.
+
+> **Limites de entrada** (400 com a lista de erros): `/api/analisar` e `/api/saidas/portabilidade` aceitam até 600 parcelas e datas entre 01/01/1990 e dois anos depois de hoje; `/api/mercado/media`, `/api/mercado/ranking` e `/api/mapa` aceitam ano entre 1990 e o ano atual + 2, e mês de 1 a 12; `/api/cartao/analisar` aceita até 36 faturas; `/api/superendividamento/plano`, até 50 dívidas.
+
 > Correção feita em 14/11: `media` e `ranking` não aceitavam a modalidade em snake_case na query (o binder de query string ignora o conversor JSON e respondia 500). Agora o parse é manual e uma modalidade desconhecida responde 400.
 
 ## Grupos que nasceram como mock no navegador (todos implementados)

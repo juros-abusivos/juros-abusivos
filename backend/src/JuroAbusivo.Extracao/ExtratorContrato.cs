@@ -35,6 +35,15 @@ public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) 
     /// <summary>Uma nova tentativa quando a primeira resposta não vira contrato (modelos pequenos às vezes erram o formato).</summary>
     public int Tentativas { get; init; } = 2;
 
+    /// <summary>
+    /// Recebe a falha do provedor de IA com o detalhe (status e corpo da resposta), para o log do servidor.
+    /// O usuário só vê <see cref="MensagemFalhaLeitura"/>: o detalhe interno do provedor não vai para a tela.
+    /// </summary>
+    public Action<Exception>? RegistrarFalha { get; init; }
+
+    public const string MensagemFalhaLeitura =
+        "Não foi possível ler o contrato agora. Tente de novo em instantes ou use um contrato de exemplo.";
+
     public async Task<ResultadoExtracao> ExtrairAsync(Stream arquivo, string nomeArquivo, CancellationToken ct = default) =>
         (await ExtrairDetalhadoAsync(arquivo, ct)).Resultado;
 
@@ -113,7 +122,8 @@ public sealed class ExtratorContratoLlm(IExtratorTextoPdf pdf, IClienteLlm llm) 
         }
         catch (Exception e) when (e is HttpRequestException or InvalidOperationException)
         {
-            return new(new(null, [.. avisos, $"Não foi possível ler o contrato agora ({e.Message}). Tente de novo ou use um contrato de exemplo."], metodo, texto.Length),
+            RegistrarFalha?.Invoke(e);
+            return new(new(null, [.. avisos, MensagemFalhaLeitura], metodo, texto.Length),
                 texto, resposta, tentativa, relogio.Elapsed);
         }
 

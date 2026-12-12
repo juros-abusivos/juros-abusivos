@@ -246,12 +246,16 @@ public class SegurancaTests
     public async Task Resposta_gigante_e_recusada_sem_derrubar_a_api()
     {
         var llm = new LlmEnganado("{" + new string(' ', Seguranca.MaxCaracteresResposta + 10) + "}");
-        var extrator = new ExtratorContratoLlm(new ExtratorTextoPdfFixo(""), llm);
+        Exception? registrada = null;
+        var extrator = new ExtratorContratoLlm(new ExtratorTextoPdfFixo(""), llm) { RegistrarFalha = e => registrada = e };
 
         var r = await extrator.ExtrairDoTextoAsync("Contrato. " + new string('z', 400));
 
         Assert.Null(r.Resultado.Contrato);
-        Assert.Contains(r.Resultado.Avisos, a => a.Contains("passou de"));
+        // O detalhe vai para o log; a tela recebe a mensagem genérica.
+        Assert.Contains("passou de", registrada!.Message);
+        Assert.Contains(ExtratorContratoLlm.MensagemFalhaLeitura, r.Resultado.Avisos);
+        Assert.DoesNotContain(r.Resultado.Avisos, a => a.Contains("passou de"));
     }
 
     private static int Contar(string s, string trecho)

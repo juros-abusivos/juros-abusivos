@@ -7,8 +7,11 @@ using static JuroAbusivo.Core.Formato;
 
 namespace JuroAbusivo.Extracao;
 
-/// <summary>Um PDF enviado. O conteúdo só vive na memória durante a requisição (LGPD).</summary>
-public sealed record ArquivoFatura(string Nome, byte[] Conteudo);
+/// <summary>
+/// Um PDF enviado. O conteúdo só vive na memória durante a requisição (LGPD).
+/// <paramref name="Texto"/>: o texto já lido na validação da API, para não ler o PDF de novo (nulo = ler aqui).
+/// </summary>
+public sealed record ArquivoFatura(string Nome, byte[] Conteudo, string? Texto = null);
 
 /// <summary>Formato de ResultadoExtracaoFaturas em frontend/src/api/tipos.ts, mais o método usado.</summary>
 public sealed record ResultadoExtracaoFaturas(
@@ -38,6 +41,9 @@ public sealed class ExtratorFaturasLlm(IExtratorTextoPdf pdf, IClienteLlm llm) :
     /// <summary>Chamadas ao LLM em paralelo (a leitura do PDF já é serializada em <see cref="ExtratorTextoPdfPig"/>).</summary>
     public int Paralelo { get; init; } = 4;
 
+    /// <summary>Recebe a falha com o detalhe, para o log do servidor. O usuário só vê uma mensagem genérica.</summary>
+    public Action<Exception>? RegistrarFalha { get; init; }
+
     public async Task<ResultadoExtracaoFaturas> ExtrairAsync(IReadOnlyList<ArquivoFatura> arquivos, CancellationToken ct = default)
     {
         using var vagas = new SemaphoreSlim(Math.Max(1, Paralelo));
@@ -59,10 +65,11 @@ public sealed class ExtratorFaturasLlm(IExtratorTextoPdf pdf, IClienteLlm llm) :
     private async Task<Leitura> LerUma(ArquivoFatura arquivo, CancellationToken ct)
     {
         string texto;
-        try { texto = pdf.Extrair(new MemoryStream(arquivo.Conteudo)); }
+        try { texto = arquivo.Texto ?? pdf.Extrair(new MemoryStream(arquivo.Conteudo)); }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            return new(null, [$"{arquivo.Nome}: não consegui abrir o PDF ({e.Message})."], ExtratorContratoLlm.MetodoTexto);
+            RegistrarFalha?.Invoke(e);
+            return new(null, [$"{arquivo.Nome}: não consegui abrir o PDF. Confira se o arquivo é um PDF válido."], ExtratorContratoLlm.MetodoTexto);
         }
 
         var avisos = new List<string>();
@@ -107,7 +114,8 @@ public sealed class ExtratorFaturasLlm(IExtratorTextoPdf pdf, IClienteLlm llm) :
         }
         catch (Exception e) when (e is HttpRequestException or InvalidOperationException or TaskCanceledException && !ct.IsCancellationRequested)
         {
-            return new(null, [.. avisos, $"{arquivo.Nome}: falha ao consultar o LLM ({e.Message})."], metodo);
+            RegistrarFalha?.Invoke(e);
+            return new(null, [.. avisos, $"{arquivo.Nome}: não foi possível ler a fatura agora. Tente de novo em instantes."], metodo);
         }
 
         if (sinalizou && !avisos.Any(a => a.Contains(Seguranca.AvisoInstrucoes))) avisos.Insert(0, $"{arquivo.Nome}: {Seguranca.AvisoInstrucoes}");
