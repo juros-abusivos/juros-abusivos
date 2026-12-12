@@ -57,7 +57,7 @@ builder.Services.AddRateLimiter(o =>
 });
 
 // ---------- Mercado: cache → SGS/Olinda → semente ----------
-builder.Services.AddHttpClient("bcb", c => c.Timeout = TimeSpan.FromSeconds(15));
+builder.Services.AddHttpClient("bcb", c => c.Timeout = TimeSpan.FromSeconds(opMercado.TimeoutSegundos));
 builder.Services.AddSingleton(_ => new FonteSemente(Caminho(opMercado.ArquivoSemente),
     opMercado.ArquivoRankingSemente is null ? null : Caminho(opMercado.ArquivoRankingSemente)));
 builder.Services.AddSingleton<IFonteTaxasMercado>(sp =>
@@ -70,10 +70,12 @@ builder.Services.AddSingleton<IFonteTaxasMercado>(sp =>
         fontes.Add(new FonteOlinda(http, opMercado));
     }
     fontes.Add(sp.GetRequiredService<FonteSemente>());
-    return new FonteComFallback(fontes, Caminho(opMercado.PastaCache));
+    return new FonteComFallback(fontes, Caminho(opMercado.PastaCache),
+        TimeSpan.FromMinutes(opMercado.MinutosSemReconsultarVazio), TimeSpan.FromMinutes(opMercado.MinutosSemReconsultarFalha));
 });
 builder.Services.AddSingleton(sp => new MapaDoJuro(sp.GetRequiredService<IFonteTaxasMercado>(),
     sp.GetRequiredService<FonteSemente>(), Caminho(opMercado.ArquivoReclamacoes)));
+if (opMercado.UsarApisBcb && opMercado.AquecerAoIniciar) builder.Services.AddHostedService<AquecimentoMercado>();
 builder.Services.AddSingleton(sp => new AnalisadorContrato(sp.GetRequiredService<IFonteTaxasMercado>(), regras));
 builder.Services.AddSingleton(new AnalisadorCartao(parametrosCartao));
 
