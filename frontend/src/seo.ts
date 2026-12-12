@@ -42,6 +42,11 @@ export const paginas: Record<string, Pagina> = {
     descricao: 'Compare taxas de juros e índices de reclamações de bancos e financeiras para crédito pessoal, consignado e financiamento de veículos.',
     ultimaAlteracao: '2026-11-28',
   },
+  '/metodologia': {
+    titulo: 'Metodologia de cálculo e resultados dos testes · Juro Abusivo?',
+    descricao: 'Veja como calculamos os juros, o CET e a diferença em reais para a média do Banco Central. Confira um exemplo, os gabaritos e os relatórios de teste.',
+    ultimaAlteracao: '2026-12-12',
+  },
   '/privacidade': {
     titulo: 'Política de Privacidade · Juro Abusivo?',
     descricao: 'Saiba como tratamos seus dados, como funciona a leitura de PDFs por inteligência artificial e como exercer seus direitos de privacidade.',
