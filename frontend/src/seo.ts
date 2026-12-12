@@ -15,12 +15,12 @@ export const paginas: Record<string, Pagina> = {
   '/contrato': {
     titulo: 'Análise de juros de empréstimos e financiamentos · Juro Abusivo?',
     descricao: 'Confira as parcelas e o custo efetivo total (CET) do seu contrato de crédito. Compare os juros com a média de mercado e simule a portabilidade.',
-    ultimaAlteracao: '2026-11-29',
+    ultimaAlteracao: '2026-12-12',
   },
   '/cartao': {
     titulo: 'Juros do cartão de crédito e do rotativo · Juro Abusivo?',
     descricao: 'Analise suas faturas de cartão de crédito, confira os juros do rotativo e compare alternativas para pagar a dívida.',
-    ultimaAlteracao: '2026-11-29',
+    ultimaAlteracao: '2026-12-12',
   },
   '/saidas': {
     titulo: 'Portabilidade e renegociação de dívidas · Juro Abusivo?',
@@ -41,6 +41,11 @@ export const paginas: Record<string, Pagina> = {
     titulo: 'Mapa do Juro por banco e modalidade de crédito · Juro Abusivo?',
     descricao: 'Compare taxas de juros e índices de reclamações de bancos e financeiras para crédito pessoal, consignado e financiamento de veículos.',
     ultimaAlteracao: '2026-11-28',
+  },
+  '/privacidade': {
+    titulo: 'Política de Privacidade · Juro Abusivo?',
+    descricao: 'Saiba como tratamos seus dados, como funciona a leitura de PDFs por inteligência artificial e como exercer seus direitos de privacidade.',
+    ultimaAlteracao: '2026-12-12',
   },
   // As etapas de sessão recebem somente título e noindex.
   '/contrato/conferir': { titulo: 'Conferir contrato · Juro Abusivo?' },

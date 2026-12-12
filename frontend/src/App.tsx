@@ -12,6 +12,7 @@ import { Superendividamento } from './paginas/Superendividamento'
 import { Golpe } from './paginas/Golpe'
 import { Mapa } from './paginas/Mapa'
 import { PaginaDocumento } from './paginas/Documento'
+import { Privacidade } from './paginas/Privacidade'
 
 const MENU = [
   { para: '/contrato', nome: 'Meu contrato' },
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/golpe" element={<Golpe />} />
           <Route path="/mapa" element={<Mapa />} />
           <Route path="/documento" element={<PaginaDocumento />} />
+          <Route path="/privacidade" element={<Privacidade />} />
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>
@@ -63,8 +65,10 @@ export default function App() {
       <footer className="rodape">
         <p>
           Informação e cálculo, não orientação jurídica. A taxa média do Banco Central é uma referência, não um teto.
-          Nunca pare de pagar uma dívida por conta própria. Os arquivos enviados não são guardados.
+          Nunca pare de pagar uma dívida por conta própria. Nossa aplicação não mantém cópias permanentes dos arquivos enviados.
         </p>
+        <Link to="/privacidade">Política de Privacidade</Link>{' · '}
+        <a href="https://github.com/juros-abusivos/juros-abusivos">Código-fonte</a>
       </footer>
     </>
   )

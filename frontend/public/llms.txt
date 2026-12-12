@@ -44,5 +44,6 @@ A leitura de documentos pode envolver um serviço externo de inteligência artif
 ## Links
 
 - [Site](https://juro-abusivo.onrender.com/)
+- [Política de Privacidade](https://juro-abusivo.onrender.com/privacidade)
 - [Vídeo de demonstração](https://www.youtube.com/watch?v=yTHp99Fu7i4)
 - [Código-fonte](https://github.com/juros-abusivos/juros-abusivos)
