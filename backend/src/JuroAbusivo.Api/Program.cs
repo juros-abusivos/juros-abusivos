@@ -91,6 +91,7 @@ builder.Services.AddSingleton<IExtratorFaturas>(sp => modoExtracao == "llm"
     : new ExtratorFaturasGabarito(Path.Combine(pastaSinteticos, "faturas", "gabarito")));
 
 var app = builder.Build();
+app.UseCabecalhosSeguranca(hsts: !app.Environment.IsDevelopment());
 app.UseForwardedHeaders();
 app.UseCors();
 app.UseRateLimiter();
@@ -98,10 +99,11 @@ app.UseRateLimiter();
 // Produção: o front compilado (frontend/dist) vai para wwwroot e é servido pela própria API,
 // na mesma origem; assim não há CORS nem segunda hospedagem. Em dev, wwwroot não existe e o Vite serve o front.
 var servirFront = Directory.Exists(Path.Combine(raiz, "wwwroot"));
+var opcoesArquivos = CabecalhosHttp.OpcoesArquivos();
 if (servirFront)
 {
     app.UseDefaultFiles();
-    app.UseStaticFiles();
+    app.UseStaticFiles(opcoesArquivos);
 }
 app.UseExceptionHandler();
 
@@ -256,7 +258,7 @@ api.MapPost("/golpe/analisar", (PedidoAnaliseGolpe p) =>
 // Rotas do front (BrowserRouter): qualquer caminho fora de /api devolve o index.html.
 // Rota de API inexistente continua 404 em JSON (a rota /api/... é mais específica que o fallback geral).
 api.MapFallback(() => Results.NotFound(new { erro = "Rota da API não encontrada." }));
-if (servirFront) app.MapFallbackToFile("index.html");
+if (servirFront) app.MapFallbackToFile("index.html", opcoesArquivos);
 
 app.Run();
 
