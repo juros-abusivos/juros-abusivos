@@ -62,7 +62,7 @@ builder.Services.AddRateLimiter(o =>
 });
 
 // ---------- Mercado: cache → SGS/Olinda → semente ----------
-builder.Services.AddHttpClient("bcb", c => c.Timeout = TimeSpan.FromSeconds(15));
+builder.Services.AddHttpClient("bcb", c => c.Timeout = TimeSpan.FromSeconds(opMercado.TimeoutSegundos));
 builder.Services.AddSingleton(_ => new FonteSemente(Caminho(opMercado.ArquivoSemente),
     opMercado.ArquivoRankingSemente is null ? null : Caminho(opMercado.ArquivoRankingSemente)));
 builder.Services.AddSingleton<IFonteTaxasMercado>(sp =>
@@ -75,10 +75,12 @@ builder.Services.AddSingleton<IFonteTaxasMercado>(sp =>
         fontes.Add(new FonteOlinda(http, opMercado));
     }
     fontes.Add(sp.GetRequiredService<FonteSemente>());
-    return new FonteComFallback(fontes, Caminho(opMercado.PastaCache));
+    return new FonteComFallback(fontes, Caminho(opMercado.PastaCache),
+        TimeSpan.FromMinutes(opMercado.MinutosSemReconsultarVazio), TimeSpan.FromMinutes(opMercado.MinutosSemReconsultarFalha));
 });
 builder.Services.AddSingleton(sp => new MapaDoJuro(sp.GetRequiredService<IFonteTaxasMercado>(),
     sp.GetRequiredService<FonteSemente>(), Caminho(opMercado.ArquivoReclamacoes)));
+if (opMercado.UsarApisBcb && opMercado.AquecerAoIniciar) builder.Services.AddHostedService<AquecimentoMercado>();
 builder.Services.AddSingleton(sp => new AnalisadorContrato(sp.GetRequiredService<IFonteTaxasMercado>(), regras));
 builder.Services.AddSingleton(new AnalisadorCartao(parametrosCartao));
 
@@ -103,17 +105,24 @@ builder.Services.AddSingleton<IExtratorFaturas>(sp => modoExtracao == "llm"
     : new ExtratorFaturasGabarito(Path.Combine(pastaSinteticos, "faturas", "gabarito")));
 
 var app = builder.Build();
+app.UseCabecalhosSeguranca(hsts: !app.Environment.IsDevelopment());
 app.UseForwardedHeaders();
+app.Use(async (ctx, next) =>
+{
+    if (ctx.Request.Path.StartsWithSegments("/api"))
+        ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    await next(ctx);
+});
 app.UseCors();
 app.UseRateLimiter();
 
 // Produção: o front compilado (frontend/dist) vai para wwwroot e é servido pela própria API,
 // na mesma origem; assim não há CORS nem segunda hospedagem. Em dev, wwwroot não existe e o Vite serve o front.
 var servirFront = Directory.Exists(Path.Combine(raiz, "wwwroot"));
+var opcoesArquivos = CabecalhosHttp.OpcoesArquivos();
 if (servirFront)
 {
-    app.UseDefaultFiles();
-    app.UseStaticFiles();
+    app.UseStaticFiles(opcoesArquivos);
 }
 app.UseExceptionHandler();
 
@@ -309,10 +318,34 @@ api.MapPost("/golpe/analisar", (PedidoAnaliseGolpe p) =>
             ? Results.BadRequest(new { erro = "A mensagem é longa demais. Cole só o trecho recebido, até 10 mil caracteres." })
             : Results.Ok(AnalisadorGolpe.Analisar(p.Mensagem, regrasDesenrola.PrazoAdesao)));
 
-// Rotas do front (BrowserRouter): qualquer caminho fora de /api devolve o index.html.
-// Rota de API inexistente continua 404 em JSON (a rota /api/... é mais específica que o fallback geral).
 api.MapFallback(() => Results.NotFound(new { erro = "Rota da API não encontrada." }));
-if (servirFront) app.MapFallbackToFile("index.html");
+if (servirFront)
+{
+    // Cada rota do BrowserRouter tem seu próprio HTML gerado pelo build do front.
+    var pasta = app.Environment.WebRootPath;
+    string[] metodos = ["GET", "HEAD"];
+    foreach (var arquivo in Directory.EnumerateFiles(pasta, "*.html", SearchOption.AllDirectories))
+    {
+        var caminho = "/" + Path.GetRelativePath(pasta, arquivo).Replace('\\', '/');
+        if (caminho == "/404.html") continue;
+        var rota = caminho == "/index.html" ? "/" : caminho[..^5];
+        app.MapMethods(rota, metodos, (HttpResponse resposta) =>
+        {
+            resposta.Headers.CacheControl = CabecalhosHttp.CacheIndex;
+            return Results.File(arquivo, "text/html; charset=utf-8");
+        });
+        app.MapMethods(caminho, metodos, (HttpRequest req) =>
+            Results.Redirect(rota + req.QueryString, permanent: true));
+    }
+
+    app.MapFallback(async ctx =>
+    {
+        ctx.Response.Headers.CacheControl = CabecalhosHttp.CacheIndex;
+        ctx.Response.StatusCode = StatusCodes.Status404NotFound;
+        ctx.Response.ContentType = "text/html; charset=utf-8";
+        await ctx.Response.SendFileAsync(Path.Combine(pasta, "404.html"));
+    });
+}
 
 app.Run();
 

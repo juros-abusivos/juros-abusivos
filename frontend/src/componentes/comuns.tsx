@@ -108,25 +108,40 @@ export function ListaSinais({ sinais, comAcoes = true }: { sinais: Sinal[]; comA
   )
 }
 
-// Uma consulta a /api/saude por carga da página, compartilhada pelas telas.
-let saudeCache: Promise<Saude | null> | null = null
-const lerSaude = () => (saudeCache ??= api.saude().catch(() => null))
-
-/**
- * Como o PDF enviado é lido, para a tela dizer a verdade (/api/saude):
- *  - modo gabarito (demo pública): o PDF NÃO é lido; os valores vêm do exemplo com o mesmo código no nome do arquivo.
- *    Mostra o aviso de demonstração e `demonstracao = true`, para a tela trocar "lendo" por "carregando o exemplo".
- *  - IA externa (LGPD): avisa e pede consentimento antes do envio.
- *  - IA local (Ollama): não mostra nada.
- */
+// O HTML pré-renderizado também começa com o envio bloqueado.
 export function useLeituraPdf(documento: string): { liberado: boolean; demonstracao: boolean; aviso: ReactNode } {
-  const [saude, setSaude] = useState<Saude | null>(null)
+  const [saude, setSaude] = useState<Saude | null>()
+  const [tentativa, setTentativa] = useState(0)
   const [aceito, setAceito] = useState(false)
-  useEffect(() => {
-    lerSaude().then(setSaude)
-  }, [])
+  const [transferencia, setTransferencia] = useState(false)
 
-  if (saude?.modo_extracao === 'gabarito')
+  useEffect(() => {
+    let ativo = true
+    api.saude().then(s => { if (ativo) setSaude(s) }).catch(() => { if (ativo) setSaude(null) })
+    return () => { ativo = false }
+  }, [tentativa])
+
+  if (saude === undefined) {
+    return { liberado: false, demonstracao: false, aviso: <Carregando texto="Verificando como o PDF será lido…" /> }
+  }
+
+  const demonstracao = saude?.modo_extracao === 'gabarito' && saude.llm_externo === false
+  const local = saude?.modo_extracao === 'llm' && saude.llm_externo === false
+  const externo = saude?.modo_extracao === 'llm' && saude.llm_externo === true && !!saude.provedor_llm
+  if (saude?.ok !== true || !(demonstracao || local || externo)) {
+    return {
+      liberado: false,
+      demonstracao: false,
+      aviso: (
+        <div className="consentimento" role="alert">
+          <p>Não foi possível confirmar como o PDF será lido. O envio está bloqueado. Você pode usar os exemplos abaixo.</p>
+          <button type="button" onClick={() => { setSaude(undefined); setTentativa(n => n + 1) }}>Tentar novamente</button>
+        </div>
+      ),
+    }
+  }
+
+  if (demonstracao)
     return {
       liberado: true,
       demonstracao: true,
@@ -139,28 +154,39 @@ export function useLeituraPdf(documento: string): { liberado: boolean; demonstra
           {documento === 'do contrato' && (
             <p className="apoio" style={{ margin: 0 }}>
               A leitura com inteligência artificial foi medida à parte, nos 30 contratos de teste: 100% dos 593 campos lidos corretamente,
-              e 100% dos 102 campos nas 5 versões escaneadas.
+              e 100% dos 102 campos nas 5 versões escaneadas. Esses resultados valem apenas para os contratos fictícios testados.
             </p>
           )}
         </div>
       ),
     }
 
-  if (!saude?.llm_externo) return { liberado: true, demonstracao: false, aviso: null }
+  if (local) return { liberado: true, demonstracao: false, aviso: null }
+  const anthropic = saude.provedor_llm === 'Anthropic'
   return {
-    liberado: aceito,
+    liberado: aceito && transferencia,
     demonstracao: false,
     aviso: (
       <div className="consentimento" role="note">
         <p>
-          <strong>Como lemos o seu PDF.</strong> O texto {documento} é enviado para um serviço de inteligência artificial
-          {saude.provedor_llm ? ` (${saude.provedor_llm})` : ''}, fora do nosso servidor, só para extrair os valores. A gente não guarda o
-          arquivo. A IA só lê: todo cálculo é feito aqui, e você confere cada valor antes da análise.
+          <strong>Como lemos seu PDF.</strong> Enviamos o texto {documento} para {anthropic ? 'a Anthropic' : 'um serviço externo de inteligência artificial'} para
+          extrair os dados. Se o PDF for escaneado, o arquivo completo poderá ser enviado.
         </p>
-        <p className="apoio">Se preferir não enviar, use um dos exemplos abaixo: eles não passam pela IA.</p>
+        {anthropic && (
+          <p>
+            <strong>Seus dados serão transferidos para fora do Brasil.</strong> A Anthropic informa que armazena dados nos Estados Unidos e pode
+            processá-los em outros países. O prazo padrão de retenção é de até 30 dias, salvo exceções previstas em suas políticas.
+          </p>
+        )}
+        <p>Nossa aplicação não mantém uma cópia permanente do arquivo. Você pode utilizar os exemplos disponíveis sem enviar documentos pessoais.</p>
+        <p><a href="/privacidade" target="_blank" rel="noopener noreferrer">Leia nossa Política de Privacidade</a></p>
         <label className="marcar">
           <input type="checkbox" checked={aceito} onChange={e => setAceito(e.target.checked)} />
-          Entendi e autorizo o envio do documento para leitura por IA.
+          Entendi e autorizo o envio do documento para leitura por inteligência artificial.
+        </label>
+        <label className="marcar">
+          <input type="checkbox" checked={transferencia} onChange={e => setTransferencia(e.target.checked)} />
+          Autorizo especificamente a transferência internacional dos meus dados para essa finalidade.
         </label>
       </div>
     ),

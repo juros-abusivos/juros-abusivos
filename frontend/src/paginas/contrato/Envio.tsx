@@ -31,6 +31,7 @@ export function EnvioContrato() {
   }
 
   const enviar = async (f: File) => {
+    if (!ia.liberado) return
     if (f.type && f.type !== 'application/pdf') return setErro('Envie o contrato em PDF.')
     const r = await rodar(() => api.extrair(f))
     if (!r) return
@@ -60,7 +61,7 @@ export function EnvioContrato() {
       <label className={`soltar${ia.liberado ? '' : ' soltar--bloqueado'}`}>
         <input type="file" accept="application/pdf" onChange={e => e.target.files?.[0] && enviar(e.target.files[0])} disabled={carregando || !ia.liberado} />
         <strong>Escolher o PDF do contrato</strong>
-        <span className="apoio">Cédula de Crédito Bancário (CCB), financiamento ou consignado. O arquivo não é guardado.</span>
+        <span className="apoio">Cédula de Crédito Bancário (CCB), financiamento ou consignado.</span>
       </label>
 
       <section className="secao">

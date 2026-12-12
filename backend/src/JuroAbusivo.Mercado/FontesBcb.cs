@@ -1,4 +1,5 @@
 using JuroAbusivo.Core;
+using System.Collections.Concurrent;
 using System.Net.Http.Json;
 using System.Globalization;
 using System.Text.Json;
@@ -83,24 +84,47 @@ public sealed class FonteOlinda(HttpClient http, OpcoesMercado opcoes) : IFonteT
 /// <summary>
 /// Ordem de consulta: cache em disco → APIs do BC → semente local.
 /// Qualquer falha de rede cai para a próxima. A demo nunca quebra por causa do BC fora do ar.
+/// <para>
+/// Também lembra, em memória, o que não deu certo: uma API do BC que voltou vazia (mês ainda não publicado)
+/// ou que falhou (fora do ar, timeout) não é consultada de novo para a mesma chave até a janela passar.
+/// Sem isso, com o SGS fora do ar, toda visita esperava o timeout inteiro antes de cair na semente.
+/// Fica em memória, não em disco: no Render o disco é apagado a cada deploy, e um novo processo deve tentar de novo.
+/// </para>
 /// </summary>
-public sealed class FonteComFallback(IReadOnlyList<IFonteTaxasMercado> fontes, string? pastaCache = null) : IFonteTaxasMercado
+public sealed class FonteComFallback(
+    IReadOnlyList<IFonteTaxasMercado> fontes,
+    string? pastaCache = null,
+    TimeSpan? janelaVazio = null,
+    TimeSpan? janelaFalha = null,
+    TimeProvider? relogio = null) : IFonteTaxasMercado
 {
+    private readonly TimeSpan _janelaVazio = janelaVazio ?? TimeSpan.FromHours(6);
+    private readonly TimeSpan _janelaFalha = janelaFalha ?? TimeSpan.FromMinutes(15);
+    private readonly TimeProvider _relogio = relogio ?? TimeProvider.System;
+
+    /// <summary>"fonte|chave" → não consultar essa fonte para essa chave antes deste instante.</summary>
+    private readonly ConcurrentDictionary<string, DateTimeOffset> _naoTentarAntes = new();
+
     public async Task<TaxaMediaMercado?> MediaDaModalidadeAsync(Modalidade modalidade, int ano, int mes, CancellationToken ct = default)
     {
         // As médias antigas de veículos foram calculadas com a série anual 20749.
         var chave = $"media_sgs_{modalidade}_{ano:0000}-{mes:00}";
         if (LerCache<TaxaMediaMercado>(chave) is { } c) return c;
-        foreach (var f in fontes)
+        for (var i = 0; i < fontes.Count; i++)
         {
+            var f = fontes[i];
+            if (Pular(i, chave)) continue;
             try
             {
                 var r = await f.MediaDaModalidadeAsync(modalidade, ano, mes, ct);
-                if (r is null) continue;
+                if (r is null) { Marcar(f, i, chave, _janelaVazio); continue; }
                 if (f is not FonteSemente) GravarCache(chave, r);
                 return r;
             }
-            catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException or NotSupportedException) { }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException or NotSupportedException)
+            {
+                if (!ct.IsCancellationRequested) Marcar(f, i, chave, _janelaFalha);
+            }
         }
         return null;
     }
@@ -109,18 +133,33 @@ public sealed class FonteComFallback(IReadOnlyList<IFonteTaxasMercado> fontes, s
     {
         var chave = $"ranking_{modalidade}_{ano:0000}-{mes:00}";
         if (LerCache<List<TaxaInstituicao>>(chave) is { Count: > 0 } c) return c;
-        foreach (var f in fontes)
+        for (var i = 0; i < fontes.Count; i++)
         {
+            var f = fontes[i];
+            if (Pular(i, chave)) continue;
             try
             {
                 var r = await f.TaxasPorInstituicaoAsync(modalidade, ano, mes, ct);
-                if (r.Count == 0) continue;
+                if (r.Count == 0) { Marcar(f, i, chave, _janelaVazio); continue; }
                 if (f is not FonteSemente) GravarCache(chave, r);
                 return r;
             }
-            catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException or NotSupportedException) { }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException or NotSupportedException)
+            {
+                // Cancelamento da própria requisição (o usuário fechou a página) não é falha da fonte.
+                if (!ct.IsCancellationRequested) Marcar(f, i, chave, _janelaFalha);
+            }
         }
         return [];
+    }
+
+    private bool Pular(int fonte, string chave) =>
+        _naoTentarAntes.TryGetValue($"{fonte}|{chave}", out var ate) && _relogio.GetUtcNow() < ate;
+
+    // A semente é local e instantânea: não há o que poupar.
+    private void Marcar(IFonteTaxasMercado f, int fonte, string chave, TimeSpan janela)
+    {
+        if (f is not FonteSemente) _naoTentarAntes[$"{fonte}|{chave}"] = _relogio.GetUtcNow() + janela;
     }
 
     // O cache é só atalho: falha ao ler ou gravar vira "sem cache", nunca 500. A tela de resultado chama
