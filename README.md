@@ -16,7 +16,7 @@ Hack Brasil 2026 · trilha Pagamentos & Finanças (acesso a crédito) · feito d
 
 ## Teste em 2 minutos
 
-1. Abra o [site](https://juro-abusivo.onrender.com/). Ele está num plano gratuito que dorme sem uso, e **a primeira carga pode levar até 1 minuto**.
+1. Abra o [site](https://juro-abusivo.onrender.com/).
 2. Vá em **Meu contrato** e escolha o exemplo **"Carro usado em financeira"**.
 3. Confira os valores lidos e clique em **Está certo, analisar**.
 4. Veja o resultado e clique em **Montar reclamação para o Consumidor.gov.br**: o documento sai pronto.

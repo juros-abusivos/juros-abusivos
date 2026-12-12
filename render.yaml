@@ -1,11 +1,10 @@
 # Blueprint do Render (render.com → New → Blueprint → aponte para este repositório).
-# Um serviço web Docker: a API serve o front e os dados. Plano gratuito dorme após 15 min sem acesso;
-# abra a URL uns minutos antes da demo.
+# Um serviço web Docker: a API serve o front e os dados. Plano pago (starter), que não dorme sem acesso.
 services:
   - type: web
     name: juro-abusivo
     runtime: docker
-    plan: free
+    plan: starter
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/saude
     autoDeploy: true
