@@ -93,6 +93,12 @@ builder.Services.AddSingleton<IExtratorFaturas>(sp => modoExtracao == "llm"
 var app = builder.Build();
 app.UseCabecalhosSeguranca(hsts: !app.Environment.IsDevelopment());
 app.UseForwardedHeaders();
+app.Use(async (ctx, next) =>
+{
+    if (ctx.Request.Path.StartsWithSegments("/api"))
+        ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    await next(ctx);
+});
 app.UseCors();
 app.UseRateLimiter();
 
@@ -102,7 +108,6 @@ var servirFront = Directory.Exists(Path.Combine(raiz, "wwwroot"));
 var opcoesArquivos = CabecalhosHttp.OpcoesArquivos();
 if (servirFront)
 {
-    app.UseDefaultFiles();
     app.UseStaticFiles(opcoesArquivos);
 }
 app.UseExceptionHandler();
@@ -255,10 +260,34 @@ api.MapPost("/golpe/analisar", (PedidoAnaliseGolpe p) =>
             ? Results.BadRequest(new { erro = "A mensagem é longa demais. Cole só o trecho recebido, até 10 mil caracteres." })
             : Results.Ok(AnalisadorGolpe.Analisar(p.Mensagem, regrasDesenrola.PrazoAdesao)));
 
-// Rotas do front (BrowserRouter): qualquer caminho fora de /api devolve o index.html.
-// Rota de API inexistente continua 404 em JSON (a rota /api/... é mais específica que o fallback geral).
 api.MapFallback(() => Results.NotFound(new { erro = "Rota da API não encontrada." }));
-if (servirFront) app.MapFallbackToFile("index.html", opcoesArquivos);
+if (servirFront)
+{
+    // Cada rota do BrowserRouter tem seu próprio HTML gerado pelo build do front.
+    var pasta = app.Environment.WebRootPath;
+    string[] metodos = ["GET", "HEAD"];
+    foreach (var arquivo in Directory.EnumerateFiles(pasta, "*.html", SearchOption.AllDirectories))
+    {
+        var caminho = "/" + Path.GetRelativePath(pasta, arquivo).Replace('\\', '/');
+        if (caminho == "/404.html") continue;
+        var rota = caminho == "/index.html" ? "/" : caminho[..^5];
+        app.MapMethods(rota, metodos, (HttpResponse resposta) =>
+        {
+            resposta.Headers.CacheControl = CabecalhosHttp.CacheIndex;
+            return Results.File(arquivo, "text/html; charset=utf-8");
+        });
+        app.MapMethods(caminho, metodos, (HttpRequest req) =>
+            Results.Redirect(rota + req.QueryString, permanent: true));
+    }
+
+    app.MapFallback(async ctx =>
+    {
+        ctx.Response.Headers.CacheControl = CabecalhosHttp.CacheIndex;
+        ctx.Response.StatusCode = StatusCodes.Status404NotFound;
+        ctx.Response.ContentType = "text/html; charset=utf-8";
+        await ctx.Response.SendFileAsync(Path.Combine(pasta, "404.html"));
+    });
+}
 
 app.Run();
 
