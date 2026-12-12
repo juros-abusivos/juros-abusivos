@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { api, NOME_MODALIDADE, type Modalidade, type TaxaMedia } from '../api'
 import { NumInput } from '../componentes/NumInput'
+import { Perguntas } from '../componentes/Perguntas'
+import { arquivoAvaliacao, fontes, repositorio } from '../fontes'
 import { mesExtenso, pct, vezes } from '../formato'
 
 const MODALIDADES: Modalidade[] = [
@@ -11,8 +13,6 @@ const MODALIDADES: Modalidade[] = [
   'consignado_clt',
   'consignado_servidor_publico',
 ]
-
-const REPOSITORIO = 'https://github.com/juros-abusivos/juros-abusivos'
 
 const FERRAMENTAS = [
   { para: '/contrato', nome: 'Raio-X do contrato', desc: 'Confira a taxa real e o custo total do seu financiamento ou empréstimo.' },
@@ -50,7 +50,8 @@ export function Inicio() {
       <section className="hero coluna" aria-labelledby="hero-titulo">
         <h1 id="hero-titulo">Quanto o seu banco cobra a mais?</h1>
         <p className="lead">
-          Analise seu financiamento, empréstimo ou consignado. Compare os juros com a média do Banco Central e descubra, em reais, quanto você paga a mais.
+          Compare os juros do seu financiamento, empréstimo ou consignado com a média do Banco Central.
+          Digite a taxa para uma consulta rápida ou analise o contrato completo para ver a diferença em reais.
         </p>
 
         <div className="painel consulta">
@@ -100,6 +101,21 @@ export function Inicio() {
           <li><strong>Entenda</strong> Veja o custo real, a comparação com o mercado e as alternativas disponíveis.</li>
         </ol>
         <p className="apoio">A IA só extrai os dados. Depois da sua conferência, o sistema faz os cálculos com código testado e dados oficiais do Banco Central.</p>
+        <p>A média do Banco Central é uma referência, não um teto legal. A análise oferece informação e cálculo, não orientação jurídica.</p>
+        <Link to="/metodologia">Veja como calculamos a diferença em reais</Link>
+      </section>
+
+      <section className="secao painel privacidade-inicio" aria-labelledby="privacidade-titulo">
+        <h2 id="privacidade-titulo">Sua privacidade importa</h2>
+        <p>
+          Só enviamos dados à IA externa com sua autorização. Antes do envio, tentamos ocultar dados pessoais no texto.
+          Alguns dados podem continuar visíveis. <strong>Em PDFs escaneados, o arquivo inteiro pode ser enviado sem mascaramento.</strong>
+        </p>
+        <p>
+          A Anthropic armazena dados nos Estados Unidos e pode processá-los em outros países.
+          A retenção padrão é de até 30 dias, com exceções.
+        </p>
+        <p><Link to="/contrato">Use um exemplo sem enviar seu PDF</Link> ou consulte a <Link to="/privacidade">Política de Privacidade</Link>.</p>
       </section>
 
       <section className="secao" aria-labelledby="ferramentas-titulo">
@@ -116,34 +132,49 @@ export function Inicio() {
         </ul>
       </section>
 
+      <section className="secao" aria-labelledby="contexto-titulo">
+        <h2 id="contexto-titulo">Por que isso existe</h2>
+        <div className="dado-consumidor">
+          <strong>18,35%</strong>
+          <div>
+            <p>
+              das reclamações sobre bancos, financeiras e administradoras de cartão no Consumidor.gov.br em 2025
+              envolviam cálculo de juros ou saldo devedor. Foi o problema mais frequente nesse segmento.
+            </p>
+            <a href={fontes.boletim}>Ministério da Justiça e Segurança Pública · Boletim Consumidor.gov.br 2025 (PDF, p. 12)</a>
+          </div>
+        </div>
+        <p>Juros, tarifas e seguros podem aparecer em páginas diferentes do contrato. Reunimos esses valores para você entender o custo do crédito e comparar alternativas.</p>
+        <p className="apoio">Não somos escritório de advocacia, não indicamos advogado e não ganhamos comissão.</p>
+      </section>
+
       <section className="secao" aria-labelledby="testes-titulo">
         <h2 id="testes-titulo">Resultados dos nossos testes</h2>
-        <p>Em 30/11/2026, avaliamos a ferramenta com contratos fictícios. Os resultados valem para essa base de teste e podem variar em contratos reais.</p>
+        <p>
+          Em <time dateTime="2026-11">novembro de 2026</time>, avaliamos 30 contratos fictícios e versões escaneadas de cinco deles.
+          Os resultados valem para essa base de teste e podem variar em contratos reais.
+        </p>
         <ul className="indicadores">
           <li><strong>593 de 593</strong> campos lidos corretamente em 30 contratos</li>
           <li><strong>102 de 102</strong> campos lidos corretamente em 5 PDFs escaneados</li>
           <li><strong>28 de 28</strong> pontos de atenção identificados, sem falsos alarmes</li>
-          <li><strong>498</strong> testes automatizados</li>
         </ul>
         <p>
-          Consulte os relatórios de <a href={`${REPOSITORIO}/blob/main/docs/avaliacao-extracao.md`}>leitura de contratos</a>,{' '}
-          <a href={`${REPOSITORIO}/blob/main/docs/avaliacao-escaneados.md`}>PDFs escaneados</a> e{' '}
-          <a href={`${REPOSITORIO}/blob/main/docs/avaliacao.md`}>cálculos e pontos de atenção</a>.
+          Consulte os relatórios de <a href={`${arquivoAvaliacao}/docs/avaliacao-extracao.md`}>leitura de contratos</a>,{' '}
+          <a href={`${arquivoAvaliacao}/docs/avaliacao-escaneados.md`}>PDFs escaneados</a> e{' '}
+          <a href={`${arquivoAvaliacao}/docs/avaliacao.md`}>cálculos e pontos de atenção</a>.
+        </p>
+        <p>
+          <strong>Testes do código.</strong> A versão de novembro tinha 498 testes automatizados.
+          Confira as <a href={`${repositorio}/actions/workflows/ci.yml`}>execuções mais recentes no GitHub Actions</a>.
         </p>
         <div className="acoes">
           <a className="botao botao--secundario" href="https://www.youtube.com/watch?v=yTHp99Fu7i4">Ver demonstração</a>
-          <a className="botao botao--secundario" href={REPOSITORIO}>Ver código no GitHub</a>
+          <a className="botao botao--secundario" href={repositorio}>Ver código no GitHub</a>
         </div>
       </section>
 
-      <section className="secao coluna">
-        <h2>Por que isso existe</h2>
-        <p>
-          A dúvida mais comum contra bancos no Consumidor.gov.br é sobre cálculo de juros e saldo devedor. O contrato espalha a
-          taxa, o CET, as tarifas e o seguro em várias páginas, e quase ninguém compara com o mercado.
-        </p>
-        <p className="apoio">Não somos escritório de advocacia, não indicamos advogado e não ganhamos comissão.</p>
-      </section>
+      <Perguntas />
     </>
   )
 }

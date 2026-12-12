@@ -38,7 +38,16 @@ writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.join('\n')}
 </urlset>
 `)
-writeFileSync('dist/robots.txt', `User-agent: *
+writeFileSync('dist/robots.txt', `User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
 Allow: /
 
 Sitemap: ${origem}/sitemap.xml

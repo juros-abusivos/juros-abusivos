@@ -13,6 +13,8 @@ import { Golpe } from './paginas/Golpe'
 import { Mapa } from './paginas/Mapa'
 import { PaginaDocumento } from './paginas/Documento'
 import { Privacidade } from './paginas/Privacidade'
+import { Metodologia } from './paginas/Metodologia'
+import { repositorio } from './fontes'
 
 const MENU = [
   { para: '/contrato', nome: 'Meu contrato' },
@@ -58,6 +60,7 @@ export default function App() {
           <Route path="/mapa" element={<Mapa />} />
           <Route path="/documento" element={<PaginaDocumento />} />
           <Route path="/privacidade" element={<Privacidade />} />
+          <Route path="/metodologia" element={<Metodologia />} />
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>
@@ -67,8 +70,9 @@ export default function App() {
           Informação e cálculo, não orientação jurídica. A taxa média do Banco Central é uma referência, não um teto.
           Nunca pare de pagar uma dívida por conta própria. Nossa aplicação não mantém cópias permanentes dos arquivos enviados.
         </p>
+        <Link to="/metodologia">Metodologia</Link>{' · '}
         <Link to="/privacidade">Política de Privacidade</Link>{' · '}
-        <a href="https://github.com/juros-abusivos/juros-abusivos">Código-fonte</a>
+        <a href={repositorio}>Código-fonte</a>
       </footer>
     </>
   )

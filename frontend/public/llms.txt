@@ -18,32 +18,39 @@ Pessoas com empréstimos pessoais, financiamentos de veículos, crédito consign
 
 ## Como funciona
 
-A inteligência artificial extrai os dados dos documentos.
-O usuário confere os valores antes da análise.
-Os cálculos são realizados por código testado, utilizando dados oficiais do Banco Central.
+A IA extrai os dados do documento. A pessoa confere os valores antes da análise. O sistema calcula os juros e o custo efetivo total (CET) com código testado.
+A consulta rápida busca a média atual da modalidade. A análise do contrato usa o mês de emissão e pode recorrer à média anterior disponível se faltar o dado exato.
 
-## Resultados medidos
+- [Metodologia e exemplo em reais](https://juro-abusivo.onrender.com/metodologia)
+- [Taxas por modalidade e instituição do Banco Central](https://www.bcb.gov.br/estatisticas/txjuros)
+- [Boletim Consumidor.gov.br 2025, página 12](https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/defesadoconsumidor/Biblioteca/boletins-1/boletim-consumidor-gov-br-2025-vfinal.pdf#page=12): cálculo de juros e saldo devedor foram o problema mais frequente no segmento de bancos, financeiras e administradoras de cartão (18,35% das reclamações desse segmento).
 
-- 593 de 593 campos corretamente extraídos em 30 contratos.
-- 102 de 102 campos corretamente extraídos em 5 PDFs escaneados.
-- 28 pontos de atenção identificados, sem falsos positivos.
-- 498 testes automatizados.
+## Avaliação interna de novembro de 2026
 
-Resultados medidos em 30/11/2026 com contratos fictícios.
-O desempenho pode variar em documentos reais.
+Os resultados com o modelo claude-haiku-5-5 valem apenas para os contratos fictícios testados. O desempenho pode variar em documentos reais.
+
+- [Leitura de 30 contratos](https://github.com/juros-abusivos/juros-abusivos/blob/6865f0bc962c0df57729100f84edc3bcd24296a1/docs/avaliacao-extracao.md): 593 de 593 campos corretos.
+- [Versões escaneadas de 5 desses contratos](https://github.com/juros-abusivos/juros-abusivos/blob/6865f0bc962c0df57729100f84edc3bcd24296a1/docs/avaliacao-escaneados.md): 102 de 102 campos corretos.
+- [Cálculos e pontos de atenção](https://github.com/juros-abusivos/juros-abusivos/blob/6865f0bc962c0df57729100f84edc3bcd24296a1/docs/avaliacao.md): 28 de 28 sinais identificados, sem falsos positivos.
+
+## Testes do código
+
+A versão de novembro de 2026 tinha 498 testes automatizados. Essa contagem é independente da precisão de leitura dos contratos fictícios.
+
+- [Execuções recentes no GitHub Actions](https://github.com/juros-abusivos/juros-abusivos/actions/workflows/ci.yml)
+- [Contratos fictícios e gabaritos](https://github.com/juros-abusivos/juros-abusivos/tree/6865f0bc962c0df57729100f84edc3bcd24296a1/dados/sinteticos)
 
 ## Limitações
 
-Informação e cálculo, não orientação jurídica.
-A taxa média do Banco Central é uma referência, não um teto.
+Informação e cálculo, não orientação jurídica. A média do Banco Central é uma referência, não um teto legal.
 
 ## Privacidade
 
-A leitura de documentos pode envolver um serviço externo de inteligência artificial. Também há exemplos disponíveis para utilizar sem enviar documentos pessoais.
+Com autorização, a Anthropic recebe o texto após tentativa de mascaramento de dados pessoais, que pode ser incompleta. PDFs escaneados podem ser enviados integralmente sem mascaramento. A Anthropic armazena dados nos Estados Unidos, com retenção padrão de até 30 dias e exceções. Há exemplos que dispensam o envio de documentos pessoais.
 
 ## Links
 
-- [Site](https://juro-abusivo.onrender.com/)
+- [Site e perguntas frequentes](https://juro-abusivo.onrender.com/)
 - [Política de Privacidade](https://juro-abusivo.onrender.com/privacidade)
 - [Vídeo de demonstração](https://www.youtube.com/watch?v=yTHp99Fu7i4)
 - [Código-fonte](https://github.com/juros-abusivos/juros-abusivos)

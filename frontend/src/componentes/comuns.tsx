@@ -169,8 +169,9 @@ export function useLeituraPdf(documento: string): { liberado: boolean; demonstra
     aviso: (
       <div className="consentimento" role="note">
         <p>
-          <strong>Como lemos seu PDF.</strong> Enviamos o texto {documento} para {anthropic ? 'a Anthropic' : 'um serviço externo de inteligência artificial'} para
-          extrair os dados. Se o PDF for escaneado, o arquivo completo poderá ser enviado.
+          <strong>Como lemos seu PDF.</strong> Antes de enviar o texto {documento} para {anthropic ? 'a Anthropic' : 'um serviço externo de inteligência artificial'},
+          tentamos ocultar dados como CPF, telefone e e-mail. Algumas informações podem continuar visíveis.
+          <strong> Se o PDF for escaneado, o arquivo inteiro poderá ser enviado sem mascaramento.</strong>
         </p>
         {anthropic && (
           <p>
