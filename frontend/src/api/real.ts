@@ -23,6 +23,8 @@ export const real = {
   extrair: (arquivo: File) => {
     const fd = new FormData()
     fd.append('arquivo', arquivo)
+    // A tela só libera o envio com a caixa de consentimento marcada; a API confere este campo.
+    fd.append('consentimento', 'true')
     return postForm<ResultadoExtracao>('/api/extrair', fd)
   },
 
