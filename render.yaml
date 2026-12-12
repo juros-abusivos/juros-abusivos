@@ -27,7 +27,14 @@ services:
         sync: false
       # A URL é pública e cada PDF gasta da chave: limite por IP e teto diário (ver backend/src/JuroAbusivo.Api/LimiteLeitura.cs).
       # Defina também um limite de gasto na Console da Anthropic (Settings → Limits).
+      # PorIpPorHora conta envios (um lote de faturas = 1); PdfsPorIpPorHora conta PDFs (um lote de 12 = 12).
       - key: LimiteLeitura__PorIpPorHora
-        value: "10"
+        value: "20"
+      - key: LimiteLeitura__PdfsPorIpPorHora
+        value: "30"
       - key: LimiteLeitura__PorDia
         value: "300"
+      # O Cloudflare fica na frente do Render e grava o IP real em CF-Connecting-IP. Sem isto, todo mundo cairia no
+      # mesmo IP interno e o limite por IP viraria global. (Também liga sozinho quando a variável RENDER existe.)
+      - key: LimiteLeitura__ConfiarCabecalhosCloudflare
+        value: "true"

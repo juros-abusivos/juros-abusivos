@@ -32,13 +32,13 @@ docker build -t juro-abusivo .
 docker run -p 8080:8080 juro-abusivo        # http://localhost:8080
 ```
 
-No Render: **New → Blueprint** apontando para este repositório. O `render.yaml` cria o serviço Docker com health check em `/api/saude`. O plano gratuito dorme depois de 15 minutos sem acesso: a primeira requisição depois disso demora até 1 minuto. O `render.yaml` liga a extração com o Claude (`Extracao__Modo = llm`, `claude-haiku-5-5`). A chave `JURO_LLM_API_KEY` tem `sync: false`: o Render pede o valor no painel ao sincronizar o Blueprint, e ela nunca vai para o git. Como a URL é pública, os envios de PDF têm limite por IP (`LimiteLeitura__PorIpPorHora`, 10 por hora) e um teto diário global (`LimiteLeitura__PorDia`, 300 PDFs). Defina também um limite de gasto na Console da Anthropic. Para voltar ao modo sem custo, troque `Extracao__Modo` para `gabarito`: o site passa a mostrar o aviso de demonstração e só aceita os exemplos.
+No Render: **New → Blueprint** apontando para este repositório. O `render.yaml` cria o serviço Docker com health check em `/api/saude`. O plano gratuito dorme depois de 15 minutos sem acesso: a primeira requisição depois disso demora até 1 minuto. O `render.yaml` liga a extração com o Claude (`Extracao__Modo = llm`, `claude-haiku-5-5`). A chave `JURO_LLM_API_KEY` tem `sync: false`: o Render pede o valor no painel ao sincronizar o Blueprint, e ela nunca vai para o git. Como a URL é pública, a leitura de PDF tem limites (seção `LimiteLeitura` do `appsettings.json`, ver `LimiteLeitura.cs`): 30 PDFs por IP por hora (`PdfsPorIpPorHora`; um lote de 12 faturas conta 12), 20 envios por IP por hora (`PorIpPorHora`), um teto diário global de 300 leituras (`PorDia`), páginas por PDF (contrato 40, fatura 10, escaneado 20) e uma leitura de PDF por vez, com espera máxima de 10 s (depois, 503). O PDF escaneado gasta uma leitura a cada 5 páginas. O arquivo é validado antes: um arquivo que não é PDF não gasta cota. O IP do usuário vem do `CF-Connecting-IP` só quando `LimiteLeitura__ConfiarCabecalhosCloudflare` é `true` (o `render.yaml` liga; sem valor, liga sozinho quando a variável `RENDER` existe). Fora do Cloudflare, deixe desligado: o cliente poderia inventar o cabeçalho. Defina também um limite de gasto na Console da Anthropic. Para voltar ao modo sem custo, troque `Extracao__Modo` para `gabarito`: o site passa a mostrar o aviso de demonstração e só aceita os exemplos.
 
 ### Testes e avaliação
 
 ```bash
 cd backend
-dotnet test                                     # 498 testes (gabarito dos 30 contratos, faturas, API, segurança da IA, limite de uso, golpe e bases legais)
+dotnet test                                     # 518 testes (gabarito dos 30 contratos, faturas, API, segurança da IA, limite de uso, golpe e bases legais)
 dotnet run --project tools/JuroAbusivo.Avaliacao -- --md ../docs/avaliacao.md
 ```
 

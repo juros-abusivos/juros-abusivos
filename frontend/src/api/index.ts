@@ -25,6 +25,8 @@ export const api = {
   extrairFaturas: (arquivos: File[]) => {
     const fd = new FormData()
     arquivos.forEach(a => fd.append('arquivos', a))
+    // A tela só libera o envio com a caixa de consentimento marcada; a API confere este campo.
+    fd.append('consentimento', 'true')
     return postForm<ResultadoExtracaoFaturas>('/api/cartao/extrair', fd)
   },
   analisarCartao: (emissor: string, faturas: FaturaExtraida[]) =>

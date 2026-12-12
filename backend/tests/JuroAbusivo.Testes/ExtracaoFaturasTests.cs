@@ -237,7 +237,7 @@ public class ExtracaoFaturasPdfTests
         var extrator = new ExtratorFaturasLlm(new ExtratorTextoPdfPig(), new LlmCopista { FalharSeContem = "10/07/2026" });
         var r = await extrator.ExtrairAsync(Pdfs(c));
         Assert.Equal(5, r.Faturas.Count);
-        Assert.Contains(r.Avisos, a => a.Contains("FAT-002-2026-07.pdf") && a.Contains("falha ao consultar o LLM"));
+        Assert.Contains(r.Avisos, a => a.Contains("FAT-002-2026-07.pdf") && a.Contains("não foi possível ler a fatura agora"));
         Assert.Contains(r.Avisos, a => a.Contains("Falta a fatura de julho de 2026"));
     }
 

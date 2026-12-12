@@ -39,6 +39,11 @@ builder.Services.AddProblemDetails();
 var lerComIa = modoExtracao == "llm";
 var opLimite = cfg.GetSection("LimiteLeitura").Get<OpcoesLimiteLeitura>() ?? new OpcoesLimiteLeitura();
 builder.Services.AddSingleton(new CotaDiariaLeitura(opLimite));
+builder.Services.AddSingleton(new LimitePdfsPorIp(opLimite));
+var confiarCloudflare = opLimite.ConfiaNoCloudflare();
+var esperaLeitura = TimeSpan.FromSeconds(opLimite.EsperaLeituraSegundos);
+var limitesContrato = new LimitesPdf(opLimite.PaginasContrato, opLimite.PaginasEscaneado, opLimite.PaginasPorLeituraEscaneada);
+var limitesFatura = new LimitesPdf(opLimite.PaginasFatura, Math.Min(opLimite.PaginasFatura, opLimite.PaginasEscaneado), opLimite.PaginasPorLeituraEscaneada);
 // O Render (e qualquer proxy) fica na frente: o IP do usuário vem no X-Forwarded-For. ForwardLimit = 1 (padrão) usa só
 // a entrada que o proxy acrescentou, então o cliente não escapa do limite inventando o cabeçalho.
 builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(o =>
@@ -52,7 +57,7 @@ builder.Services.AddRateLimiter(o =>
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     o.OnRejected = (ctx, ct) => new ValueTask(ctx.HttpContext.Response.WriteAsJsonAsync(new { erro = OpcoesLimiteLeitura.MensagemPorIp }, ct));
     o.AddPolicy(OpcoesLimiteLeitura.Politica, http => RateLimitPartition.GetFixedWindowLimiter(
-        IpDoCliente.Chave(http),
+        IpDoCliente.Chave(http, confiarCloudflare),
         _ => new FixedWindowRateLimiterOptions { PermitLimit = opLimite.PorIpPorHora, Window = TimeSpan.FromHours(1), QueueLimit = 0 }));
 });
 
@@ -81,13 +86,22 @@ builder.Services.AddSingleton(new AnalisadorCartao(parametrosCartao));
 
 // ---------- Extração ----------
 builder.Services.AddHttpClient("llm", c => c.Timeout = TimeSpan.FromSeconds(opLlm.TimeoutSegundos));
+builder.Services.AddSingleton<IExtratorTextoPdf>(new ExtratorTextoPdfPig());
+// A falha do provedor (status e corpo da resposta) vai para o log; a tela só recebe uma mensagem genérica.
+static Action<Exception> RegistrarFalhaLlm(IServiceProvider sp, string oQue)
+{
+    var log = sp.GetRequiredService<ILoggerFactory>().CreateLogger("JuroAbusivo.Extracao");
+    return e => log.LogWarning(e, "Falha ao ler {OQue} com o LLM", oQue);
+}
 builder.Services.AddSingleton<IExtratorContrato>(sp => modoExtracao == "llm"
-    ? new ExtratorContratoLlm(new ExtratorTextoPdfPig(),
+    ? new ExtratorContratoLlm(sp.GetRequiredService<IExtratorTextoPdf>(),
         ClienteLlm.Criar(sp.GetRequiredService<IHttpClientFactory>().CreateClient("llm"), opLlm))
+    { RegistrarFalha = RegistrarFalhaLlm(sp, "contrato") }
     : new ExtratorGabarito(Path.Combine(pastaSinteticos, "gabarito")));
 builder.Services.AddSingleton<IExtratorFaturas>(sp => modoExtracao == "llm"
-    ? new ExtratorFaturasLlm(new ExtratorTextoPdfPig(),
+    ? new ExtratorFaturasLlm(sp.GetRequiredService<IExtratorTextoPdf>(),
         ClienteLlm.Criar(sp.GetRequiredService<IHttpClientFactory>().CreateClient("llm"), opLlm))
+    { RegistrarFalha = RegistrarFalhaLlm(sp, "fatura") }
     : new ExtratorFaturasGabarito(Path.Combine(pastaSinteticos, "faturas", "gabarito")));
 
 var app = builder.Build();
@@ -112,7 +126,7 @@ if (servirFront)
 }
 app.UseExceptionHandler();
 
-// ContratoInvalidoException → 400 com a lista de erros
+// ContratoInvalidoException → 400 com a lista de erros; fila de leitura de PDF cheia → 503
 app.Use(async (ctx, next) =>
 {
     try { await next(ctx); }
@@ -120,6 +134,11 @@ app.Use(async (ctx, next) =>
     {
         ctx.Response.StatusCode = StatusCodes.Status400BadRequest;
         await ctx.Response.WriteAsJsonAsync(new { titulo = "Contrato inválido", erros = e.Erros });
+    }
+    catch (FilaLeituraPdfCheiaException)
+    {
+        ctx.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+        await ctx.Response.WriteAsJsonAsync(new { erro = OpcoesLimiteLeitura.MensagemFilaCheia });
     }
 });
 
@@ -138,15 +157,39 @@ api.MapGet("/saude", () => new
     provedor_llm = llmExterno ? provedorLlm : null,
 });
 
+// Upload com IA externa: o texto sai do servidor, então a API exige o aceite marcado na tela (LGPD), não só o front.
+bool SemConsentimento(HttpRequest req) =>
+    llmExterno && !string.Equals(req.Form["consentimento"].ToString(), "true", StringComparison.OrdinalIgnoreCase);
+
+IResult Limite(string erro) => Results.Json(new { erro }, statusCode: StatusCodes.Status429TooManyRequests);
+
 // E1 — upload → campos extraídos (o front mostra para o usuário confirmar)
-var extrairContrato = api.MapPost("/extrair", async (IFormFile arquivo, IExtratorContrato extrator, CotaDiariaLeitura cota, CancellationToken ct) =>
+var extrairContrato = api.MapPost("/extrair", async (IFormFile arquivo, HttpContext http, IExtratorContrato extrator, IExtratorTextoPdf leitor,
+    LimitePdfsPorIp limitePdfs, CotaDiariaLeitura cota, CancellationToken ct) =>
 {
     if (arquivo.Length is 0 or > 15 * 1024 * 1024) return Results.BadRequest(new { erro = "Envie um PDF de até 15 MB." });
-    if (lerComIa && !cota.TentarConsumir(1))
-        return Results.Json(new { erro = OpcoesLimiteLeitura.MensagemPorDia }, statusCode: StatusCodes.Status429TooManyRequests);
-    await using var s = arquivo.OpenReadStream();
     // LGPD: o arquivo não é gravado em disco; só vive nesta requisição.
-    return Results.Ok(await extrator.ExtrairAsync(s, arquivo.FileName, ct));
+    if (!lerComIa)
+    {
+        await using var s = arquivo.OpenReadStream();
+        return Results.Ok(await extrator.ExtrairAsync(s, arquivo.FileName, ct));
+    }
+
+    if (SemConsentimento(http.Request)) return Results.BadRequest(new { erro = OpcoesLimiteLeitura.MensagemSemConsentimento });
+    using var ms = new MemoryStream();
+    await arquivo.CopyToAsync(ms, ct);
+    var bytes = ms.ToArray();
+
+    // Valida antes de gastar: arquivo que não é PDF, ou com páginas demais, não consome limite nem cota.
+    var pdf = await ValidadorPdf.ValidarAsync(leitor, bytes, limitesContrato, "do contrato", esperaLeitura, ct);
+    if (!pdf.Valido) return Results.BadRequest(new { erro = pdf.Erro });
+    if (!limitePdfs.TentarConsumir(IpDoCliente.Chave(http, confiarCloudflare), 1)) return Limite(OpcoesLimiteLeitura.MensagemPorIp);
+    if (!cota.TentarConsumir(pdf.Peso)) return Limite(OpcoesLimiteLeitura.MensagemPorDia);
+
+    // O texto já lido na validação vai direto para a extração: o PDF não é lido duas vezes.
+    return Results.Ok(extrator is ExtratorContratoLlm llm
+        ? (await llm.ExtrairDeBytesAsync(bytes, pdf.Texto, ct)).Resultado
+        : await extrator.ExtrairAsync(new MemoryStream(bytes), arquivo.FileName, ct));
 }).DisableAntiforgery();
 if (lerComIa) extrairContrato.RequireRateLimiting(OpcoesLimiteLeitura.Politica);
 
@@ -173,17 +216,18 @@ api.MapPost("/saidas/desenrola", (PedidoDesenrola p) =>
 // não usa o conversor JSON, por isso o parse é manual.
 api.MapGet("/mercado/media", async (string modalidade, int ano, int mes, IFonteTaxasMercado m, CancellationToken ct) =>
     LerModalidade(modalidade) is not { } mod ? ModalidadeInvalida(modalidade)
+    : !AnoMesValidos(ano, mes) ? AnoMesInvalidos()
     : await m.MediaDaModalidadeAsync(mod, ano, mes, ct) is { } r ? Results.Ok(r) : Results.NotFound());
 
 api.MapGet("/mercado/ranking", async (string modalidade, int ano, int mes, IFonteTaxasMercado m, CancellationToken ct) =>
     LerModalidade(modalidade) is not { } mod ? ModalidadeInvalida(modalidade)
+    : !AnoMesValidos(ano, mes) ? AnoMesInvalidos()
     : Results.Ok(await m.TaxasPorInstituicaoAsync(mod, ano, mes, ct)));
 
 api.MapGet("/mapa", async (string modalidade, int ano, int mes, MapaDoJuro mapa, CancellationToken ct) =>
 {
     if (LerModalidade(modalidade) is not { } mod) return ModalidadeInvalida(modalidade);
-    if (ano is < 1 or > 9998 || mes is < 1 or > 12)
-        return Results.BadRequest(new { erro = "Informe ano e mês válidos." });
+    if (!AnoMesValidos(ano, mes)) return AnoMesInvalidos();
     return Results.Ok(await mapa.ConsultarAsync(mod, new DateOnly(ano, mes, 1), ct));
 });
 
@@ -217,7 +261,8 @@ api.MapGet("/cartao/exemplos", () =>
 });
 
 // Upload de faturas (campo "arquivos", um PDF por fatura) → faturas extraídas para o usuário conferir.
-var extrairFaturas = api.MapPost("/cartao/extrair", async (HttpRequest req, IExtratorFaturas extrator, CotaDiariaLeitura cota, CancellationToken ct) =>
+var extrairFaturas = api.MapPost("/cartao/extrair", async (HttpRequest req, IExtratorFaturas extrator, IExtratorTextoPdf leitor,
+    LimitePdfsPorIp limitePdfs, CotaDiariaLeitura cota, CancellationToken ct) =>
 {
     const int MaxArquivos = 24;
     const long MaxBytes = 15 * 1024 * 1024;
@@ -227,17 +272,30 @@ var extrairFaturas = api.MapPost("/cartao/extrair", async (HttpRequest req, IExt
     if (arquivos.Count > MaxArquivos) return Results.BadRequest(new { erro = $"Envie no máximo {MaxArquivos} faturas por vez." });
     if (arquivos.FirstOrDefault(a => a.Length is 0 or > MaxBytes) is { } ruim)
         return Results.BadRequest(new { erro = $"{ruim.FileName}: cada fatura precisa ser um PDF de até 15 MB." });
-    if (lerComIa && !cota.TentarConsumir(arquivos.Count))
-        return Results.Json(new { erro = OpcoesLimiteLeitura.MensagemPorDia }, statusCode: StatusCodes.Status429TooManyRequests);
+    if (lerComIa && SemConsentimento(req)) return Results.BadRequest(new { erro = OpcoesLimiteLeitura.MensagemSemConsentimento });
 
     // LGPD: os arquivos não são gravados em disco; só vivem nesta requisição.
     var lidos = new List<ArquivoFatura>();
+    var peso = 0;
     foreach (var a in arquivos)
     {
         using var ms = new MemoryStream();
         await a.CopyToAsync(ms, ct);
-        lidos.Add(new ArquivoFatura(a.FileName, ms.ToArray()));
+        var bytes = ms.ToArray();
+        if (!lerComIa)
+        {
+            lidos.Add(new ArquivoFatura(a.FileName, bytes));
+            continue;
+        }
+        // Valida todas antes de gastar: um arquivo ruim recusa o lote sem consumir limite nem cota.
+        var pdf = await ValidadorPdf.ValidarAsync(leitor, bytes, limitesFatura, "da fatura", esperaLeitura, ct);
+        if (!pdf.Valido) return Results.BadRequest(new { erro = $"{a.FileName}: {pdf.Erro}" });
+        peso += pdf.Peso;
+        lidos.Add(new ArquivoFatura(a.FileName, bytes, pdf.Texto));
     }
+    if (lerComIa && !limitePdfs.TentarConsumir(IpDoCliente.Chave(req.HttpContext, confiarCloudflare), arquivos.Count))
+        return Limite(OpcoesLimiteLeitura.MensagemPorIp);
+    if (lerComIa && !cota.TentarConsumir(peso)) return Limite(OpcoesLimiteLeitura.MensagemPorDia);
 
     var r = await extrator.ExtrairAsync(lidos, ct);
     return r.Faturas.Count == 0
@@ -293,8 +351,10 @@ app.Run();
 
 static List<string> ErrosFaturas(PedidoAnaliseCartao p)
 {
+    const int MaxFaturas = 36;
     var erros = new List<string>();
     if (p.Faturas is not { Count: > 0 }) return ["Envie pelo menos uma fatura."];
+    if (p.Faturas.Count > MaxFaturas) return [$"Envie no máximo {MaxFaturas} faturas."];
     foreach (var f in p.Faturas)
         if (f.Mes is not { Length: 7 } m || m[4] != '-' || !int.TryParse(m[..4], out _) || !int.TryParse(m[5..], out var mes) || mes is < 1 or > 12)
             erros.Add($"Mês inválido: \"{f.Mes}\". Use AAAA-MM.");
@@ -308,6 +368,12 @@ static Modalidade? LerModalidade(string valor)
     var pascal = string.Concat(valor.Split('_', StringSplitOptions.RemoveEmptyEntries).Select(p => char.ToUpperInvariant(p[0]) + p[1..]));
     return Enum.TryParse<Modalidade>(pascal, ignoreCase: true, out var m) && Enum.IsDefined(m) ? m : null;
 }
+
+// De 1990 até dois anos à frente, como as datas do contrato (AnalisadorContrato). Fora disso, new DateOnly dava 500.
+static bool AnoMesValidos(int ano, int mes) =>
+    mes is >= 1 and <= 12 && ano >= AnalisadorContrato.DataMinima.Year && ano <= DateTime.Today.Year + AnalisadorContrato.AnosAFrente;
+
+static IResult AnoMesInvalidos() => Results.BadRequest(new { erro = "Informe ano e mês válidos." });
 
 static IResult ModalidadeInvalida(string valor) =>
     Results.BadRequest(new { erro = $"Modalidade desconhecida: {valor}. Use, por exemplo, aquisicao_veiculos." });
