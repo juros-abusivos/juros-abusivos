@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { Metadados } from './Metadados'
 import { Inicio } from './paginas/Inicio'
 import { EnvioContrato } from './paginas/contrato/Envio'
 import { ConfirmacaoContrato } from './paginas/contrato/Confirmacao'
@@ -20,28 +21,17 @@ const MENU = [
   { para: '/mapa', nome: 'Mapa do Juro' },
 ]
 
-const TITULOS: Record<string, string> = {
-  '/': 'Juro Abusivo?',
-  '/contrato': 'Meu contrato · Juro Abusivo?',
-  '/cartao': 'Cartão · Juro Abusivo?',
-  '/saidas': 'Saídas · Juro Abusivo?',
-  '/golpe': 'É golpe? · Juro Abusivo?',
-  '/mapa': 'Mapa do Juro · Juro Abusivo?',
-  '/documento': 'Documento · Juro Abusivo?',
-}
-
 export default function App() {
   const { pathname } = useLocation()
   useEffect(() => {
     // No celular o menu rola na horizontal: traz a aba ativa para dentro da tela.
     document.querySelector('.menu a[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
     window.scrollTo(0, 0)
-    const raiz = '/' + (pathname.split('/')[1] ?? '')
-    document.title = TITULOS[raiz] ?? 'Juro Abusivo?'
   }, [pathname])
 
   return (
     <>
+      {!import.meta.env.SSR && <Metadados caminho={pathname} />}
       <header className="topo">
         <div className="topo__dentro">
           <Link to="/" className="marca">Juro Abusivo<span>?</span></Link>
